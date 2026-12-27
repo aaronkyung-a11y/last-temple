@@ -22,7 +22,7 @@ def face(k,z=.36):
     c=img.cut(A+f't_{k}.png'); al=np.asarray(c)[:,:,3]; ys,xs=np.where(al>128); y0,H=ys.min(),ys.max()-ys.min(); s=H*z; r=(ys>y0+H*.05)&(ys<y0+H*.14); cx=np.median(xs[r]); return img.sq(c,(cx-s/2,y0-s*.04,cx+s/2,y0+s*.96),288)
 U=Image.open(BK+'units.webp').convert('RGBA'); cell=lambda k: U.crop((T['u'][0][k]%8*144,T['u'][0][k]//8*144,T['u'][0][k]%8*144+144,T['u'][0][k]//8*144+144))
 def port(k,x,y,w): im=Image.open(A+f'p_{k}.png').convert('RGB'); W,H=im.size; return im.crop((int(x*W),int(y*H),int((x+w)*W),int(y*H+w*W)))
-grow('units.webp','u',144,[(k,face(k)) for k in ('achilles','hector','paris')]+[('patroclus',port('patroclus',.29,.04,.42))]+[('t_'+k,orange(cell(k))) for k in ('hoplite','toxotes','spartan','hippeus','catapult','talos')])
+grow('units.webp','u',144,[(k,face(k)) for k in ('achilles','hector','paris')]+[('patroclus',port('patroclus',.41,.03,.42))]+[('t_'+k,orange(cell(k))) for k in ('hoplite','toxotes','spartan','hippeus','catapult','talos')])
 def bl(k): c=img.cut(A+k+'.png',700); al=np.asarray(c)[:,:,3]; ys,xs=np.where(al>128); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max(); s=max(x1-x0,y1-y0)*1.04; cx,cy=(x0+x1)/2,(y0+y1)/2; return img.sq(c,(cx-s/2,cy-s/2,cx+s/2,cy+s/2),320)
 grow('blds.webp','b',160,[('gate',bl('t_gate')),('ship',bl('t_ship')),('thorse',bl('t_horse')),('wall',bl('t_wall'))])
 im=Image.open(A+'p_ic_troy.png').convert('RGB'); w,h=im.size; new=[]
