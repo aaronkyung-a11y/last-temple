@@ -284,7 +284,7 @@ const ATL = {"u":[{"hoplite":0,"perseus":1,"odysseus":2,"diomedes":3,"theseus":4
 </script>
 <script>
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '0.7.3';
+const VER = '0.7.4';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -1269,9 +1269,11 @@ function skinDepth(def) { const m = new THREE.MeshDepthMaterial({ depthPacking: 
 /* 파일 읽기 */
 const MDL = {}; let CLIPS = null; 
 const un64 = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
-async function loadClips() { if (!CLIPS) CLIPS = (async () => { const r = await fetch(ASSET('m/clips.json')); if (!r.ok) throw Error('clips'); const C = await r.json(); for (const k in C) { const c = C[k]; c.R = new Int16Array(un64(c.r)); c.H = new Int16Array(un64(c.h)); c.nb = c.R.length / 4 / c.m; delete c.r; delete c.h; } return CLIPS = C; })().catch(e => { CLIPS = null; throw e; }); return CLIPS; }
-async function loadTex(u) { const r = await fetch(ASSET(u)); if (!r.ok) throw Error(u); const url = URL.createObjectURL(await r.blob()), im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; }); URL.revokeObjectURL(url); const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 2; t.needsUpdate = true; return t; }
-async function loadModel(name) { if (MDL[name]) return MDL[name]; return MDL[name] = (async () => { const f = name.startsWith('t_') ? name.slice(2) : name, [buf, tex] = await Promise.all([fetch(ASSET(`m/${f}.json`)).then(r => { if (!r.ok) throw Error(name); return r.json(); }), loadTex(`m/${f}.webp`), loadClips()]); const def = parseModel(buf); def.name = name; growRider(def); def.tex = tex; dressModel(def); bakeBones(def); return def; })(); }
+/* 파일 받기: 잠깐 끊기거나 서버가 한 번 놓치면 세 번까지 다시 받는다 */
+async function getFile(u) { let e; for (let i = 0; i < 4; i++) { if (i) await new Promise(r => setTimeout(r, 350 * i * i)); try { const r = await fetch(ASSET(u)); if (r.ok) return r; e = Error(u + ' ' + r.status); if (r.status < 500 && r.status !== 408 && r.status !== 429) break; } catch (x) { e = x; } } throw e; }
+async function loadClips() { if (!CLIPS) CLIPS = (async () => { const r = await getFile('m/clips.json'); const C = await r.json(); for (const k in C) { const c = C[k]; c.R = new Int16Array(un64(c.r)); c.H = new Int16Array(un64(c.h)); c.nb = c.R.length / 4 / c.m; delete c.r; delete c.h; } return CLIPS = C; })().catch(e => { CLIPS = null; throw e; }); return CLIPS; }
+async function loadTex(u) { const r = await getFile(u); const url = URL.createObjectURL(await r.blob()), im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; }); URL.revokeObjectURL(url); const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 2; t.needsUpdate = true; return t; }
+async function loadModel(name) { if (MDL[name]) return MDL[name]; return MDL[name] = (async () => { const f = name.startsWith('t_') ? name.slice(2) : name, [buf, tex] = await Promise.all([getFile(`m/${f}.json`).then(r => r.json()), loadTex(`m/${f}.webp`), loadClips()]); const def = parseModel(buf); def.name = name; growRider(def); def.tex = tex; dressModel(def); bakeBones(def); return def; })().catch(e => { delete MDL[name]; throw e; }); }
 /* 말에 견주어 작은 기수를 안장을 중심으로 키운다 */
 const RIDER = { bellerophon: [1.3, 0, .5, -.09] };
 function growRider(def) { const o = RIDER[def.name.replace('t_', '')], r = def.names.indexOf('rider'); if (!o || r < 0) return; const c = o.slice(1); for (let i = 0; i < def.h.n; i++) { let w = 0; for (let k = 0; k < 4; k++) if (def.J[i * 4 + k] === r) w += def.W[i * 4 + k] / 255; if (w) for (let a = 0; a < 3; a++) def.P[i * 3 + a] = c[a] + (def.P[i * 3 + a] - c[a]) * (1 + (o[0] - 1) * Math.min(1, w)); } }
