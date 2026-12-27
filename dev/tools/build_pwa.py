@@ -2,7 +2,7 @@
 # 설치되는 앱판을 만든다: index.html(build.py 결과) → 저장소 폴더. build_pwa.py <저장소 폴더>
 import sys,os,re,json,hashlib,shutil,glob
 R='/home/claude/temenos/'; OUT=os.path.abspath(sys.argv[1])+'/'; URL='https://aaronkyung-a11y.github.io/last-temple/'; NAME='라스트 템플'
-DESC='신을 고르고 상대의 신전을 빼앗는 애니메이션풍 실시간 전략 게임. 아테나, 포세이돈, 하데스, 유피테르와 영웅 12명. 설치 없이 바로 하고, 홈 화면에 넣으면 앱처럼 쓴다.'
+DESC='신을 고르고 상대의 신전을 빼앗는 애니메이션풍 실시간 전략 게임. 아테나, 포세이돈, 하데스, 제우스와 영웅 12명. 설치 없이 바로 하고, 홈 화면에 넣으면 앱처럼 쓴다.'
 rd=lambda p: open(p,encoding='utf8').read()
 def wr(p,s): os.makedirs(os.path.dirname(OUT+p) or OUT,exist_ok=True); open(OUT+p,'w',encoding='utf8',newline='\n').write(s)
 def one(s,a,b): assert s.count(a)==1,(s.count(a),a[:80]); return s.replace(a,b)

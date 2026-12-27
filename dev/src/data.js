@@ -1,5 +1,5 @@
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '0.4';
+const VER = '0.5';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -12,7 +12,7 @@ const FACTIONS = {
   hades: { id:'hades', wk:'gravekeeper', god:'하데스', name:'저승의 군세', land:'에레보스', col:'#7a3fc4', hi:'#d3a6ff', fire:'#7dffb4', gold:'#b9c7a8', icon:'crowned-skull',
     line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 20% 확률로 망자가 되어 싸운다',
     heroes:['thanatos','persephone','charon'], units:['shade','erinys','empusa','cerberus'], powers:['raise','styx','tartarus'], temple:'dark' },
-  jupiter: { id:'jupiter', wk:'worker', god:'유피테르', name:'로마 군단', land:'라티움', col:'#c42f2a', hi:'#ffb199', fire:'#ff9a3c', gold:'#ffd257', icon:'eagle-emblem',
+  jupiter: { id:'jupiter', wk:'worker', god:'제우스', name:'로마 군단', land:'라티움', col:'#c42f2a', hi:'#ffb199', fire:'#ff9a3c', gold:'#ffd257', icon:'eagle-emblem',
     line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'훈련 시간 15% 단축, 공격 속도 8% 증가',
     heroes:['hercules','romulus','aeneas'], units:['legion','pilum','equites','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
 };
@@ -31,8 +31,8 @@ const UNITS = {
   talos:   { name:'청동 거인 탈로스', sn:'탈로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1880, atk:68, arm:6, cd:2, range:2.6, spd:3.2, model:'talos', r:1.3, splash:2.4, big:1, d:'헤파이스토스가 만든 청동 거인. 주먹이 땅을 울린다' },
 
   triton:  { name:'트리톤 전사', sn:'트리톤', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:212, atk:15.5, arm:2, cd:1.25, range:1.9, spd:3.8, model:'triton', d:'삼지창을 든 바다의 전사. 얕은 물에서 회복한다' },
-  nereid:  { name:'네레이스', kind:'rng', cost:100, pop:1, t:13, at:'barracks', hp:120, atk:14, arm:0, cd:1.5, range:8.5, spd:3.9, proj:'water', model:'nereid', heal:4, d:'물의 님프. 싸우면서 다친 아군을 회복시킨다' },
-  hippocamp:{ name:'히포캄포스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:350, atk:26, arm:2, cd:1.25, range:2.2, spd:6.1, model:'hippocamp', r:.8, d:'해마를 탄 기수. 가장 빠르다' },
+  nereid:  { name:'네레이스', kind:'rng', cost:100, pop:1, t:13, at:'barracks', hp:120, atk:14, arm:0, cd:1.5, range:8.5, spd:3.9, proj:'water', model:'nereid', heal:4, d:'바다의 요정. 싸우면서 다친 아군을 회복시킨다' },
+  hippocamp:{ name:'히포캄포스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:350, atk:26, arm:2, cd:1.25, range:2.2, spd:6.1, model:'hippocamp', r:.8, d:'앞은 말, 뒤는 물고기인 바다 말을 탄 기수. 가장 빠르다' },
   cyclops: { name:'키클롭스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1450, atk:68, arm:3, cd:2.3, range:9, spd:3, proj:'boulder', model:'cyclops', r:1.3, splash:2.6, big:1, d:'외눈 거인. 바위를 던져 한꺼번에 뭉갠다' },
 
   shade:   { name:'망자', kind:'inf', cost:60, pop:1, t:9, at:'barracks', hp:172, atk:13, arm:1.5, cd:1.15, range:1.6, spd:3.9, model:'shade', d:'값싸고 빨리 모이는 해골 병사' },
@@ -40,10 +40,10 @@ const UNITS = {
   empusa:  { name:'엠푸사', kind:'cav', cost:135, f:20, pop:2, t:15, at:'beast', tier:2, hp:330, atk:26, arm:1, cd:1.1, range:1.8, spd:6, model:'empusa', leech:.25, r:.6, d:'불꽃 머리의 흡혈귀. 준 피해만큼 회복한다' },
   cerberus:{ name:'케르베로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1600, atk:50, arm:4, cd:1.35, range:2.6, spd:4, model:'cerberus', r:1.4, splash:2.3, big:1, d:'머리 셋 달린 저승의 개' },
 
-  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:228, atk:16, arm:4, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 글라디우스의 군단병' },
+  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:228, atk:16, arm:4, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 짧은 칼을 든 로마 군단병' },
   pilum:   { name:'벨리테스', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:126, atk:19.5, arm:.5, cd:1.8, range:8, spd:4, proj:'javelin', model:'pilum', d:'투창을 던지는 늑대 가죽의 경보병' },
   equites: { name:'에퀴테스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:360, atk:27, arm:2.5, cd:1.3, range:2.2, spd:5.9, model:'equites', r:.8, d:'로마의 기병' },
-  aquila:  { name:'유피테르의 독수리', sn:'독수리', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1200, atk:54, arm:2, cd:1.7, range:6, spd:5.2, proj:'spark', model:'aquila', r:1.2, splash:2.2, fly:1, big:1, d:'벼락을 쏘는 거대한 독수리' },
+  aquila:  { name:'제우스의 독수리', sn:'독수리', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1200, atk:54, arm:2, cd:1.7, range:6, spd:5.2, proj:'spark', model:'aquila', r:1.2, splash:2.2, fly:1, big:1, d:'벼락을 쏘는 거대한 독수리' },
 
   /* 소환되는 것 */
   hound:   { name:'별의 사냥개', kind:'cav', hp:284, atk:20, arm:1, cd:1, range:1.6, spd:6.05, model:'hound', r:.6, summon:1 },
@@ -99,7 +99,7 @@ const HEROES = {
   thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:790, atk:33, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
   persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:640, atk:27, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
   charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:880, atk:29, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
-  hercules: { name:'헤르쿨레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:31, arm:4, range:2.4, cd:1.35, spd:4.21, s:['club','lionskin','labors'] },
+  hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:31, arm:4, range:2.4, cd:1.35, spd:4.21, s:['club','lionskin','labors'] },
   romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:730, atk:30, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
   aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:755, atk:28, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
 };
@@ -160,6 +160,21 @@ const POWERS = {
   victoria:{ name:'승리의 여신', icon:'laurels-trophy', cost:65, cd:32, r:8, ally:1, d:'10초 동안 아군 공격 속도 45% 증가' },
   storm:   { name:'천둥 폭풍', icon:'lightning-storm', cost:130, cd:55, r:9, d:'6초 동안 벼락이 연달아 떨어진다' },
 };
+
+/* 이름만 봐서는 모를 말의 뜻. 단추를 한 번 누르면 이름 옆에 작게 뜬다 */
+const MEAN = {
+  aegis:'아테나가 드는 신의 방패', wisdom:'올빼미는 아테나의 새', spears:'팔라스는 아테나의 다른 이름', spring:'포세이돈이 땅을 찔러 솟게 한 물', quake:'포세이돈은 지진의 신이기도 하다',
+  raise:'망자는 죽은 사람', styx:'스틱스는 저승을 흐르는 강', tartarus:'저승에서 가장 깊은 감옥', bolt:'제우스의 무기', victoria:'빅토리아, 그리스 이름은 니케',
+  harpe:'하르페는 메두사를 벤 굽은 칼', gorgon:'메두사는 눈이 마주친 사람을 돌로 만든다', talaria:'헤르메스 신의 날개 달린 신발', axes:'도끼 열두 자루를 화살 하나로 꿰뚫은 솜씨', siren:'세이렌은 노래로 뱃사람을 홀리는 괴물', horse:'병사를 숨겨 트로이를 무너뜨린 나무 말', aristeia:'전쟁의 신 아레스까지 찌른 창',
+  labyrinth:'미노타우로스가 갇혀 있던 미로', thread:'미궁을 빠져나오게 해 준 실타래', bullrage:'사나운 마라톤의 황소를 잡은 힘', dive:'날개 달린 말 페가수스로 내리꽂힌다', leadspear:'키마이라는 불을 뿜는 괴물', hounds:'별이 된 오리온의 사냥개',
+  dread:'죽음을 알리는 종소리', seeds:'페르세포네를 저승에 묶어 둔 열매', winter:'페르세포네가 저승에 가면 겨울이 온다', spring2:'페르세포네가 돌아오면 봄이 온다', fare:'저승의 강을 건널 때 내는 돈', ferry:'죽은 사람을 저승으로 건네주는 배',
+  lionskin:'칼이 들지 않는 네메아 사자의 가죽', labors:'헤라클레스가 해낸 열두 가지 어려운 일', shewolf:'로물루스를 젖 먹여 키운 늑대', founding:'로물루스는 로마를 세운 왕', venus:'베누스는 사랑의 여신 비너스', vulcan:'불카누스는 대장장이 신', comet:'율리우스 카이사르가 죽은 뒤 나타난 혜성',
+  achspear:'아킬레우스가 쓰던 창', lionhide:'칼이 들지 않는 사자의 가죽', sandals:'날개 달린 신발', ambrosia:'신들이 먹는 음식', golden:'신들의 정원에서 자라는 황금 사과', harmonia:'여신 하르모니아가 결혼 선물로 받은 목걸이', hydrablood:'머리 여럿 달린 뱀의 독', prometheus:'신에게서 훔쳐 사람에게 준 불', helmhades:'쓰면 모습이 사라지는 투구', lyre:'짐승까지 홀린 음악가의 악기', labrys:'크레타 왕의 양날 도끼',
+};
+/* 건물 이름의 뜻 */
+const BMEAN = { athena:{ temple:'도시에서 가장 높은 언덕의 신전', beast:'대장장이 신의 작업장', uniq:'철학자 플라톤이 가르치던 학교' }, poseidon:{ beast:'파도가 깎아 만든 동굴' }, hades:{ barracks:'뼈를 모셔 둔 곳', beast:'저승 문을 지키는 개의 굴' }, jupiter:{ temple:'로마의 언덕에 선 제우스의 신전' } };
+/* 싸움터에서 만나는 것들 */
+const WHO = { satyr:'염소 다리를 한 숲의 괴물', kentaur:'반은 사람, 반은 말', gorgon:'머리카락이 뱀인 괴물. 쏘아 맞힌 상대를 느리게 한다', minotaur:'황소 머리를 한 거인', hydra:'머리가 여럿 달린 뱀', hound:'오리온을 따르는 사냥개', wolf:'로물루스를 따르는 늑대' };
 
 const TIER_COST = [0,240,400], TIER_FAITH = [0,60,150], TIER_TIME = [0,40,55];
 
