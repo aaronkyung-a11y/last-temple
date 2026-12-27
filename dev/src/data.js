@@ -1,20 +1,20 @@
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '0.5';
+const VER = '0.6';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
   athena: { id:'athena', wk:'worker', god:'아테나', name:'아테나의 백성', land:'아티카', col:'#2c6bd6', hi:'#8fc0ff', fire:'#ffd25a', gold:'#f2c14e', icon:'owl',
-    line:'지혜와 방패의 여신', trait:'방진', traitDesc:'병사 넷 이상이 뭉치면 받는 피해 25% 감소',
-    heroes:['perseus','odysseus','diomedes'], units:['hoplite','toxotes','hippeus','talos'], powers:['aegis','wisdom','spears'], temple:'greek' },
+    line:'지혜와 방패의 여신', trait:'방진', traitDesc:'근접 병사 넷 이상이 뭉치면 받는 피해 20% 감소. 여섯이 모이면 팔랑크스 대형',
+    heroes:['perseus','odysseus','diomedes'], form:'phalanx', units:['hoplite','toxotes','priestess','spartan','hippeus','catapult','talos'], powers:['aegis','wisdom','spears'], temple:'greek' },
   poseidon: { id:'poseidon', wk:'worker', god:'포세이돈', name:'포세이돈의 백성', land:'코린토스', col:'#0f9f9a', hi:'#8ff3ea', fire:'#6ef0ff', gold:'#e9d9a0', icon:'trident',
-    line:'바다와 지진의 신', trait:'밀물', traitDesc:'이동 속도 8% 증가, 얕은 물에서 체력 회복',
-    heroes:['theseus','bellerophon','orion'], units:['triton','nereid','hippocamp','cyclops'], powers:['spring','quake','tsunami'], temple:'sea' },
+    line:'바다와 지진의 신', trait:'밀물', traitDesc:'이동 속도 8% 증가, 얕은 물에서 체력 회복. 여섯이 모이면 초승달 대형',
+    heroes:['theseus','bellerophon','orion'], form:'crescent', units:['triton','nereid','harpooner','siren','hippocamp','crab','cyclops'], powers:['spring','quake','tsunami'], temple:'sea' },
   hades: { id:'hades', wk:'gravekeeper', god:'하데스', name:'저승의 군세', land:'에레보스', col:'#7a3fc4', hi:'#d3a6ff', fire:'#7dffb4', gold:'#b9c7a8', icon:'crowned-skull',
-    line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 20% 확률로 망자가 되어 싸운다',
-    heroes:['thanatos','persephone','charon'], units:['shade','erinys','empusa','cerberus'], powers:['raise','styx','tartarus'], temple:'dark' },
+    line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 20% 확률로 망자가 되어 싸운다. 여섯이 모이면 망자의 물결',
+    heroes:['thanatos','persephone','charon'], form:'swarm', units:['shade','bonebow','erinys','necro','empusa','harpy','cerberus'], powers:['raise','styx','tartarus'], temple:'dark' },
   jupiter: { id:'jupiter', wk:'worker', god:'제우스', name:'로마 군단', land:'라티움', col:'#c42f2a', hi:'#ffb199', fire:'#ff9a3c', gold:'#ffd257', icon:'eagle-emblem',
-    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'훈련 시간 15% 단축, 공격 속도 8% 증가',
-    heroes:['hercules','romulus','aeneas'], units:['legion','pilum','equites','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
+    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'훈련 시간 15% 단축, 공격 속도 8% 증가. 여섯이 모이면 거북 대형',
+    heroes:['hercules','romulus','aeneas'], form:'testudo', units:['legion','pilum','gladiator','centurion','equites','ballista','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
 };
 const FKEYS = Object.keys(FACTIONS);
 const NEUTRAL = { col:'#b9a67c', hi:'#fff2cf', fire:'#ffcf87', gold:'#c9b78a', god:'주인 없는 신', name:'중립' };
@@ -25,24 +25,36 @@ const UNITS = {
   worker:  { name:'일꾼', kind:'wrk', cost:50, pop:1, t:10, at:'temple', hp:90, atk:6, arm:0, cd:1.3, range:1.4, spd:4.1, model:'worker', r:.45, sight:9, d:'금을 캐고, 건물을 짓고, 신전에서 기도한다' },
   gravekeeper:{ name:'무덤지기', kind:'wrk', cost:50, pop:1, t:10, at:'temple', hp:90, atk:6, arm:0, cd:1.3, range:1.4, spd:4.1, model:'gravekeeper', r:.45, sight:9, d:'금을 캐고, 건물을 짓고, 신전에서 기도한다' },
 
-  hoplite: { name:'호플리테스', kind:'inf', cost:70, pop:1, t:12, at:'barracks', hp:244, atk:16.5, arm:3, cd:1.25, range:1.7, spd:3.7, model:'hoplite', d:'창과 둥근 방패의 보병. 넷 이상 뭉치면 방진으로 단단해진다' },
-  toxotes: { name:'톡소타이', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:126, atk:17.5, arm:0, cd:1.5, range:9, spd:3.9, proj:'arrow', model:'toxotes', d:'멀리서 활을 쏜다. 신수에게 강하다' },
+  hoplite: { name:'호플리테스', kind:'inf', cost:70, pop:1, t:12, at:'barracks', hp:252, atk:17, arm:3, cd:1.25, range:1.7, spd:3.7, model:'hoplite', d:'창과 둥근 방패의 보병. 여섯이 모이면 팔랑크스 대형을 짠다', shield:1 },
+  toxotes: { name:'톡소타이', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:130, atk:18.2, arm:0, cd:1.5, range:9, spd:3.9, proj:'arrow', model:'toxotes', d:'멀리서 활을 쏜다. 신수에게 강하다' },
   hippeus: { name:'히페이스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:390, atk:28, arm:2, cd:1.3, range:2.2, spd:5.9, model:'hippeus', r:.8, d:'빠른 기병. 원거리 병사를 짓밟는다' },
+  priestess:{ name:'여사제', kind:'rng', cost:110, f:15, pop:1, t:14, at:'barracks', hp:132, atk:11, arm:0, cd:1.5, range:8, spd:3.9, proj:'holy', model:'priestess', heal:6, sp:'ward', lim:3, d:'아테나를 섬기는 사제. 다친 아군을 회복시키고 보호막을 씌운다' },
+  spartan: { name:'스파르타 전사', sn:'스파르타', kind:'inf', cost:135, f:25, pop:2, t:18, at:'barracks', tier:2, hp:430, atk:30, arm:4, cd:1.15, range:1.8, spd:3.9, model:'spartan', fr:2, shield:1, rage:.45, r:.55, d:'가장 센 보병. 다칠수록 더 세게 때린다. 대형에서는 맨 앞에 선다' },
+  catapult:{ name:'투석기', kind:'rng', cost:220, f:30, pop:3, t:24, at:'beast', tier:2, hp:330, atk:58, arm:1, cd:4.4, range:14.5, minR:4.5, spd:2.7, proj:'boulder', model:'catapult', r:1.1, splash:2.6, siege:3, mach:1, lim:2, d:'아주 멀리 바위를 던진다. 건물에 세 배로 아프다. 가까이 붙은 적은 못 쏜다' },
   talos:   { name:'청동 거인 탈로스', sn:'탈로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1880, atk:68, arm:6, cd:2, range:2.6, spd:3.2, model:'talos', r:1.3, splash:2.4, big:1, d:'헤파이스토스가 만든 청동 거인. 주먹이 땅을 울린다' },
 
   triton:  { name:'트리톤 전사', sn:'트리톤', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:212, atk:15.5, arm:2, cd:1.25, range:1.9, spd:3.8, model:'triton', d:'삼지창을 든 바다의 전사. 얕은 물에서 회복한다' },
   nereid:  { name:'네레이스', kind:'rng', cost:100, pop:1, t:13, at:'barracks', hp:120, atk:14, arm:0, cd:1.5, range:8.5, spd:3.9, proj:'water', model:'nereid', heal:4, d:'바다의 요정. 싸우면서 다친 아군을 회복시킨다' },
   hippocamp:{ name:'히포캄포스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:350, atk:26, arm:2, cd:1.25, range:2.2, spd:6.1, model:'hippocamp', r:.8, d:'앞은 말, 뒤는 물고기인 바다 말을 탄 기수. 가장 빠르다' },
+  harpooner:{ name:'작살꾼', kind:'rng', cost:115, pop:1, t:14, at:'barracks', hp:176, atk:21, arm:.5, cd:1.9, range:7.5, spd:3.9, proj:'harpoon', model:'harpooner', hook:1, vs:{ cav:1.4 }, d:'작살로 찍어 적을 끌어온다. 돌격 병사에게 강하다' },
+  siren:   { name:'세이렌', kind:'rng', cost:145, f:35, pop:2, t:17, at:'barracks', tier:2, hp:168, atk:17, arm:0, cd:1.6, range:8.5, spd:3.9, proj:'water', model:'siren', sp:'lull', lim:3, d:'노래로 뱃사람을 홀리던 바다 괴물. 가까운 적 셋을 잠깐 재운다' },
+  crab:    { name:'거대 게', kind:'myth', cost:200, f:35, pop:3, t:20, at:'beast', tier:2, hp:980, atk:31, arm:6, cd:1.6, range:2.2, spd:3.1, model:'crab', r:1.15, splash:1.8, shell:1, d:'단단한 껍데기로 앞을 막는다. 날아오는 것에 맞는 피해가 절반이다' },
   cyclops: { name:'키클롭스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1450, atk:68, arm:3, cd:2.3, range:9, spd:3, proj:'boulder', model:'cyclops', r:1.3, splash:2.6, big:1, d:'외눈 거인. 바위를 던져 한꺼번에 뭉갠다' },
 
-  shade:   { name:'망자', kind:'inf', cost:60, pop:1, t:9, at:'barracks', hp:172, atk:13, arm:1.5, cd:1.15, range:1.6, spd:3.9, model:'shade', d:'값싸고 빨리 모이는 해골 병사' },
-  erinys:  { name:'에리니스', kind:'rng', cost:105, pop:1, t:13, at:'barracks', hp:130, atk:15, arm:0, cd:1.45, range:7.5, spd:4.3, proj:'curse', model:'erinys', fly:1, d:'날아다니는 복수의 여신. 지형을 넘는다' },
-  empusa:  { name:'엠푸사', kind:'cav', cost:135, f:20, pop:2, t:15, at:'beast', tier:2, hp:330, atk:26, arm:1, cd:1.1, range:1.8, spd:6, model:'empusa', leech:.25, r:.6, d:'불꽃 머리의 흡혈귀. 준 피해만큼 회복한다' },
-  cerberus:{ name:'케르베로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1600, atk:50, arm:4, cd:1.35, range:2.6, spd:4, model:'cerberus', r:1.4, splash:2.3, big:1, d:'머리 셋 달린 저승의 개' },
+  shade:   { name:'망자', kind:'inf', cost:60, pop:1, t:9, at:'barracks', hp:184, atk:13.6, arm:1.5, cd:1.15, range:1.6, spd:3.9, model:'shade', d:'값싸고 빨리 모이는 해골 병사' },
+  erinys:  { name:'에리니스', kind:'rng', cost:100, pop:1, t:13, at:'barracks', hp:142, atk:16, arm:0, cd:1.45, range:7.5, spd:4.3, proj:'curse', model:'erinys', fly:1, d:'날아다니는 복수의 여신. 지형을 넘는다' },
+  empusa:  { name:'엠푸사', kind:'cav', cost:135, f:20, pop:2, t:15, at:'beast', tier:2, hp:352, atk:27, arm:1.5, cd:1.1, range:1.8, spd:6, model:'empusa', leech:.25, r:.6, d:'불꽃 머리의 흡혈귀. 준 피해만큼 회복한다' },
+  bonebow: { name:'해골 궁수', kind:'rng', cost:75, pop:1, t:10, at:'barracks', hp:116, atk:16.4, arm:0, cd:1.45, range:9.5, spd:3.9, proj:'arrow', model:'bonebow', d:'값싸고 멀리 쏘지만 약하다' },
+  necro:   { name:'저승 사제', kind:'rng', cost:140, f:35, pop:2, t:17, at:'barracks', tier:2, hp:172, atk:19, arm:0, cd:1.6, range:8, spd:3.8, proj:'curse', model:'necro', sp:'raise', lim:3, d:'싸움이 벌어지면 땅에서 망자를 일으켜 세운다' },
+  harpy:   { name:'하피', kind:'cav', cost:115, f:20, pop:2, t:14, at:'beast', tier:2, hp:236, atk:23, arm:0, cd:.95, range:1.7, spd:6.7, model:'harpy', fly:1, r:.6, vs:{ wrk:1.6 }, steal:3, nf:1, d:'얼굴은 사람, 몸은 새. 날아가 일꾼을 덮치고 때릴 때마다 금을 훔친다' },
+  cerberus:{ name:'케르베로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1720, atk:52, arm:4, cd:1.35, range:2.6, spd:4, model:'cerberus', r:1.4, splash:2.3, big:1, d:'머리 셋 달린 저승의 개' },
 
-  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:228, atk:16, arm:4, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 짧은 칼을 든 로마 군단병' },
-  pilum:   { name:'벨리테스', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:126, atk:19.5, arm:.5, cd:1.8, range:8, spd:4, proj:'javelin', model:'pilum', d:'투창을 던지는 늑대 가죽의 경보병' },
+  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:220, atk:15.6, arm:4, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 짧은 칼을 든 로마 군단병. 여섯이 모이면 거북 대형을 짠다', shield:1 },
+  pilum:   { name:'벨리테스', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:124, atk:18.8, arm:.5, cd:1.8, range:8, spd:4, proj:'javelin', model:'pilum', d:'투창을 던지는 늑대 가죽의 경보병' },
   equites: { name:'에퀴테스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:360, atk:27, arm:2.5, cd:1.3, range:2.2, spd:5.9, model:'equites', r:.8, d:'로마의 기병' },
+  gladiator:{ name:'검투사', kind:'inf', cost:90, pop:1, t:12, at:'barracks', hp:196, atk:23, arm:1, cd:.98, range:1.7, spd:4.2, model:'gladiator', killheal:45, nf:1, d:'경기장에서 싸우던 전사. 빠르고 세지만 방어가 약하다. 적을 쓰러뜨리면 체력을 되찾는다' },
+  centurion:{ name:'백인대장', kind:'inf', cost:160, f:30, pop:2, t:18, at:'barracks', tier:2, hp:450, atk:27, arm:5, cd:1.15, range:1.7, spd:3.8, model:'centurion', fr:2, shield:1, r:.55, sp:'lead', lim:2, d:'병사 백 명을 이끄는 지휘관. 가까운 보병의 공격과 방어를 올린다' },
+  ballista:{ name:'발리스타', kind:'rng', cost:210, f:30, pop:3, t:24, at:'beast', tier:2, hp:320, atk:66, arm:1, cd:4, range:13.5, minR:3, spd:2.7, proj:'bolt', model:'ballista', r:1.1, siege:1.6, mach:1, lim:2, d:'바퀴 달린 거대한 석궁. 굵은 화살이 줄지어 선 적을 한꺼번에 꿰뚫는다' },
   aquila:  { name:'제우스의 독수리', sn:'독수리', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1200, atk:54, arm:2, cd:1.7, range:6, spd:5.2, proj:'spark', model:'aquila', r:1.2, splash:2.2, fly:1, big:1, d:'벼락을 쏘는 거대한 독수리' },
 
   /* 소환되는 것 */
@@ -159,6 +171,16 @@ const POWERS = {
   bolt:    { name:'벼락', icon:'lightning-trio', cost:40, cd:16, r:3.5, d:'한 곳에 강한 피해와 기절' },
   victoria:{ name:'승리의 여신', icon:'laurels-trophy', cost:65, cd:32, r:8, ally:1, d:'10초 동안 아군 공격 속도 45% 증가' },
   storm:   { name:'천둥 폭풍', icon:'lightning-storm', cost:130, cd:55, r:9, d:'6초 동안 벼락이 연달아 떨어진다' },
+};
+
+/* 대형: 같은 갈래의 병사가 min 명 모이면 저절로 짠다 */
+const FORMS = {
+  phalanx: { name:'팔랑크스', w:'그리스 보병의 밀집 대형', kind:'inf', min:6, max:15, bound:1, icon:'shield-reflect', row:1, sp:.82, d:'방패를 맞대고 창을 내민다. 앞에서 오는 피해 절반, 뒷줄 창도 닿고, 앞으로 달려든 기병은 되레 다친다. 공격력 20% 증가. 걸음이 느려지고 옆과 뒤가 약하다' },
+  testudo: { name:'거북 대형', w:'로마 군단의 방패 지붕', kind:'inf', min:6, max:16, bound:1, icon:'breastplate', row:0, sp:.88, d:'앞과 머리 위를 방패로 덮고 다가간다. 화살과 망루, 마법 피해 70% 감소. 적에게 붙으면 대형을 풀고 6초 동안 30% 빠르게 벤다' },
+  crescent:{ name:'초승달 대형', w:'파도처럼 감싸 안는 대형', kind:'inf', min:6, max:15, bound:0, icon:'trident', sp:1, eng:9, d:'둥글게 다가가 적을 에워싼다. 공격 속도 20% 증가, 맞은 적이 느려진다' },
+  swarm:   { name:'망자의 물결', w:'한 덩어리로 밀려드는 떼', kind:'inf', min:6, max:18, bound:0, icon:'raise-zombie', sp:1.12, eng:10, d:'한꺼번에 달려든다. 이동 속도 15% 증가, 한 적을 여럿이 때릴수록 더 아프다(30%까지)' },
+  wedge:   { name:'쐐기 대형', w:'세모꼴로 꿰뚫는 기병 대형', kind:'cav', min:4, max:10, bound:0, icon:'cavalry', sp:1.05, eng:13, d:'달려가 처음 부딪힐 때 피해가 두 배가 되고 적을 밀어낸다' },
+  volley:  { name:'일제 사격', w:'줄을 맞춰 한꺼번에 쏘기', kind:'rng', min:5, max:12, bound:1, icon:'arrow-cluster', row:0, sp:1, d:'모두 함께 쏜다. 피해 10% 증가, 맞은 적 곁의 한 명도 다친다' },
 };
 
 /* 이름만 봐서는 모를 말의 뜻. 단추를 한 번 누르면 이름 옆에 작게 뜬다 */
