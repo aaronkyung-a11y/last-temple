@@ -36,7 +36,7 @@ with sync_playwright() as p:
     # 기적
     E("G.look(G.B.sides[0].heroes[0])"); time.sleep(.3); pg.tap('#pws [data-i="0"]'); time.sleep(.3); ck('기적 겨누기',E("G.aim&&G.aim.k==='pow'")); f=E("G.B.sides[0].faith"); q=E("(()=>{const h=G.B.sides[0].heroes[0],v=vw.project(h.x,1,h.z);return [v[0],v[1]]})()"); pg.touchscreen.tap(*q); time.sleep(.4); ck('기적',E("G.B.sides[0].pcd[0]>0 && G.B.sides[0].faith")<f); shot()
     # 두 번 누르기
-    q=wp("G.B.army(0).find(u=>u.type==='toxotes')"); pg.touchscreen.tap(*q); pg.touchscreen.tap(*q); time.sleep(.4); ck('두 번 눌러 모두',E("G.sel.length>1&&G.sel.every(u=>u.type===G.sel[0].type)"))
+    q=wp("G.B.army(0).find(u=>u.type==='toxotes')"); E("q=>{const cv=document.getElementById('cv'); cv.setPointerCapture=()=>{}; for(const t of ['pointerdown','pointerup','pointerdown','pointerup'])cv.dispatchEvent(new PointerEvent(t,{pointerId:77,clientX:q[0],clientY:q[1],bubbles:true}));}",list(q)); time.sleep(.4); ck('두 번 눌러 모두',E("G.sel.length>1&&G.sel.every(u=>u.type===G.sel[0].type)"))
     # 화면 끌기·작은 지도
     x0=E("[vw.c.x,vw.c.z]"); M.move(200,400); M.down(); M.move(180,360,steps=3); M.move(140,300,steps=4); M.up(); ck('화면 끌기',E("[vw.c.x,vw.c.z]")!=x0); q=el('#mini'); pg.touchscreen.tap(q[0],q[1]-40); time.sleep(.2); ck('작은 지도',E("vw.c.z")<20)
     # 신전 빼앗기

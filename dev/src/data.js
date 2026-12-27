@@ -1,5 +1,5 @@
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '0.6';
+const VER = '0.7';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -17,6 +17,9 @@ const FACTIONS = {
     heroes:['hercules','romulus','aeneas'], form:'testudo', units:['legion','pilum','gladiator','centurion','equites','ballista','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
 };
 const FKEYS = Object.keys(FACTIONS);
+/* 이야기에만 나오는 상대. 고르는 신 목록에는 없다 */
+FACTIONS.troy = { id:'troy', wk:'worker', god:'트로이', name:'트로이', land:'일리오스', col:'#d9702a', hi:'#ffc48a', fire:'#ffb04a', gold:'#ffd98a', icon:'horse-head',
+  line:'아폴론이 지키는 도시', trait:'성벽', traitDesc:'말을 길들이는 사람들의 도시', heroes:['hector','paris','aeneas'], form:'phalanx', units:['tspear','tbow','tguard','thorse','tstone','ttalos'], powers:['hymn','plague','sunfall'], temple:'greek' };
 const NEUTRAL = { col:'#b9a67c', hi:'#fff2cf', fire:'#ffcf87', gold:'#c9b78a', god:'주인 없는 신', name:'중립' };
 
 /* 병종. kind: inf 근접 / rng 원거리 / cav 돌격 / myth 신수 — 상성: 근접 > 돌격 > 원거리 > 신수 > 근접 */
@@ -57,6 +60,15 @@ const UNITS = {
   ballista:{ name:'발리스타', kind:'rng', cost:210, f:30, pop:3, t:24, at:'beast', tier:2, hp:320, atk:66, arm:1, cd:4, range:13.5, minR:3, spd:2.7, proj:'bolt', model:'ballista', r:1.1, siege:1.6, mach:1, lim:2, d:'바퀴 달린 거대한 석궁. 굵은 화살이 줄지어 선 적을 한꺼번에 꿰뚫는다' },
   aquila:  { name:'제우스의 독수리', sn:'독수리', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1200, atk:54, arm:2, cd:1.7, range:6, spd:5.2, proj:'spark', model:'aquila', r:1.2, splash:2.2, fly:1, big:1, d:'벼락을 쏘는 거대한 독수리' },
 
+  /* 트로이 */
+  tspear:  { name:'트로이 창병', sn:'창병', kind:'inf', cost:70, pop:1, t:12, at:'barracks', hp:246, atk:16.5, arm:3, cd:1.25, range:1.7, spd:3.7, model:'t_hoplite', shield:1, d:'트로이를 지키는 창병. 여섯이 모이면 방패를 맞댄다' },
+  tbow:    { name:'트로이 궁수', sn:'궁수', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:128, atk:18, arm:0, cd:1.5, range:9, spd:3.9, proj:'arrow', model:'t_toxotes', d:'성벽 위에서 활을 익힌 궁수' },
+  tguard:  { name:'성벽 수비대', sn:'수비대', kind:'inf', cost:135, f:25, pop:2, t:18, at:'barracks', tier:2, hp:440, atk:27, arm:4.5, cd:1.15, range:1.8, spd:3.8, model:'t_spartan', fr:2, shield:1, r:.55, d:'헥토르가 가려 뽑은 정예' },
+  thorse:  { name:'트로이 기병', sn:'기병', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:390, atk:28, arm:2, cd:1.3, range:2.2, spd:6, model:'t_hippeus', r:.8, d:'트로이 사람은 말을 잘 길들이기로 이름났다' },
+  tstone:  { name:'트로이 투석기', sn:'투석기', kind:'rng', cost:220, f:30, pop:3, t:24, at:'beast', tier:2, hp:330, atk:54, arm:1, cd:4.4, range:14, minR:4.5, spd:2.7, proj:'boulder', model:'t_catapult', r:1.1, splash:2.6, siege:3, mach:1, lim:2, d:'멀리 바위를 던진다' },
+  ttalos:  { name:'청동 거인', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1800, atk:66, arm:6, cd:2, range:2.6, spd:3.2, model:'t_talos', r:1.3, splash:2.4, big:1, d:'성문을 지키는 청동 거인' },
+  myrmidon:{ name:'미르미돈', kind:'inf', cost:150, pop:2, t:18, at:'barracks', tier:3, hp:470, atk:32, arm:4, cd:1.05, range:1.8, spd:4.2, model:'spartan', fr:2, shield:1, rage:.35, r:.55, d:'아킬레우스가 고향에서 데려온 정예 병사' },
+
   /* 소환되는 것 */
   hound:   { name:'별의 사냥개', kind:'cav', hp:284, atk:20, arm:1, cd:1, range:1.6, spd:6.05, model:'hound', r:.6, summon:1 },
   wolf:    { name:'늑대', kind:'cav', hp:310, atk:21, arm:1, cd:1, range:1.6, spd:5.9, model:'wolf', r:.6, summon:1 },
@@ -81,12 +93,19 @@ const BLD = {
   uniq:    { name:'성소', n:3, cost:150, f:30, t:24, hp:900, arm:2, sight:9, max:2, req:'barracks', d:'' },
   beast:   { name:'신수 우리', n:3, cost:180, f:40, t:28, hp:1200, arm:3, sight:9, tier:2, req:'barracks', d:'돌격 병사와 거대한 신수를 부른다' },
 };
+/* 이야기 싸움에만 나오는 것 */
+Object.assign(BLD, {
+  gate:   { name:'트로이의 성문', n:4, hp:5200, arm:7, sight:12, st:1, d:'신들이 쌓았다는 성벽의 하나뿐인 문. 안에서만 열린다' },
+  store:  { name:'군량 창고', n:2, hp:520, arm:1, sight:8, st:1, d:'트로이군의 먹을 것이 쌓여 있다' },
+  ship:   { name:'그리스의 배', n:3, hp:1500, arm:2, sight:10, st:1, d:'불타면 고향으로 돌아갈 수 없다' },
+});
 const BKEYS = ['house','barracks','altar','forge','tower','uniq','beast'];
 const BNAME = {
+  troy: { temple:'프리아모스의 궁전', uniq:'성벽 병참소', beast:'말 조련장' },
   athena:  { temple:'아크로폴리스', beast:'헤파이스토스 공방', uniq:'아카데메이아' }, poseidon:{ temple:'바다의 신전', beast:'괴물의 해식굴', uniq:'성스러운 샘' },
   hades:   { temple:'저승의 궁전', barracks:'해골 납골당', house:'망자의 오두막', beast:'지옥견의 굴', uniq:'묘지', forge:'영혼 대장간', tower:'영혼의 탑' }, jupiter: { temple:'카피톨리움', barracks:'군단 병영', beast:'독수리 둥지', uniq:'군단 본영' },
 };
-const UNIQ_D = { athena:'병사 값이 12% 싸지고 훈련이 25% 빨라지며, 영웅 경험치가 25% 늘어난다', poseidon:'가까운 아군을 끊임없이 회복시킨다', hades:'22초마다 망자가 한 명씩 공짜로 일어난다(묘지마다 넷까지)', jupiter:'넓은 둘레의 아군 공격 속도 +15%, 방어 +2' };
+const UNIQ_D = { troy:'가까운 아군을 회복시킨다', athena:'병사 값이 12% 싸지고 훈련이 25% 빨라지며, 영웅 경험치가 25% 늘어난다', poseidon:'가까운 아군을 끊임없이 회복시킨다', hades:'22초마다 망자가 한 명씩 공짜로 일어난다(묘지마다 넷까지)', jupiter:'넓은 둘레의 아군 공격 속도 +15%, 방어 +2' };
 const bname = (f, k) => (BNAME[f] && BNAME[f][k]) || BLD[k].name;
 /* 강화 */
 const TECH = {
@@ -115,19 +134,34 @@ const HEROES = {
   romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:730, atk:30, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
   aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:755, atk:28, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
 };
+Object.assign(HEROES, {
+  achilles: { name:'아킬레우스', f:'athena', sub:'발뒤꿈치 말고는 다치지 않는 전사', story:1, hp:860, atk:36, arm:4.5, range:2.5, cd:1.02, spd:4.9, s:['pelion','styxskin','wrath'] },
+  patroclus:{ name:'파트로클로스', f:'athena', sub:'아킬레우스의 갑옷을 입은 벗', story:1, look:'achilles', hp:760, atk:31, arm:4, range:2.5, cd:1.1, spd:4.6, s:['pelion','warcry','wrath'] },
+  hector:   { name:'헥토르', f:'troy', sub:'트로이를 떠받치는 왕자', story:1, hp:900, atk:33, arm:5, range:2.2, cd:1.15, spd:4.3, s:['bulwark','rally','lastwall'] },
+  paris:    { name:'파리스', f:'troy', sub:'헬레네를 데려온 왕자', story:1, hp:620, atk:32, arm:1.5, range:10.5, cd:1.25, spd:4.4, proj:'arrow', s:['venomshot','arrowrain','heelshot'] },
+});
 const HKEYS = Object.keys(HEROES);
 
 /* 기술 설명. v=등급별 수치 */
 const SKILLS = {
+  pelion:   { name:'펠리온의 창', icon:'barbed-spear', cd:7, d:r=>`번개처럼 파고들며 지나간 적에게 ${[85,135,190][r]} 피해` },
+  styxskin: { name:'스틱스의 몸', icon:'breastplate', cd:18, d:r=>`${[4,5,6][r]}초 동안 받는 피해 ${[65,75,85][r]}% 감소, 적의 공격을 끌어온다` },
+  wrath:    { name:'아킬레우스의 분노', sn:'분노', icon:'sun-spear', cd:48, ult:1, d:r=>`10초 동안 공격 속도 ${[80,120][r]}%, 이동 속도가 오르고 휩쓸어 벤다. 쓰러뜨릴 때마다 회복` },
+  bulwark:  { name:'방패 돌진', icon:'shield-reflect', cd:9, d:r=>`방패로 들이받아 ${[75,120,170][r]} 피해와 1.1초 기절` },
+  rally:    { name:'성벽의 깃발', icon:'flying-flag', cd:18, d:r=>`8초 동안 주변 아군 공격 ${[20,30,40][r]}%, 방어 증가` },
+  lastwall: { name:'최후의 성벽', icon:'flaming-claw', cd:46, ult:1, d:r=>`불타는 칼을 크게 휘둘러 넓게 ${[240,370][r]} 피해와 화상` },
+  venomshot:{ name:'독화살', icon:'poison-bottle', cd:8, d:r=>`${[60,95,135][r]} 피해와 5초 동안 독` },
+  arrowrain:{ name:'화살비', icon:'arrow-cluster', cd:14, d:r=>`넓은 땅에 화살을 퍼부어 한 발에 ${[34,46,60][r]} 피해` },
+  heelshot: { name:'아폴론의 화살', icon:'broadhead-arrow', cd:46, ult:1, d:r=>`아폴론이 이끄는 화살. 한 명에게 ${[340,520][r]} 피해와 기절` },
   harpe:    { name:'하르페 질주', icon:'scythe', cd:8,  d:r=>`적 사이를 꿰뚫고 달리며 ${[70,115,165][r]} 피해` },
   gorgon:   { name:'메두사의 눈', icon:'medusa-head', cd:15, d:r=>`앞쪽 부채꼴의 적을 ${[1.8,2.4,3][r]}초 동안 돌로 만든다` },
   talaria:  { name:'날개 샌들', icon:'feathered-wing', cd:42, ult:1, d:r=>`솟구쳤다 내려찍어 넓게 ${[260,400][r]} 피해와 기절` },
   axes:     { name:'열두 도끼', icon:'broadhead-arrow', cd:8, d:r=>`일직선의 적을 모두 꿰뚫어 ${[75,120,170][r]} 피해` },
-  siren:    { name:'세이렌의 노래', icon:'lyre', cd:14, d:r=>`${[4,5,6][r]}초 동안 노래가 흐르는 땅의 적을 느리게 하고 피해` },
-  horse:    { name:'트로이의 목마', icon:'trojan-horse', cd:55, ult:1, d:r=>`목마를 떨어뜨려 ${[180,280][r]} 피해, 안에서 병사 ${[4,6][r]}명이 쏟아진다` },
+  siren:    { name:'세이렌의 노래', sn:'세이렌', icon:'lyre', cd:14, d:r=>`${[4,5,6][r]}초 동안 노래가 흐르는 땅의 적을 느리게 하고 피해` },
+  horse:    { name:'트로이의 목마', sn:'목마', icon:'trojan-horse', cd:55, ult:1, d:r=>`목마를 떨어뜨려 ${[180,280][r]} 피해, 안에서 병사 ${[4,6][r]}명이 쏟아진다` },
   hurl:     { name:'청동 창 투척', icon:'thrown-spear', cd:7, d:r=>`한 명에게 ${[120,190,270][r]} 피해, 영웅은 잠시 기절` },
   warcry:   { name:'전우의 함성', icon:'sonic-shout', cd:16, d:r=>`8초 동안 주변 아군 공격력 ${[20,30,40][r]}% 증가` },
-  aristeia: { name:'신을 찌른 창', icon:'sun-spear', cd:50, ult:1, d:r=>`10초 동안 공격 속도 ${[70,110][r]}% 증가, 주변까지 베고 피를 흡수` },
+  aristeia: { name:'신을 찌른 창', sn:'신의 창', icon:'sun-spear', cd:50, ult:1, d:r=>`10초 동안 공격 속도 ${[70,110][r]}% 증가, 주변까지 베고 피를 흡수` },
   labyrinth:{ name:'미궁 돌파', icon:'maze', cd:9, d:r=>`돌진해 부딪힌 적을 1.2초 기절, ${[65,105,150][r]} 피해` },
   thread:   { name:'아리아드네의 실', icon:'yarn', cd:12, d:r=>`먼 적을 끌어와 ${[80,130,180][r]} 피해와 1.5초 기절` },
   bullrage: { name:'황소 사냥', icon:'charging-bull', cd:45, ult:1, d:r=>`땅을 세 번 울려 매번 ${[110,170][r]} 피해와 밀어내기` },
@@ -159,6 +193,9 @@ const SKILLS = {
 
 /* 신의 기적 (신앙으로 쓴다) */
 const POWERS = {
+  hymn:    { name:'아폴론의 노래', icon:'lyre', cost:40, cd:22, r:7, ally:1, as:'spring', d:'아군을 회복시킨다' },
+  plague:  { name:'아폴론의 역병', icon:'fog', cost:65, cd:30, r:8, as:'styx', d:'적을 병들게 해 느리게 하고 생명을 깎는다' },
+  sunfall: { name:'태양의 화살', icon:'sun-spear', cost:130, cd:55, r:8, as:'spears', d:'빛의 화살이 쏟아진다' },
   aegis:   { name:'아이기스', icon:'shield-reflect', cost:40, cd:22, r:7, ally:1, d:'8초 동안 아군이 받는 피해 65% 감소' },
   wisdom:  { name:'올빼미의 지혜', icon:'owl', cost:65, cd:30, r:8, ally:1, d:'아군을 회복하고 영웅 기술을 즉시 준비시킨다' },
   spears:  { name:'팔라스의 창비', icon:'spears', cost:130, cd:55, r:8, d:'황금 창이 5초 동안 쏟아진다' },
@@ -185,6 +222,8 @@ const FORMS = {
 
 /* 이름만 봐서는 모를 말의 뜻. 단추를 한 번 누르면 이름 옆에 작게 뜬다 */
 const MEAN = {
+  pelion:'스승 케이론이 펠리온 산의 나무로 깎아 준 창', styxskin:'어머니가 저승의 강 스틱스에 담가 다치지 않는 몸이 되었다. 손에 쥔 발뒤꿈치만 빼고', wrath:'서사시 《일리아스》는 이 분노의 노래로 시작한다',
+  bulwark:'헥토르의 방패', rally:'성벽에 걸린 트로이의 깃발', lastwall:'헥토르가 버티는 한 트로이는 무너지지 않는다', heelshot:'활의 신 아폴론은 트로이 편이었다',
   aegis:'아테나가 드는 신의 방패', wisdom:'올빼미는 아테나의 새', spears:'팔라스는 아테나의 다른 이름', spring:'포세이돈이 땅을 찔러 솟게 한 물', quake:'포세이돈은 지진의 신이기도 하다',
   raise:'망자는 죽은 사람', styx:'스틱스는 저승을 흐르는 강', tartarus:'저승에서 가장 깊은 감옥', bolt:'제우스의 무기', victoria:'빅토리아, 그리스 이름은 니케',
   harpe:'하르페는 메두사를 벤 굽은 칼', gorgon:'메두사는 눈이 마주친 사람을 돌로 만든다', talaria:'헤르메스 신의 날개 달린 신발', axes:'도끼 열두 자루를 화살 하나로 꿰뚫은 솜씨', siren:'세이렌은 노래로 뱃사람을 홀리는 괴물', horse:'병사를 숨겨 트로이를 무너뜨린 나무 말', aristeia:'전쟁의 신 아레스까지 찌른 창',
@@ -194,7 +233,7 @@ const MEAN = {
   achspear:'아킬레우스가 쓰던 창', lionhide:'칼이 들지 않는 사자의 가죽', sandals:'날개 달린 신발', ambrosia:'신들이 먹는 음식', golden:'신들의 정원에서 자라는 황금 사과', harmonia:'여신 하르모니아가 결혼 선물로 받은 목걸이', hydrablood:'머리 여럿 달린 뱀의 독', prometheus:'신에게서 훔쳐 사람에게 준 불', helmhades:'쓰면 모습이 사라지는 투구', lyre:'짐승까지 홀린 음악가의 악기', labrys:'크레타 왕의 양날 도끼',
 };
 /* 건물 이름의 뜻 */
-const BMEAN = { athena:{ temple:'도시에서 가장 높은 언덕의 신전', beast:'대장장이 신의 작업장', uniq:'철학자 플라톤이 가르치던 학교' }, poseidon:{ beast:'파도가 깎아 만든 동굴' }, hades:{ barracks:'뼈를 모셔 둔 곳', beast:'저승 문을 지키는 개의 굴' }, jupiter:{ temple:'로마의 언덕에 선 제우스의 신전' } };
+const BMEAN = { troy:{ temple:'트로이의 늙은 왕 프리아모스가 사는 곳' }, athena:{ temple:'도시에서 가장 높은 언덕의 신전', beast:'대장장이 신의 작업장', uniq:'철학자 플라톤이 가르치던 학교' }, poseidon:{ beast:'파도가 깎아 만든 동굴' }, hades:{ barracks:'뼈를 모셔 둔 곳', beast:'저승 문을 지키는 개의 굴' }, jupiter:{ temple:'로마의 언덕에 선 제우스의 신전' } };
 /* 싸움터에서 만나는 것들 */
 const WHO = { satyr:'염소 다리를 한 숲의 괴물', kentaur:'반은 사람, 반은 말', gorgon:'머리카락이 뱀인 괴물. 쏘아 맞힌 상대를 느리게 한다', minotaur:'황소 머리를 한 거인', hydra:'머리가 여럿 달린 뱀', hound:'오리온을 따르는 사냥개', wolf:'로물루스를 따르는 늑대' };
 
@@ -217,29 +256,5 @@ const RELICS = {
 };
 const RKEYS = Object.keys(RELICS);
 
-/* 원정 지도의 신전 — 실제 유적의 경위도 */
-const SITES = [
-  { id:'roma',    name:'카피톨리움', at:'로마', lon:12.483, lat:41.893, home:'jupiter', bonus:'모집 비용 -8%', b:{cost:.08}, map:'plain' },
-  { id:'cumae',   name:'쿠마이',     at:'시빌라의 동굴', lon:14.054, lat:40.848, bonus:'시작 신앙 +25', b:{faith:25}, map:'gorge' },
-  { id:'paestum', name:'파이스툼',   at:'루카니아', lon:15.005, lat:40.42, bonus:'시작 금 +60', b:{gold:60}, map:'plain' },
-  { id:'syracuse',name:'시라쿠사이', at:'시켈리아', lon:15.293, lat:37.06, bonus:'신전 체력 +25%', b:{statue:.25}, map:'strait' },
-  { id:'croton',  name:'헤라 라키니아', at:'크로톤', lon:17.205, lat:39.03, bonus:'근접 병사 체력 +8%', b:{inf:.08}, map:'strait' },
-  { id:'acheron', name:'네크로만테이온', at:'아케론 강', lon:20.534, lat:39.236, home:'hades', bonus:'신앙 수입 +20%', b:{fi:.2}, map:'gorge' },
-  { id:'olympia', name:'올림피아',   at:'엘리스', lon:21.63, lat:37.638, bonus:'영웅 경험치 +20%', b:{xp:.2}, map:'plain' },
-  { id:'delphi',  name:'델포이',     at:'파르나소스 산', lon:22.501, lat:38.482, bonus:'기적 재사용 -15%', b:{pcd:.15}, map:'gorge' },
-  { id:'dion',    name:'디온',       at:'올림포스 기슭', lon:22.49, lat:40.17, bonus:'신수 체력 +10%', b:{myth:.1}, map:'gorge' },
-  { id:'tainaron',name:'타이나론',   at:'세상 끝의 곶', lon:22.483, lat:36.402, bonus:'돌격 공격 +8%', b:{cav:.08}, map:'strait' },
-  { id:'isthmia', name:'이스트미아', at:'코린토스', lon:22.993, lat:37.916, home:'poseidon', bonus:'이동 속도 +5%', b:{spd:.05}, map:'strait' },
-  { id:'athens',  name:'파르테논',   at:'아테나이', lon:23.727, lat:37.972, home:'athena', bonus:'방어 +1', b:{arm:1}, map:'plain' },
-  { id:'samothrace',name:'사모트라케', at:'위대한 신들의 성소', lon:25.53, lat:40.5, bonus:'부활 시간 -25%', b:{rev:.25}, map:'strait' },
-  { id:'delos',   name:'델로스',     at:'아폴론의 섬', lon:25.267, lat:37.401, bonus:'원거리 공격 +8%', b:{rng:.08}, map:'strait' },
-  { id:'knossos', name:'크노소스',   at:'크레타', lon:25.163, lat:35.298, bonus:'영웅 체력 +10%', b:{hero:.1}, map:'gorge' },
-  { id:'troy',    name:'일리온',     at:'트로이', lon:26.239, lat:39.957, bonus:'영웅 공격 +10%', b:{hatk:.1}, map:'plain' },
-  { id:'ephesus', name:'아르테미시온', at:'에페소스', lon:27.364, lat:37.95, bonus:'금 수입 +10%', b:{gi:.1}, map:'plain' },
-  { id:'lindos',  name:'린도스',     at:'로도스', lon:28.088, lat:36.091, bonus:'시작 병사 +2', b:{sq:1}, map:'strait' },
-];
-const LINKS = [['roma','cumae'],['cumae','paestum'],['paestum','croton'],['paestum','syracuse'],['syracuse','croton'],['croton','acheron'],['syracuse','olympia'],
-  ['acheron','delphi'],['acheron','dion'],['acheron','olympia'],['delphi','isthmia'],['delphi','dion'],['olympia','isthmia'],['olympia','tainaron'],['isthmia','athens'],['isthmia','tainaron'],
-  ['athens','delos'],['athens','troy'],['tainaron','knossos'],['delos','knossos'],['delos','ephesus'],['dion','samothrace'],['samothrace','troy'],['troy','ephesus'],['ephesus','lindos'],['knossos','lindos']];
 const MAPS = { plain:'들판', gorge:'협곡', strait:'해협' };
 const DIFF = { easy:{name:'쉬움',inc:.62,think:2.4,wk:9,str:.8,wave:300,first:330,cap:26}, normal:{name:'보통',inc:.84,think:1.5,wk:13,str:.92,wave:200,first:250,cap:40}, hard:{name:'어려움',inc:1.05,think:.8,wk:18,str:1.05,wave:140,first:170,cap:56}, god:{name:'신의 시험',inc:1.35,think:.6,wk:20,str:1.15,wave:110,first:140,cap:70} };

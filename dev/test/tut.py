@@ -11,7 +11,7 @@ with sync_playwright() as p:
     if SK: E("SET.tut=0; G.sk={a:'%s',b:'jupiter',m:'plain',d:'easy',h:0}; showSkirmish()"%god); time.sleep(.3); pg.tap('[data-a="go"]')
     else: s('title'); pg.touchscreen.tap(W*.25,H*.52); time.sleep(.6); s('menu'); pg.tap('[data-a="new"]'); 
     if not SK:
-        time.sleep(.5); pg.evaluate(f"document.querySelector('[data-a=\"pick:{god}\"]').scrollIntoView()"); time.sleep(.4); pg.tap(f'[data-a="pick:{god}"]')
+        time.sleep(.5); pg.evaluate(f"document.querySelector('[data-a=\"pick:{god}\"]').scrollIntoView()"); time.sleep(.4); pg.tap(f'[data-a="pick:{god}"]'); time.sleep(1); s('map'); pg.tap('[data-a="go"]'); time.sleep(.8); s('talk'); pg.tap('.skip')
     pg.wait_for_function("G.st==='battle'",timeout=90000); time.sleep(1.2); s('intro')
     print('첫 화면', E("[G.cfg.name,TUT.on,TUT.i,World.W&&World.W.tut]"))
     if not SK: pg.tap('[data-t="next"]')

@@ -26,30 +26,32 @@ const LAYOUT = {
   strait: { tp: [[-32, 28, 'satyr'], [32, 24, 'kentaur']], mid: 'gorgon', edge: 'sea',
     mt: [[0, 21, 4, 20, 2.6, 6]], wt: [[-60, 7, -16, 12, 3.6], [16, 12, 60, 9, 3.6]], ford: [[-31, 11, 6.5], [30, 11, 6.5]] },
 };
+/* 이야기 싸움터(free): 맞은편을 만들지 않고 적은 대로 놓는다. T 신전, road 길, pr 놓인 것, flat 고른 땅, eg 네 가장자리 [종류, 안으로 들어온 만큼] */
 function buildMap(kind, seed) {
-  const L = LAYOUT[kind], N = makeNoise(seed), mir = a => a.concat(a.map(s => s.length > 4 ? [-s[0], -s[1], -s[2], -s[3], ...s.slice(4)] : [-s[0], -s[1], s[2]]));
+  const L = LAYOUT[kind], N = makeNoise(seed), FR = L.free, mir = a => FR ? a || [] : a.concat(a.map(s => s.length > 4 ? [-s[0], -s[1], -s[2], -s[3], ...s.slice(4)] : [-s[0], -s[1], s[2]]));
   const mt = mir(L.mt), wt = mir(L.wt), fd = mir(L.ford);
-  const temples = [{ x: 1, z: HOME, main: 1, own: 0 }, { x: -1, z: -HOME, main: 1, own: 1 }];
-  L.tp.forEach(t => { temples.push({ x: t[0], z: t[1], camp: t[2], own: -1 }, { x: -t[0], z: -t[1], camp: t[2], own: -1 }); });
-  temples.push({ x: 0, z: 0, camp: L.mid, own: -1, mid: 1 });
+  const temples = FR ? L.T.map(t => ({ ...t })) : [{ x: 1, z: HOME, main: 1, own: 0 }, { x: -1, z: -HOME, main: 1, own: 1 }];
+  if (!FR) { L.tp.forEach(t => { temples.push({ x: t[0], z: t[1], camp: t[2], own: -1 }, { x: -t[0], z: -t[1], camp: t[2], own: -1 }); }); temples.push({ x: 0, z: 0, camp: L.mid, own: -1, mid: 1 }); }
+  const props = FR ? (L.pr || []).map(p => ({ ...p })) : [], flat = L.flat || [];
   // 금맥: 신전 뒤쪽(가장자리 쪽)에 활처럼
-  const ores = []; temples.forEach((t, k) => { const n = t.main ? 8 : t.mid ? 6 : 5, R = t.main ? 12.5 : 10, dir = t.main ? Math.atan2(t.z, 0) : t.mid ? 0 : Math.atan2(t.z * .6, t.x); for (let i = 0; i < n; i++) { let a = t.mid ? (i < 3 ? -.42 + i * .42 : Math.PI - .42 + (i - 3) * .42) : dir + (i - (n - 1) / 2) * (t.main ? .33 : .36); const q = i % 2 ? .6 : 0; ores.push({ x: Math.floor((t.x + Math.cos(a) * (R + q)) / 2) * 2 + 1, z: Math.floor((t.z + Math.sin(a) * (R + q)) / 2) * 2 + 1, temple: k, rich: t.mid ? 1 : 0 }); } });
-  const roads = [], T = temples, add = (a, b) => roads.push([T[a].x, T[a].z, T[b].x, T[b].z]);
+  const ores = []; temples.forEach((t, k) => { if (t.dry) return; const n = t.main ? 8 : t.mid ? 6 : 5, R = t.main ? 12.5 : 10, dir = t.main ? Math.atan2(t.z, 0) : t.mid ? 0 : Math.atan2(t.z * .6, t.x); for (let i = 0; i < n; i++) { let a = t.mid ? (i < 3 ? -.42 + i * .42 : Math.PI - .42 + (i - 3) * .42) : dir + (i - (n - 1) / 2) * (t.main ? .33 : .36); const q = i % 2 ? .6 : 0; ores.push({ x: Math.floor((t.x + Math.cos(a) * (R + q)) / 2) * 2 + 1, z: Math.floor((t.z + Math.sin(a) * (R + q)) / 2) * 2 + 1, temple: k, rich: t.mid ? 1 : 0 }); } });
+  const roads = FR ? L.road || [] : [], T = temples, add = (a, b) => FR || roads.push([T[a].x, T[a].z, T[b].x, T[b].z]);
   add(0, 2); add(0, 4); add(1, 3); add(1, 5); add(2, 6); add(4, 6); add(3, 6); add(5, 6); add(2, 5); add(4, 3);
   const sn = (x, z, s, o) => (N.f(x * s + 40, z * s + 40, o) + N.f(-x * s + 40, -z * s + 40, o)) * .7;
   function height(x, z) {
     let h = .55 + sn(x, z, .055, 3) * 1.0, m = 0, w = 0; const j = sn(x, z, .13, 3);
     const ex = 48 - Math.abs(x), ez = 72 - Math.abs(z);
     const side = L.edge === 'sea' ? 1 : L.edge === 'mt' ? 0 : (x * (z || 1) < 0 ? 1 : 0), eb = Math.min(ex, ez) + j * 2.6;
-    if (side) w = Math.max(w, sst(4.6, .6, eb)); else m = Math.max(m, sst(4.6, .4, eb) * (8 + j * 6));
+    if (FR) for (const [k, d] of [['b', 72 - z], ['t', 72 + z], ['l', 48 + x], ['r', 48 - x]]) { const e = L.eg[k], q = d - e[1] + j * 2.6; if (e[0] === 'sea') w = Math.max(w, sst(4.6, .6, q)); else if (e[0] === 'mt') m = Math.max(m, sst(4.6, .4, q) * (8 + j * 6)); }
+    else if (side) w = Math.max(w, sst(4.6, .6, eb)); else m = Math.max(m, sst(4.6, .4, eb) * (8 + j * 6));
     for (const s of mt) { const d = segDist(x, z, s) + j * 2; m = Math.max(m, sst(s[4] + 1.5, s[4] - 1.8, d) * s[5] * (.85 + sn(x, z, .2, 3) * .35)); }
     for (const s of wt) { const d = segDist(x, z, s) + j * 1.6; w = Math.max(w, sst(s[4] + 1.5, s[4] - 1.6, d)); }
     let f = 0; for (const s of fd) f = Math.max(f, sst(s[2] + 1, s[2] - 2, hyp(x - s[0], z - s[1]) + j));
     h = lerp(h, -3.1, w); if (f && h < -.32) h = lerp(h, -.32, f);
-    let fl = 0; for (const t of temples) { const d = hyp(x - t.x, z - t.z), R = t.main ? 21 : 13; fl = Math.max(fl, sst(R + 4, R - 1, d)); } const eg = sst(1.5, 5, Math.min(ex, ez)); fl *= eg;
-    h += m * (1 - fl) * .82 * (1 - .75 * sst(56, 66, z)); return { h: lerp(h, 1.1, fl), m: m * (1 - fl), w: w * (1 - fl), f };
+    let fl = 0; for (const t of temples) { const d = hyp(x - t.x, z - t.z), R = t.main ? 21 : 13; fl = Math.max(fl, sst(R + 4, R - 1, d)); } for (const q of flat) fl = Math.max(fl, sst(q[2] + 4, q[2] - 1, hyp(x - q[0], z - q[1]))); for (const p of props) if (p.b && !p.nf) fl = Math.max(fl, sst(4, 1, Math.max(Math.abs(x - p.x) - p.b[0], Math.abs(z - p.z) - p.b[1]))); const eg = FR ? 1 : sst(1.5, 5, Math.min(ex, ez)); fl *= eg;
+    h += m * (1 - fl) * .82 * (FR ? 1 : 1 - .75 * sst(56, 66, z)); return { h: lerp(h, 1.1, fl), m: m * (1 - fl), w: w * (1 - fl), f };
   }
   const pass = new Uint8Array(GX * GZ);
-  for (let j = 0; j < GZ; j++) for (let i = 0; i < GX; i++) { const x = -MW / 2 + (i + .5) * CELL, z = -MH / 2 + (j + .5) * CELL, q = height(x, z); pass[j * GX + i] = q.h > -.75 && q.m < 1.25 ? 1 : 0; }
-  return { kind, seed, temples, ores, roads, mt, wt, fd, height, base: pass, pass: pass.slice(), cost: new Uint8Array(GX * GZ), noise: N };
+  for (let j = 0; j < GZ; j++) for (let i = 0; i < GX; i++) { const x = -MW / 2 + (i + .5) * CELL, z = -MH / 2 + (j + .5) * CELL, q = height(x, z); pass[j * GX + i] = q.h > -.75 && q.m < 1.25 ? 1 : 0; if (pass[j * GX + i]) for (const p of props) if (p.b && Math.abs(x - p.x) < p.b[0] + .1 && Math.abs(z - p.z) < p.b[1] + .1) { pass[j * GX + i] = 0; break; } }
+  return { props, pave: L.pave || [], free: FR || 0, sand: L.sand, fires: L.fires || [], dirt: L.dirt || 0, kind, seed, temples, ores, roads, mt, wt, fd, height, base: pass, pass: pass.slice(), cost: new Uint8Array(GX * GZ), noise: N };
 }

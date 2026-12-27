@@ -5,4 +5,5 @@
 - three.js r159: MIT License, https://github.com/mrdoob/three.js
 - 작은 아이콘: game-icons.net(Lorc, Delapouite 외), CC BY 3.0, https://game-icons.net . 색과 크기를 바꿔 썼다
 - 글꼴 Hahmlet, IBM Plex Sans KR: SIL Open Font License 1.1. 쓰는 글자만 추렸다
-- 해안선: Natural Earth, 퍼블릭 도메인
+- 이야기 그림과 지도: 생성형 AI로 만들었다(Higgsfield). 큰 줄거리는 《일리아스》와 트로이 전쟁 신화를 따르고, 대사와 싸움의 세부는 새로 썼다
+- 옛 버전(v0.6까지)의 원정 지도 해안선: Natural Earth, 퍼블릭 도메인
