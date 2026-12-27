@@ -1,0 +1,208 @@
+/* ───────── 라스트 템플 : 데이터 ───────── */
+const VER = '0.4';
+
+/* 진영 = 믿는 신 */
+const FACTIONS = {
+  athena: { id:'athena', wk:'worker', god:'아테나', name:'아테나의 백성', land:'아티카', col:'#2c6bd6', hi:'#8fc0ff', fire:'#ffd25a', gold:'#f2c14e', icon:'owl',
+    line:'지혜와 방패의 여신', trait:'방진', traitDesc:'병사 넷 이상이 뭉치면 받는 피해 25% 감소',
+    heroes:['perseus','odysseus','diomedes'], units:['hoplite','toxotes','hippeus','talos'], powers:['aegis','wisdom','spears'], temple:'greek' },
+  poseidon: { id:'poseidon', wk:'worker', god:'포세이돈', name:'포세이돈의 백성', land:'코린토스', col:'#0f9f9a', hi:'#8ff3ea', fire:'#6ef0ff', gold:'#e9d9a0', icon:'trident',
+    line:'바다와 지진의 신', trait:'밀물', traitDesc:'이동 속도 8% 증가, 얕은 물에서 체력 회복',
+    heroes:['theseus','bellerophon','orion'], units:['triton','nereid','hippocamp','cyclops'], powers:['spring','quake','tsunami'], temple:'sea' },
+  hades: { id:'hades', wk:'gravekeeper', god:'하데스', name:'저승의 군세', land:'에레보스', col:'#7a3fc4', hi:'#d3a6ff', fire:'#7dffb4', gold:'#b9c7a8', icon:'crowned-skull',
+    line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 20% 확률로 망자가 되어 싸운다',
+    heroes:['thanatos','persephone','charon'], units:['shade','erinys','empusa','cerberus'], powers:['raise','styx','tartarus'], temple:'dark' },
+  jupiter: { id:'jupiter', wk:'worker', god:'유피테르', name:'로마 군단', land:'라티움', col:'#c42f2a', hi:'#ffb199', fire:'#ff9a3c', gold:'#ffd257', icon:'eagle-emblem',
+    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'훈련 시간 15% 단축, 공격 속도 8% 증가',
+    heroes:['hercules','romulus','aeneas'], units:['legion','pilum','equites','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
+};
+const FKEYS = Object.keys(FACTIONS);
+const NEUTRAL = { col:'#b9a67c', hi:'#fff2cf', fire:'#ffcf87', gold:'#c9b78a', god:'주인 없는 신', name:'중립' };
+
+/* 병종. kind: inf 근접 / rng 원거리 / cav 돌격 / myth 신수 — 상성: 근접 > 돌격 > 원거리 > 신수 > 근접 */
+/* cost 금, f 신앙, pop 인구, t 훈련 시간, at 만드는 건물, tier 신전 단계 */
+const UNITS = {
+  worker:  { name:'일꾼', kind:'wrk', cost:50, pop:1, t:10, at:'temple', hp:90, atk:6, arm:0, cd:1.3, range:1.4, spd:4.1, model:'worker', r:.45, sight:9, d:'금을 캐고, 건물을 짓고, 신전에서 기도한다' },
+  gravekeeper:{ name:'무덤지기', kind:'wrk', cost:50, pop:1, t:10, at:'temple', hp:90, atk:6, arm:0, cd:1.3, range:1.4, spd:4.1, model:'gravekeeper', r:.45, sight:9, d:'금을 캐고, 건물을 짓고, 신전에서 기도한다' },
+
+  hoplite: { name:'호플리테스', kind:'inf', cost:70, pop:1, t:12, at:'barracks', hp:244, atk:16.5, arm:3, cd:1.25, range:1.7, spd:3.7, model:'hoplite', d:'창과 둥근 방패의 보병. 넷 이상 뭉치면 방진으로 단단해진다' },
+  toxotes: { name:'톡소타이', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:126, atk:17.5, arm:0, cd:1.5, range:9, spd:3.9, proj:'arrow', model:'toxotes', d:'멀리서 활을 쏜다. 신수에게 강하다' },
+  hippeus: { name:'히페이스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:390, atk:28, arm:2, cd:1.3, range:2.2, spd:5.9, model:'hippeus', r:.8, d:'빠른 기병. 원거리 병사를 짓밟는다' },
+  talos:   { name:'청동 거인 탈로스', sn:'탈로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1880, atk:68, arm:6, cd:2, range:2.6, spd:3.2, model:'talos', r:1.3, splash:2.4, big:1, d:'헤파이스토스가 만든 청동 거인. 주먹이 땅을 울린다' },
+
+  triton:  { name:'트리톤 전사', sn:'트리톤', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:212, atk:15.5, arm:2, cd:1.25, range:1.9, spd:3.8, model:'triton', d:'삼지창을 든 바다의 전사. 얕은 물에서 회복한다' },
+  nereid:  { name:'네레이스', kind:'rng', cost:100, pop:1, t:13, at:'barracks', hp:120, atk:14, arm:0, cd:1.5, range:8.5, spd:3.9, proj:'water', model:'nereid', heal:4, d:'물의 님프. 싸우면서 다친 아군을 회복시킨다' },
+  hippocamp:{ name:'히포캄포스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:350, atk:26, arm:2, cd:1.25, range:2.2, spd:6.1, model:'hippocamp', r:.8, d:'해마를 탄 기수. 가장 빠르다' },
+  cyclops: { name:'키클롭스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1450, atk:68, arm:3, cd:2.3, range:9, spd:3, proj:'boulder', model:'cyclops', r:1.3, splash:2.6, big:1, d:'외눈 거인. 바위를 던져 한꺼번에 뭉갠다' },
+
+  shade:   { name:'망자', kind:'inf', cost:60, pop:1, t:9, at:'barracks', hp:172, atk:13, arm:1.5, cd:1.15, range:1.6, spd:3.9, model:'shade', d:'값싸고 빨리 모이는 해골 병사' },
+  erinys:  { name:'에리니스', kind:'rng', cost:105, pop:1, t:13, at:'barracks', hp:130, atk:15, arm:0, cd:1.45, range:7.5, spd:4.3, proj:'curse', model:'erinys', fly:1, d:'날아다니는 복수의 여신. 지형을 넘는다' },
+  empusa:  { name:'엠푸사', kind:'cav', cost:135, f:20, pop:2, t:15, at:'beast', tier:2, hp:330, atk:26, arm:1, cd:1.1, range:1.8, spd:6, model:'empusa', leech:.25, r:.6, d:'불꽃 머리의 흡혈귀. 준 피해만큼 회복한다' },
+  cerberus:{ name:'케르베로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1600, atk:50, arm:4, cd:1.35, range:2.6, spd:4, model:'cerberus', r:1.4, splash:2.3, big:1, d:'머리 셋 달린 저승의 개' },
+
+  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:228, atk:16, arm:4, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 글라디우스의 군단병' },
+  pilum:   { name:'벨리테스', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:126, atk:19.5, arm:.5, cd:1.8, range:8, spd:4, proj:'javelin', model:'pilum', d:'투창을 던지는 늑대 가죽의 경보병' },
+  equites: { name:'에퀴테스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:360, atk:27, arm:2.5, cd:1.3, range:2.2, spd:5.9, model:'equites', r:.8, d:'로마의 기병' },
+  aquila:  { name:'유피테르의 독수리', sn:'독수리', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1200, atk:54, arm:2, cd:1.7, range:6, spd:5.2, proj:'spark', model:'aquila', r:1.2, splash:2.2, fly:1, big:1, d:'벼락을 쏘는 거대한 독수리' },
+
+  /* 소환되는 것 */
+  hound:   { name:'별의 사냥개', kind:'cav', hp:284, atk:20, arm:1, cd:1, range:1.6, spd:6.05, model:'hound', r:.6, summon:1 },
+  wolf:    { name:'늑대', kind:'cav', hp:310, atk:21, arm:1, cd:1, range:1.6, spd:5.9, model:'wolf', r:.6, summon:1 },
+
+  /* 신전을 지키는 중립 괴물 */
+  satyr:   { name:'사티로스', kind:'inf', hp:230, atk:11, arm:1, cd:1.2, range:1.6, spd:3.86, model:'satyr', xp:26, gold:15 },
+  kentaur: { name:'켄타우로스', kind:'rng', hp:320, atk:16, arm:1, cd:1.6, range:8.5, spd:4.7, model:'kentaur', proj:'arrow', r:.8, xp:40, gold:24 },
+  gorgon:  { name:'고르곤', kind:'rng', hp:540, atk:20, arm:2, cd:1.7, range:7.5, spd:3.36, model:'gorgon', proj:'curse', r:.7, xp:58, gold:34, slow:1 },
+  minotaur:{ name:'미노타우로스', kind:'myth', hp:1650, atk:42, arm:4, cd:1.7, range:2.4, spd:3.7, model:'minotaur', r:1.2, xp:130, gold:70, splash:2, big:1 },
+  hydra:   { name:'히드라', kind:'myth', hp:3000, atk:44, arm:5, cd:1.5, range:4.6, spd:2.35, model:'hydra', proj:'venom', r:1.9, xp:260, gold:160, splash:2.6, big:1 },
+};
+
+/* 건물. n=칸 수(한 칸 2), g=금 f=신앙 t=짓는 시간 */
+const BLD = {
+  temple:  { name:'본신전', n:5, hp:3600, arm:5, sight:14, pop:12, atk:28, range:11.5, cd:1.15, proj:'holy' },
+  shrine:  { name:'신전', n:4, hp:1500, arm:4, sight:12, pop:6, atk:15, range:10, cd:1.4, proj:'holy' },
+  house:   { name:'집', n:2, cost:80, t:14, hp:520, arm:1, sight:8, pop:8, d:'인구 한도 +8' },
+  barracks:{ name:'병영', n:3, cost:140, t:24, hp:1100, arm:3, sight:9, d:'근접 병사와 원거리 병사를 훈련한다' },
+  altar:   { name:'영웅의 제단', n:3, cost:120, t:20, hp:900, arm:3, sight:9, max:1, d:'영웅을 부르고 되살린다' },
+  forge:   { name:'대장간', n:3, cost:130, t:22, hp:900, arm:3, sight:8, max:1, req:'barracks', d:'병사의 무기와 갑옷을 강화한다' },
+  tower:   { name:'망루', n:2, cost:110, t:18, hp:800, arm:4, sight:12, atk:22, range:11, cd:1.1, proj:'arrow', req:'barracks', d:'다가오는 적을 쏜다' },
+  uniq:    { name:'성소', n:3, cost:150, f:30, t:24, hp:900, arm:2, sight:9, max:2, req:'barracks', d:'' },
+  beast:   { name:'신수 우리', n:3, cost:180, f:40, t:28, hp:1200, arm:3, sight:9, tier:2, req:'barracks', d:'돌격 병사와 거대한 신수를 부른다' },
+};
+const BKEYS = ['house','barracks','altar','forge','tower','uniq','beast'];
+const BNAME = {
+  athena:  { temple:'아크로폴리스', beast:'헤파이스토스 공방', uniq:'아카데메이아' }, poseidon:{ temple:'바다의 신전', beast:'괴물의 해식굴', uniq:'성스러운 샘' },
+  hades:   { temple:'저승의 궁전', barracks:'해골 납골당', house:'망자의 오두막', beast:'지옥견의 굴', uniq:'묘지', forge:'영혼 대장간', tower:'영혼의 탑' }, jupiter: { temple:'카피톨리움', barracks:'군단 병영', beast:'독수리 둥지', uniq:'군단 본영' },
+};
+const UNIQ_D = { athena:'병사 값이 12% 싸지고 훈련이 25% 빨라지며, 영웅 경험치가 25% 늘어난다', poseidon:'가까운 아군을 끊임없이 회복시킨다', hades:'22초마다 망자가 한 명씩 공짜로 일어난다(묘지마다 넷까지)', jupiter:'넓은 둘레의 아군 공격 속도 +15%, 방어 +2' };
+const bname = (f, k) => (BNAME[f] && BNAME[f][k]) || BLD[k].name;
+/* 강화 */
+const TECH = {
+  atk: { name:'무기 단련', d:'모든 병사 공격력 +12%', cost:[110,180,260], f:[20,60,110], t:[32,42,52] },
+  arm: { name:'갑옷 단련', d:'모든 병사 방어 +2', cost:[110,180,260], f:[20,60,110], t:[32,42,52] },
+  myst:{ name:'신비', d:'영웅 기술과 기적의 위력 +12%', cost:[90,150,220], f:[40,80,130], t:[32,42,52] },
+};
+const HERO_COST = [[100,0,14],[200,50,20],[300,100,24]];
+const POP_MAX = 70;
+const SUMMON_LIFE = 28;
+const COUNTER = { inf:'cav', cav:'rng', rng:'myth', myth:'inf' };
+const KIND_NAME = { wrk:'일꾼', hero:'영웅', inf:'근접', rng:'원거리', cav:'돌격', myth:'신수' };
+
+/* 영웅. s=[기술1, 기술2, 궁극기] */
+const HEROES = {
+  perseus:  { name:'페르세우스', f:'athena', sub:'메두사를 벤 자', hp:717, atk:29, arm:3.5, range:2.2, cd:1.15, spd:4.47, s:['harpe','gorgon','talaria'] },
+  odysseus: { name:'오디세우스', f:'athena', sub:'꾀 많은 이타카의 왕', hp:602, atk:31, arm:1.5, range:10.5, cd:1.35, spd:4.21, proj:'arrow', s:['axes','siren','horse'] },
+  diomedes: { name:'디오메데스', f:'athena', sub:'신을 찌른 전사', hp:768, atk:30, arm:3.5, range:2.3, cd:1.1, spd:4.3, s:['hurl','warcry','aristeia'] },
+  theseus:  { name:'테세우스', f:'poseidon', sub:'미궁을 나온 왕자', hp:768, atk:28, arm:4, range:2.2, cd:1.15, spd:4.39, s:['labyrinth','thread','bullrage'] },
+  bellerophon:{ name:'벨레로폰', f:'poseidon', sub:'페가수스의 기수', hp:678, atk:30, arm:2, range:3, cd:1.2, spd:5.68, fly:1, mount:1, s:['dive','leadspear','gale'] },
+  orion:    { name:'오리온', f:'poseidon', sub:'별이 된 사냥꾼', hp:640, atk:31, arm:1.5, range:10.5, cd:1.3, spd:4.3, proj:'star', s:['multishot','hounds','starfall'] },
+  thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:790, atk:33, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
+  persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:640, atk:27, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
+  charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:880, atk:29, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
+  hercules: { name:'헤르쿨레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:31, arm:4, range:2.4, cd:1.35, spd:4.21, s:['club','lionskin','labors'] },
+  romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:730, atk:30, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
+  aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:755, atk:28, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
+};
+const HKEYS = Object.keys(HEROES);
+
+/* 기술 설명. v=등급별 수치 */
+const SKILLS = {
+  harpe:    { name:'하르페 질주', icon:'scythe', cd:8,  d:r=>`적 사이를 꿰뚫고 달리며 ${[70,115,165][r]} 피해` },
+  gorgon:   { name:'메두사의 눈', icon:'medusa-head', cd:15, d:r=>`앞쪽 부채꼴의 적을 ${[1.8,2.4,3][r]}초 동안 돌로 만든다` },
+  talaria:  { name:'날개 샌들', icon:'feathered-wing', cd:42, ult:1, d:r=>`솟구쳤다 내려찍어 넓게 ${[260,400][r]} 피해와 기절` },
+  axes:     { name:'열두 도끼', icon:'broadhead-arrow', cd:8, d:r=>`일직선의 적을 모두 꿰뚫어 ${[75,120,170][r]} 피해` },
+  siren:    { name:'세이렌의 노래', icon:'lyre', cd:14, d:r=>`${[4,5,6][r]}초 동안 노래가 흐르는 땅의 적을 느리게 하고 피해` },
+  horse:    { name:'트로이의 목마', icon:'trojan-horse', cd:55, ult:1, d:r=>`목마를 떨어뜨려 ${[180,280][r]} 피해, 안에서 병사 ${[4,6][r]}명이 쏟아진다` },
+  hurl:     { name:'청동 창 투척', icon:'thrown-spear', cd:7, d:r=>`한 명에게 ${[120,190,270][r]} 피해, 영웅은 잠시 기절` },
+  warcry:   { name:'전우의 함성', icon:'sonic-shout', cd:16, d:r=>`8초 동안 주변 아군 공격력 ${[20,30,40][r]}% 증가` },
+  aristeia: { name:'신을 찌른 창', icon:'sun-spear', cd:50, ult:1, d:r=>`10초 동안 공격 속도 ${[70,110][r]}% 증가, 주변까지 베고 피를 흡수` },
+  labyrinth:{ name:'미궁 돌파', icon:'maze', cd:9, d:r=>`돌진해 부딪힌 적을 1.2초 기절, ${[65,105,150][r]} 피해` },
+  thread:   { name:'아리아드네의 실', icon:'yarn', cd:12, d:r=>`먼 적을 끌어와 ${[80,130,180][r]} 피해와 1.5초 기절` },
+  bullrage: { name:'황소 사냥', icon:'charging-bull', cd:45, ult:1, d:r=>`땅을 세 번 울려 매번 ${[110,170][r]} 피해와 밀어내기` },
+  dive:     { name:'급강하', icon:'pegasus', cd:9, d:r=>`내리꽂혀 넓게 ${[75,120,170][r]} 피해` },
+  leadspear:{ name:'납 창', icon:'flaming-trident', cd:12, d:r=>`키마이라를 녹인 창. 5초에 걸쳐 ${[140,220,310][r]} 피해` },
+  gale:     { name:'하늘의 질주', icon:'wind-slap', cd:48, ult:1, d:r=>`전장을 가로지르며 지나간 자리의 적에게 ${[230,350][r]} 피해와 밀어내기` },
+  multishot:{ name:'갈래 화살', icon:'arrow-cluster', cd:8, d:r=>`부채꼴로 화살 ${[5,7,9][r]}발, 한 발에 ${[42,56,70][r]} 피해` },
+  hounds:   { name:'시리우스', icon:'hound', cd:26, d:r=>`사냥개 ${[1,2,3][r]}마리를 부른다` },
+  starfall: { name:'별자리 낙하', icon:'falling-star', cd:50, ult:1, d:r=>`넓은 땅에 별 ${[12,18][r]}개가 떨어진다` },
+  reap:     { name:'영혼 수확', icon:'reaper-scythe', cd:8, d:r=>`낫을 크게 돌려 ${[70,112,158][r]} 피해, 준 피해의 30% 회복` },
+  deathkiss:{ name:'죽음의 입맞춤', icon:'death-skull', cd:13, d:r=>`${[110,170,240][r]} 피해. 체력 30% 아래면 두 배` },
+  dread:    { name:'조종', icon:'ringing-bell', cd:48, ult:1, d:r=>`주변 적이 ${[2.5,3.5][r]}초 달아나고 ${[150,240][r]} 피해` },
+  seeds:    { name:'석류 씨앗', icon:'apple-seeds', cd:8, d:r=>`한 명에게 ${[85,135,190][r]} 피해, 주변 아군 ${[45,70,100][r]} 회복` },
+  winter:   { name:'겨울의 숨', icon:'snowflake-2', cd:13, d:r=>`서리를 내려 ${[60,95,135][r]} 피해와 4초 둔화` },
+  spring2:  { name:'봄의 귀환', icon:'flowers', cd:55, ult:1, d:r=>`주변 아군을 크게 회복하고 망자 ${[4,7][r]}명을 일으킨다` },
+  oar:      { name:'노 후려치기', icon:'paddles', cd:8, d:r=>`${[65,105,150][r]} 피해와 밀어내기` },
+  fare:     { name:'뱃삯', icon:'two-coins', cd:15, d:r=>`${[90,145,205][r]} 피해. 이 기술로 쓰러뜨리면 금 ${[25,40,60][r]}` },
+  ferry:    { name:'저승의 나룻배', icon:'drakkar', cd:55, ult:1, d:r=>`나룻배가 지나가며 ${[200,320][r]} 피해, 망자 ${[4,6][r]}명이 내린다` },
+  club:     { name:'곤봉 강타', icon:'wood-club', cd:9, d:r=>`땅을 내리쳐 ${[80,130,185][r]} 피해와 1.2초 기절` },
+  lionskin: { name:'네메아의 가죽', icon:'lion', cd:16, d:r=>`6초 동안 받는 피해 ${[40,50,60][r]}% 감소, 적의 공격을 끌어온다` },
+  labors:   { name:'열두 과업', icon:'strong', cd:52, ult:1, d:r=>`12초 동안 거인이 되어 체력 ${[500,900][r]}과 휩쓸기 공격을 얻는다` },
+  wolfrush: { name:'늑대의 돌격', icon:'wolf-head', cd:8, d:r=>`달려들어 ${[80,125,175][r]} 피해, 잠시 공격 속도 증가` },
+  shewolf:  { name:'암늑대의 부름', icon:'wolf-howl', cd:26, d:r=>`늑대 ${[1,2,3][r]}마리를 부른다` },
+  founding: { name:'로마 건국', icon:'flying-flag', cd:55, ult:1, d:r=>`군기를 꽂아 12초 동안 주변 아군 공격과 방어 증가, 병사 ${[3,5][r]}명 합류` },
+  venus:    { name:'베누스의 가호', icon:'healing-shield', cd:12, d:r=>`주변 아군 ${[55,90,130][r]} 회복, 보호막 생성` },
+  vulcan:   { name:'불카누스의 검', icon:'flaming-claw', cd:9, d:r=>`앞을 불길로 베어 ${[80,125,175][r]} 피해와 화상` },
+  comet:    { name:'율리우스의 별', icon:'burning-meteor', cd:50, ult:1, d:r=>`혜성을 떨어뜨려 ${[300,460][r]} 피해와 화상` },
+};
+
+/* 신의 기적 (신앙으로 쓴다) */
+const POWERS = {
+  aegis:   { name:'아이기스', icon:'shield-reflect', cost:40, cd:22, r:7, ally:1, d:'8초 동안 아군이 받는 피해 65% 감소' },
+  wisdom:  { name:'올빼미의 지혜', icon:'owl', cost:65, cd:30, r:8, ally:1, d:'아군을 회복하고 영웅 기술을 즉시 준비시킨다' },
+  spears:  { name:'팔라스의 창비', icon:'spears', cost:130, cd:55, r:8, d:'황금 창이 5초 동안 쏟아진다' },
+  spring:  { name:'솟는 샘', icon:'water-fountain', cost:40, cd:22, r:7, ally:1, d:'6초 동안 아군을 회복시키는 샘' },
+  quake:   { name:'대지 흔들기', icon:'earth-crack', cost:70, cd:32, r:8, d:'피해와 2초 기절. 건물에 세 배 피해' },
+  tsunami: { name:'해일', icon:'big-wave', cost:130, cd:55, r:7, d:'파도가 앞으로 밀려가며 모두 휩쓴다' },
+  raise:   { name:'망자의 부름', icon:'raise-zombie', cost:45, cd:24, r:7, ally:1, d:'망자 5명을 일으킨다' },
+  styx:    { name:'스틱스의 안개', icon:'fog', cost:65, cd:30, r:8, d:'7초 동안 적을 느리게 하고 생명을 빨아들인다' },
+  tartarus:{ name:'타르타로스의 문', icon:'vortex', cost:130, cd:55, r:8, d:'적을 빨아들인 뒤 터진다' },
+  bolt:    { name:'벼락', icon:'lightning-trio', cost:40, cd:16, r:3.5, d:'한 곳에 강한 피해와 기절' },
+  victoria:{ name:'승리의 여신', icon:'laurels-trophy', cost:65, cd:32, r:8, ally:1, d:'10초 동안 아군 공격 속도 45% 증가' },
+  storm:   { name:'천둥 폭풍', icon:'lightning-storm', cost:130, cd:55, r:9, d:'6초 동안 벼락이 연달아 떨어진다' },
+};
+
+const TIER_COST = [0,240,400], TIER_FAITH = [0,60,150], TIER_TIME = [0,40,55];
+
+/* 유물 */
+const RELICS = {
+  achspear: { name:'펠리온의 창', icon:'barbed-spear', d:'공격력 +14', atk:14 },
+  lionhide: { name:'네메아의 가죽', icon:'lion', d:'방어 +4', arm:4 },
+  sandals:  { name:'헤르메스의 샌들', icon:'winged-leg', d:'이동 속도 +18%', spd:.18 },
+  ambrosia: { name:'암브로시아', icon:'honey-jar', d:'초당 체력 7 회복', regen:7 },
+  golden:   { name:'헤스페리데스의 사과', icon:'shiny-apple', d:'체력 +260', hp:260 },
+  harmonia: { name:'하르모니아의 목걸이', icon:'gem-necklace', d:'기술 재사용 22% 단축', cdr:.22 },
+  hydrablood:{ name:'히드라의 독', icon:'poison-bottle', d:'공격에 독 피해가 더해진다', poison:26 },
+  fleece:   { name:'황금 양털', icon:'ram-profile', d:'금 +1.6/초', gold:1.6 },
+  prometheus:{ name:'프로메테우스의 불', icon:'torch', d:'기술 피해 +25%', sp:.25 },
+  helmhades:{ name:'하데스의 투구', icon:'visored-helm', d:'적을 쓰러뜨릴 때 체력 40 회복', killheal:40 },
+  lyre:     { name:'오르페우스의 리라', icon:'lyre', d:'주변 아군 초당 3 회복', aura:3 },
+  labrys:   { name:'미노스의 도끼', icon:'battered-axe', d:'공격이 주변까지 닿는다', cleave:.35 },
+};
+const RKEYS = Object.keys(RELICS);
+
+/* 원정 지도의 신전 — 실제 유적의 경위도 */
+const SITES = [
+  { id:'roma',    name:'카피톨리움', at:'로마', lon:12.483, lat:41.893, home:'jupiter', bonus:'모집 비용 -8%', b:{cost:.08}, map:'plain' },
+  { id:'cumae',   name:'쿠마이',     at:'시빌라의 동굴', lon:14.054, lat:40.848, bonus:'시작 신앙 +25', b:{faith:25}, map:'gorge' },
+  { id:'paestum', name:'파이스툼',   at:'루카니아', lon:15.005, lat:40.42, bonus:'시작 금 +60', b:{gold:60}, map:'plain' },
+  { id:'syracuse',name:'시라쿠사이', at:'시켈리아', lon:15.293, lat:37.06, bonus:'신전 체력 +25%', b:{statue:.25}, map:'strait' },
+  { id:'croton',  name:'헤라 라키니아', at:'크로톤', lon:17.205, lat:39.03, bonus:'근접 병사 체력 +8%', b:{inf:.08}, map:'strait' },
+  { id:'acheron', name:'네크로만테이온', at:'아케론 강', lon:20.534, lat:39.236, home:'hades', bonus:'신앙 수입 +20%', b:{fi:.2}, map:'gorge' },
+  { id:'olympia', name:'올림피아',   at:'엘리스', lon:21.63, lat:37.638, bonus:'영웅 경험치 +20%', b:{xp:.2}, map:'plain' },
+  { id:'delphi',  name:'델포이',     at:'파르나소스 산', lon:22.501, lat:38.482, bonus:'기적 재사용 -15%', b:{pcd:.15}, map:'gorge' },
+  { id:'dion',    name:'디온',       at:'올림포스 기슭', lon:22.49, lat:40.17, bonus:'신수 체력 +10%', b:{myth:.1}, map:'gorge' },
+  { id:'tainaron',name:'타이나론',   at:'세상 끝의 곶', lon:22.483, lat:36.402, bonus:'돌격 공격 +8%', b:{cav:.08}, map:'strait' },
+  { id:'isthmia', name:'이스트미아', at:'코린토스', lon:22.993, lat:37.916, home:'poseidon', bonus:'이동 속도 +5%', b:{spd:.05}, map:'strait' },
+  { id:'athens',  name:'파르테논',   at:'아테나이', lon:23.727, lat:37.972, home:'athena', bonus:'방어 +1', b:{arm:1}, map:'plain' },
+  { id:'samothrace',name:'사모트라케', at:'위대한 신들의 성소', lon:25.53, lat:40.5, bonus:'부활 시간 -25%', b:{rev:.25}, map:'strait' },
+  { id:'delos',   name:'델로스',     at:'아폴론의 섬', lon:25.267, lat:37.401, bonus:'원거리 공격 +8%', b:{rng:.08}, map:'strait' },
+  { id:'knossos', name:'크노소스',   at:'크레타', lon:25.163, lat:35.298, bonus:'영웅 체력 +10%', b:{hero:.1}, map:'gorge' },
+  { id:'troy',    name:'일리온',     at:'트로이', lon:26.239, lat:39.957, bonus:'영웅 공격 +10%', b:{hatk:.1}, map:'plain' },
+  { id:'ephesus', name:'아르테미시온', at:'에페소스', lon:27.364, lat:37.95, bonus:'금 수입 +10%', b:{gi:.1}, map:'plain' },
+  { id:'lindos',  name:'린도스',     at:'로도스', lon:28.088, lat:36.091, bonus:'시작 병사 +2', b:{sq:1}, map:'strait' },
+];
+const LINKS = [['roma','cumae'],['cumae','paestum'],['paestum','croton'],['paestum','syracuse'],['syracuse','croton'],['croton','acheron'],['syracuse','olympia'],
+  ['acheron','delphi'],['acheron','dion'],['acheron','olympia'],['delphi','isthmia'],['delphi','dion'],['olympia','isthmia'],['olympia','tainaron'],['isthmia','athens'],['isthmia','tainaron'],
+  ['athens','delos'],['athens','troy'],['tainaron','knossos'],['delos','knossos'],['delos','ephesus'],['dion','samothrace'],['samothrace','troy'],['troy','ephesus'],['ephesus','lindos'],['knossos','lindos']];
+const MAPS = { plain:'들판', gorge:'협곡', strait:'해협' };
+const DIFF = { easy:{name:'쉬움',inc:.62,think:2.4,wk:9,str:.8,wave:300,first:330,cap:26}, normal:{name:'보통',inc:.84,think:1.5,wk:13,str:.92,wave:200,first:250,cap:40}, hard:{name:'어려움',inc:1.05,think:.8,wk:18,str:1.05,wave:140,first:170,cap:56}, god:{name:'신의 시험',inc:1.35,think:.6,wk:20,str:1.15,wave:110,first:140,cap:70} };
