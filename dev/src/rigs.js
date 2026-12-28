@@ -86,6 +86,8 @@ const RIGSET = {
 };
 for (const [k, w, st] of [['robber', 'iron', { att: { c: 'heavy', a: 6, b: 34, hit: .45 } }], ['robber~pine', 'pine', { att: { c: 'throw2', a: 0, b: 30, hit: .5 } }], ['robber~mallet', 'mallet', { att: { c: 'heavy', a: 4, b: 40, hit: .5 } }]]) { RIGSET[k] = { ...H_SMASH, ...st }; DRESS[k] = [RH(WP[w], { s: 1.05 })]; }
 RIGSET['harpooner~0'] = { ...H_THROW, idle: 'stance' };
+WP.torch = k => { k.add(cyl(.02, .016, .46, 7), { c: '#6b4220', m: mx(0, .1, 0), ao: 0 }); k.add(cyl(.036, .026, .1, 8), { c: '#3a2a20', m: mx(0, .36, 0), ao: 0 }); k.add(cone(.05, .2, 7), { c: '#ff8a2a', c2: '#ffd257', em: 1.6, m: mx(0, .5, 0), ao: 0 }); k.add(ico(.045, 1), { c: '#ffe08a', em: 2, m: mx(0, .44, 0), ao: 0 }); };
+RIGSET.iolaus = HERO({ ...H_SPEAR, att: { c: 'combo', a: 2, b: 26, hit: .5 } }, cL, cSpin); DRESS.iolaus = [RH(WP.torch, { s: 1.2 })];
 Object.assign(DRESS, { orpheus: [LH(WP.lyre, { rot: [.5, .6, 0], off: [.02, .03, .05], s: 1.25 })], ariadne: [RH(WP.orb, { c: '#ff3a3a', s: 1.15 })], hippolyta: [RH(WP.axe, { s: .95 })], geryon: [RH(WP.spear, { len: 1.25, tip: '#ffb06a', em: .4 }), SH(WP.hoplon, { c: '#7a1f1a', s: 1.35 })] });
 /* 다른 도시의 병사: 같은 몸에 다른 옷과 방패 */
 for (const p in TINT) for (const k of ['hoplite', 'toxotes', 'spartan', 'hippeus', 'catapult', 'talos', 'gladiator']) { RIGSET[p + k] = RIGSET[k]; if (DRESS[k]) DRESS[p + k] = DRESS[k]; }

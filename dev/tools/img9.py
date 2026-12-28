@@ -11,14 +11,14 @@ new=[('orpheus',face('orpheus',.3)),('ariadne',face('ariadne',.31)),('hippolyta'
 for p,h in (('k_',.93),('r_',.118),('z_',.36),('h_',.003)): new+=[(p+k,recol(cell(k),h)) for k in ('hoplite','toxotes','spartan','hippeus')]
 new+=[('p_hoplite',recol(cell('hoplite'),.487)),('p_toxotes',recol(cell('toxotes'),.487))]
 def port(k,x,y,w): im=Image.open(V+f'p_{k}.png').convert('RGB'); a,b=im.size; return im.crop((int(x*a),int(y*b),int((x+w)*a),int(y*b+w*a))).resize((S,S),Image.LANCZOS)
-new+=[('procrustes',port('procrustes',.22,.05,.5)),('periph',port('periph',.32,.1,.44)),('sinis',port('sinis',.36,.02,.42)),('boulder_',port('sisyphus',.35,.03,.6))]
+new+=[('iolaus',port('iolaus',.24,.2,.4)),('procrustes',port('procrustes',.22,.05,.5)),('periph',port('periph',.32,.1,.44)),('sinis',port('sinis',.36,.02,.42)),('boulder_',port('sisyphus',.35,.03,.6))]
 idx,C,Rw=T['u']; n=max(idx.values())+1; rows=(n+len(new)+C-1)//C; o=Image.new('RGBA',(S*C,S*rows)); o.paste(U,(0,0))
 for k,c in new: idx[k]=n; o.paste(c.resize((S,S),Image.LANCZOS),(n%C*S,n//C*S)); n+=1
 T['u']=[idx,C,rows]; o.save(O+'units.webp',quality=86,method=6)
 if os.path.exists(V+'icons.png'):
     im=Image.open(V+'icons.png').convert('RGB'); w,h=im.size; idx,C,Rw=T['s']; B=Image.open(BK+'skills.webp').convert('RGB'); Z=B.width//C; n=max(idx.values())+1; K=['snare','guide','corona','lullaby','charm','lament']; rows=(n+len(K)+C-1)//C; o=Image.new('RGB',(Z*C,Z*rows)); o.paste(B,(0,0))
     for i,k in enumerate(K): x,y=i%3,i//3; q=im.crop((int((x+.035)*w/3),int((y+.035)*h/2),int((x+.965)*w/3),int((y+.965)*h/2))).resize((Z,Z),Image.LANCZOS); idx[k]=n; o.paste(q,(n%C*Z,n//C*Z)); n+=1
-    idx['axewhirl']=idx['warcry']; T['s']=[idx,C,rows]; o.save(O+'skills.webp',quality=86,method=6)
+    idx['axewhirl']=idx['warcry']; idx['torchfire']=idx['vulcan']; idx['cheer']=idx['guide']; idx['firering']=idx['comet']; T['s']=[idx,C,rows]; o.save(O+'skills.webp',quality=86,method=6)
 j=s.index('{'); open(R+'src/atlas.js','w').write(s[:j]+json.dumps(T,separators=(',',':'),ensure_ascii=False)+s[s.rindex('}')+1:])
 def sv(src,dst,W,crop=None):
     im=Image.open(V+src+'.png').convert('RGB')

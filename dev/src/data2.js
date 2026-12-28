@@ -37,6 +37,7 @@ Object.assign(UNITS, {
   geryon: { name: '게리온', kind: 'myth', hp: 7200, atk: 62, arm: 6, cd: 1.7, range: 3, spd: 3.6, model: 'geryon', r: 1.6, splash: 2.4, big: 1, boss: 1 },
   ladon:  { name: '용 라돈', kind: 'myth', hp: 4200, atk: 44, arm: 4, cd: 1.6, range: 6.5, spd: 1.8, model: 'hydra', proj: 'spark', sc: 1.05, r: 1.9, splash: 2.4, big: 1, boss: 1 },
   cerbK:  { name: '케르베로스', kind: 'myth', hp: 5400, atk: 50, arm: 5, cd: 1.3, range: 3, spd: 4.2, model: 'cerberus', sc: 1.5, r: 2, splash: 2.4, big: 1, boss: 1 },
+  thrax:  { name: '트라키아의 왕', kind: 'myth', hp: 3400, atk: 46, arm: 5, cd: 1.5, range: 2.6, spd: 4, model: 'robber', sc: 1.14, r: 1.1, splash: 1.4, big: 1, boss: 1 },
   /* 짐승 */
   hind:   { name: '황금 뿔의 사슴', sn: '사슴', kind: 'cav', hp: 900, atk: 0, arm: 9, cd: 9, range: .1, spd: 7.2, model: 'hind', r: .8, civ: 1 },
   boar:   { name: '에리만토스의 멧돼지', sn: '멧돼지', kind: 'myth', hp: 2600, atk: 42, arm: 5, cd: 1.5, range: 2.4, spd: 4.6, model: 'boar', r: 1.4, big: 1, boss: 1 },
@@ -54,6 +55,7 @@ Object.assign(BLD, {
   chest:  { name: '바다 밑의 상자', n: 1, hp: 160, arm: 0, sight: 5, st: 1, m: 'b_gold', d: '반지가 들어 있을지도 모른다' },
   kship:  { name: '크레타의 배', n: 3, hp: 900, arm: 1, sight: 9, st: 1, m: 'b_ship', d: '뒤쫓지 못하게 구멍을 낸다' },
   dam:    { name: '둑', n: 3, hp: 900, arm: 2, sight: 6, st: 1, m: 'b_wall', d: '무너뜨리면 강물이 쏟아진다' },
+  dung:   { name: '삼십 년 묵은 소똥', n: 2, hp: 900, arm: 3, sight: 3, st: 1, m: 'b_gold~dung', d: '삽으로는 백 년이 걸린다. 강물로 씻어 낸다' },
   stall:  { name: '마구간', n: 3, hp: 700, arm: 1, sight: 7, st: 1, m: 'b_house', d: '사나운 말이 갇혀 있다' },
 });
 for (const k of ['gate', 'store', 'ship']) BLD[k].m = { gate: 'b_gate', store: 'b_house', ship: 'b_ship' }[k];
@@ -74,7 +76,8 @@ Object.assign(HEROES, {
   orpheus:  { name: '오르페우스', f: 'hades', sub: '돌까지 울린 노래꾼', story: 1, hp: 600, atk: 24, arm: 1.5, range: 9, cd: 1.3, spd: 4.4, proj: 'holy', s: ['lullaby', 'charm', 'lament'] },
   hippolyta:{ name: '히폴리타', f: 'amazon', sub: '황금 허리띠의 아마존 여왕', story: 1, hp: 880, atk: 34, arm: 4, range: 2.4, cd: 1.05, spd: 4.8, s: ['axewhirl', 'warcry', 'aristeia'] },
 });
-HKEYS.push('ariadne', 'orpheus', 'hippolyta');
+HEROES.iolaus = { name: '이올라오스', f: 'jupiter', sub: '횃불을 든 헤라클레스의 조카', story: 1, hp: 610, atk: 27, arm: 2, range: 2.4, cd: 1, spd: 4.9, s: ['torchfire', 'cheer', 'firering'] };
+HKEYS.push('ariadne', 'orpheus', 'hippolyta', 'iolaus');
 Object.assign(SKILLS, {
   snare:   { name: '붉은 실', icon: 'yarn', cd: 11, d: r => `먼 적을 실로 감아 끌어와 ${[80, 130, 180][r]} 피해와 1.5초 기절` },
   guide:   { name: '길잡이', icon: 'healing-shield', cd: 12, d: r => `주변 아군 ${[55, 90, 130][r]} 회복, 보호막 생성` },
@@ -84,5 +87,10 @@ Object.assign(SKILLS, {
   lament:  { name: '돌을 울린 노래', sn: '애가', icon: 'sonic-shout', cd: 48, ult: 1, d: r => `주변 적 모두에게 ${[150, 240][r]} 피해를 주고 달아나게 하며, 아군을 ${[120, 200][r]} 회복시킨다` },
   axewhirl:{ name: '도끼 돌리기', icon: 'battered-axe', cd: 8, d: r => `도끼를 크게 돌려 ${[70, 112, 158][r]} 피해` },
 });
-Object.assign(MEAN, { snare: '미궁을 빠져나오게 해 준 그 실', guide: '아리아드네가 길을 일러 주었다', corona: '아리아드네의 관은 하늘에 올라 별자리가 되었다', lullaby: '세 머리 달린 개도 잠들게 한 노래', charm: '짐승과 나무까지 따라왔다는 노래', lament: '저승의 왕도 눈물을 흘렸다는 노래' });
-Object.assign(WHO, { bull: '포세이돈이 크레타에 보낸 흰 황소', aster: '크레타 왕비가 낳은, 황소 머리를 한 거인', giant: '크레타 섬을 하루 세 바퀴 도는 청동 거인', lionN: '칼도 화살도 들지 않는 가죽을 가진 사자', hydraL: '머리를 자르면 둘이 돋는 물뱀', geryon: '몸 하나에 머리 셋인 거인', ladon: '황금 사과를 지키는 잠들지 않는 용', cerbK: '죽은 자를 내보내지 않는 저승의 개', hind: '사냥의 여신 아르테미스가 아끼는 사슴', boar: '에리만토스 산의 멧돼지', stymph: '청동 깃털을 화살처럼 쏘는 새', mare: '트라키아 왕이 기르던, 사람을 무는 말', periph: '쇠몽둥이로 나그네를 때려눕히던 산적', sinis: '소나무를 휘어 나그네를 튕겨 날리던 산적', procr: '나그네를 침대에 눕혀 키가 크면 자르고 작으면 늘이던 산적' });
+Object.assign(SKILLS, {
+  torchfire: { name: '횃불 휘두르기', sn: '횃불', icon: 'torch', cd: 8, d: r => `앞을 불길로 휩쓸어 ${[80, 125, 175][r]} 피해와 화상` },
+  cheer:   { name: '힘내요 삼촌', icon: 'rally-the-troops', cd: 13, d: r => `주변 아군 ${[55, 90, 130][r]} 회복, 보호막 생성` },
+  firering:{ name: '불의 고리', icon: 'fire-ring', cd: 46, ult: 1, d: r => `둘레에 불의 고리를 터뜨려 ${[190, 300][r]} 피해와 화상, 밀어낸다` },
+});
+Object.assign(MEAN, { torchfire: '히드라의 목을 지진 그 불', cheer: '힘든 일마다 곁을 지킨 조카의 응원', firering: '횃불 하나로 늪을 밝혔다', snare: '미궁을 빠져나오게 해 준 그 실', guide: '아리아드네가 길을 일러 주었다', corona: '아리아드네의 관은 하늘에 올라 별자리가 되었다', lullaby: '세 머리 달린 개도 잠들게 한 노래', charm: '짐승과 나무까지 따라왔다는 노래', lament: '저승의 왕도 눈물을 흘렸다는 노래' });
+Object.assign(WHO, { thrax: '사람을 먹는 말을 기르던 왕. 이름이 디오메데스지만 트로이의 디오메데스와 다른 사람', cow: '저녁노을처럼 붉은 게리온의 소', bull: '포세이돈이 크레타에 보낸 흰 황소', aster: '크레타 왕비가 낳은, 황소 머리를 한 거인', giant: '크레타 섬을 하루 세 바퀴 도는 청동 거인', lionN: '칼도 화살도 들지 않는 가죽을 가진 사자', hydraL: '머리를 자르면 둘이 돋는 물뱀', geryon: '몸 하나에 머리 셋인 거인', ladon: '황금 사과를 지키는 잠들지 않는 용', cerbK: '죽은 자를 내보내지 않는 저승의 개', hind: '사냥의 여신 아르테미스가 아끼는 사슴', boar: '에리만토스 산의 멧돼지', stymph: '청동 깃털을 화살처럼 쏘는 새', mare: '트라키아 왕이 기르던, 사람을 무는 말', periph: '쇠몽둥이로 나그네를 때려눕히던 산적', sinis: '소나무를 휘어 나그네를 튕겨 날리던 산적', procr: '나그네를 침대에 눕혀 키가 크면 자르고 작으면 늘이던 산적' });
