@@ -12,6 +12,8 @@ for p,h in (('k_',.93),('r_',.118),('z_',.36),('h_',.003)): new+=[(p+k,recol(cel
 new+=[('p_hoplite',recol(cell('hoplite'),.487)),('p_toxotes',recol(cell('toxotes'),.487))]
 def port(k,x,y,w): im=Image.open(V+f'p_{k}.png').convert('RGB'); a,b=im.size; return im.crop((int(x*a),int(y*b),int((x+w)*a),int(y*b+w*a))).resize((S,S),Image.LANCZOS)
 new+=[('iolaus',port('iolaus',.24,.2,.4)),('procrustes',port('procrustes',.22,.05,.5)),('periph',port('periph',.32,.1,.44)),('sinis',port('sinis',.36,.02,.42)),('boulder_',port('sisyphus',.35,.03,.6))]
+# v1.1 시련: 크로노스 얼굴
+V11=R+'art/v11/'; V0=V; V=V11; new+=[('cronus',port('cronus',.33,.07,.36))]; V=V0
 idx,C,Rw=T['u']; n=max(idx.values())+1; rows=(n+len(new)+C-1)//C; o=Image.new('RGBA',(S*C,S*rows)); o.paste(U,(0,0))
 for k,c in new: idx[k]=n; o.paste(c.resize((S,S),Image.LANCZOS),(n%C*S,n//C*S)); n+=1
 T['u']=[idx,C,rows]; o.save(O+'units.webp',quality=86,method=6)
@@ -26,5 +28,8 @@ def sv(src,dst,W,crop=None):
     w,h=im.size; im.resize((W,int(h*W/w)),Image.LANCZOS).save(R+dst,quality=80,method=6)
 for k in 'orpheus ariadne eurydice hippolyta geryon minos daedalus aegeus eurystheus iolaus atlas hera minotaur procrustes sisyphus periph sinis aethra pallas augeas thrax'.split(): sv('p_'+k,f'img/{k}.webp',600)
 for k in 'rock maze sail wedding throne look lyra jar olympus'.split(): sv('s_'+k,f'story/{k}.webp',960)
+V=V11
+for k in 'ares artemis hermes hephaestus cronus'.split(): sv('p_'+k,f'img/{k}.webp',600)
+sv('s_trial','story/trial.webp',900); V=V0
 for k in ('sea','dead','labor'): sv('map_'+k,f'story/map_{k}.webp',900)
 print(len(new),'칸',rows)

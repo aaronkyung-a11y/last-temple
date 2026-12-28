@@ -23,7 +23,7 @@ Object.assign(LAYOUT, {
 const KN = { easy: .7, normal: 1, hard: 1.2, god: 1.4 };
 class Story {
   constructor(B, o) {
-    this.B = B; this.o = o; this.d = CH[o.id]; this.tm = []; this.wh = []; this.obj = []; this.vars = {}; this.n = KN[o.diff] || 1; this.home = [0, 40]; this.wt = 0; this.talks = 0; const [S, E] = B.sides; S.fi = this.d.fi ?? .35; E.still = this.d.base > 1 ? 0 : 1; S.mf = this.d.mf; E.pow = this.d.pow || 1; if (this.d.tier) S.tier = this.d.tier; if (!this.d.base) { S.gold = 0; S.faith = 60; S.popX = 99; } S.autoWork = false; this.setup = this.d.setup; this.setup(this, B, S, E); B.tally(); B.hash(); }
+    this.B = B; this.o = o; this.d = o.d || CH[o.id]; this.tm = []; this.wh = []; this.obj = []; this.vars = {}; this.n = KN[o.diff] || 1; this.home = [0, 40]; this.wt = 0; this.talks = 0; const [S, E] = B.sides; S.fi = this.d.fi ?? .35; E.still = this.d.base > 1 ? 0 : 1; S.mf = this.d.mf; E.pow = this.d.pow || 1; if (this.d.tier) S.tier = this.d.tier; if (!this.d.base) { S.gold = 0; S.faith = 60; S.popX = 99; } S.autoWork = false; this.setup = this.d.setup; this.setup(this, B, S, E); B.tally(); B.hash(); }
   /* 때와 조건 */
   at(t, f) { this.tm.push({ t: this.B.t + t, f }); } when(c, f) { this.wh.push({ c, f }); } every(t, n, f) { let i = 0; const g = () => { f(i++); if (i < n) this.at(t, g); }; this.at(t, g); }
   say(who, text, t) { this.B.ev.push({ k: 'say', who, text, t }); }
