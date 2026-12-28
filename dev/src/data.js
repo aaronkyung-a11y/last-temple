@@ -1,5 +1,5 @@
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '1.7';
+const VER = '1.8';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -13,7 +13,7 @@ const FACTIONS = {
     line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 20% 확률로 망자가 되어 싸운다. 여섯이 모이면 망자의 물결',
     heroes:['thanatos','persephone','charon'], form:'swarm', units:['shade','bonebow','erinys','necro','empusa','harpy','cerberus'], powers:['raise','styx','tartarus'], temple:'dark' },
   jupiter: { id:'jupiter', wk:'worker', god:'제우스', name:'로마 군단', land:'라티움', col:'#c42f2a', hi:'#ffb199', fire:'#ff9a3c', gold:'#ffd257', icon:'eagle-emblem',
-    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'훈련 시간 15% 단축, 공격 속도 8% 증가. 여섯이 모이면 거북 대형',
+    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'병사 훈련 시간 15% 단축, 공격 속도 5% 증가. 여섯이 모이면 거북 대형',
     heroes:['hercules','romulus','aeneas'], form:'testudo', units:['legion','pilum','gladiator','centurion','equites','ballista','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
 };
 const FKEYS = Object.keys(FACTIONS);
@@ -44,15 +44,15 @@ const UNITS = {
   crab:    { name:'거대 게', kind:'myth', cost:200, f:35, pop:3, t:20, at:'beast', tier:2, hp:980, atk:31, arm:6, cd:1.6, range:2.2, spd:3.1, model:'crab', r:1.15, splash:1.8, shell:1, d:'단단한 껍데기로 앞을 막는다. 날아오는 것에 맞는 피해가 절반이다' },
   cyclops: { name:'키클롭스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1450, atk:68, arm:3, cd:2.3, range:9, spd:3, proj:'boulder', model:'cyclops', r:1.3, splash:2.6, big:1, d:'외눈 거인. 바위를 던져 한꺼번에 뭉갠다' },
 
-  shade:   { name:'망자', kind:'inf', cost:60, pop:1, t:9, at:'barracks', hp:184, atk:13.6, arm:1.5, cd:1.15, range:1.6, spd:3.9, model:'shade', d:'값싸고 빨리 모이는 해골 병사' },
+  shade:   { name:'망자', kind:'inf', cost:60, pop:1, t:9, at:'barracks', hp:196, atk:15.2, arm:1.5, cd:1.15, range:1.6, spd:3.9, model:'shade', d:'값싸고 빨리 모이는 해골 병사' },
   erinys:  { name:'에리니스', kind:'rng', cost:100, pop:1, t:13, at:'barracks', hp:142, atk:16, arm:0, cd:1.45, range:7.5, spd:4.3, proj:'curse', model:'erinys', fly:1, d:'날아다니는 복수의 여신. 지형을 넘는다' },
   empusa:  { name:'엠푸사', kind:'cav', cost:135, f:20, pop:2, t:15, at:'beast', tier:2, hp:352, atk:27, arm:1.5, cd:1.1, range:1.8, spd:6, model:'empusa', leech:.25, r:.6, d:'불꽃 머리의 흡혈귀. 준 피해만큼 회복한다' },
-  bonebow: { name:'해골 궁수', kind:'rng', cost:75, pop:1, t:10, at:'barracks', hp:116, atk:16.4, arm:0, cd:1.45, range:9.5, spd:3.9, proj:'arrow', model:'bonebow', d:'값싸고 멀리 쏘지만 약하다' },
+  bonebow: { name:'해골 궁수', kind:'rng', cost:75, pop:1, t:10, at:'barracks', hp:122, atk:17.2, arm:0, cd:1.45, range:9.5, spd:3.9, proj:'arrow', model:'bonebow', d:'값싸고 멀리 쏘지만 약하다' },
   necro:   { name:'저승 사제', kind:'rng', cost:140, f:35, pop:2, t:17, at:'barracks', tier:2, hp:172, atk:19, arm:0, cd:1.6, range:8, spd:3.8, proj:'curse', model:'necro', sp:'raise', lim:3, d:'싸움이 벌어지면 땅에서 망자를 일으켜 세운다' },
   harpy:   { name:'하피', kind:'cav', cost:115, f:20, pop:2, t:14, at:'beast', tier:2, hp:236, atk:23, arm:0, cd:.95, range:1.7, spd:6.7, model:'harpy', fly:1, r:.6, vs:{ wrk:1.6 }, steal:3, nf:1, d:'얼굴은 사람, 몸은 새. 날아가 일꾼을 덮치고 때릴 때마다 금을 훔친다' },
   cerberus:{ name:'케르베로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1720, atk:52, arm:4, cd:1.35, range:2.6, spd:4, model:'cerberus', r:1.4, splash:2.3, big:1, d:'머리 셋 달린 저승의 개' },
 
-  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:220, atk:15.6, arm:4, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 짧은 칼을 든 로마 군단병. 여섯이 모이면 거북 대형을 짠다', shield:1 },
+  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:220, atk:15.6, arm:3.5, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 짧은 칼을 든 로마 군단병. 여섯이 모이면 거북 대형을 짠다', shield:1 },
   pilum:   { name:'벨리테스', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:124, atk:18.8, arm:.5, cd:1.8, range:8, spd:4, proj:'javelin', model:'pilum', d:'투창을 던지는 늑대 가죽의 경보병' },
   equites: { name:'에퀴테스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:360, atk:27, arm:2.5, cd:1.3, range:2.2, spd:5.9, model:'equites', r:.8, d:'로마의 기병' },
   gladiator:{ name:'검투사', kind:'inf', cost:90, pop:1, t:12, at:'barracks', hp:196, atk:23, arm:1, cd:.98, range:1.7, spd:4.2, model:'gladiator', killheal:45, nf:1, d:'경기장에서 싸우던 전사. 빠르고 세지만 방어가 약하다. 적을 쓰러뜨리면 체력을 되찾는다' },
@@ -256,5 +256,5 @@ const RELICS = {
 };
 const RKEYS = Object.keys(RELICS);
 
-const MAPS = { plain:'들판', gorge:'협곡', strait:'해협' };
+const MAPS = { plain:'들판', gorge:'협곡', strait:'해협', isles:'군도', ridge:'설산', grove:'숲' };
 const DIFF = { easy:{name:'쉬움',inc:.62,think:2.4,wk:9,str:.8,wave:300,first:330,cap:26}, normal:{name:'보통',inc:.84,think:1.5,wk:13,str:.92,wave:200,first:250,cap:40}, hard:{name:'어려움',inc:1.05,think:.8,wk:18,str:1.05,wave:140,first:170,cap:56}, god:{name:'신의 시험',inc:1.35,think:.6,wk:20,str:1.15,wave:110,first:140,cap:70} };

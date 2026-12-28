@@ -1,6 +1,8 @@
 /* ───────── 여럿이 함께: 규칙과 받아 그리기 (통신과 무관. node 에서도 돈다) ───────── */
 /* 한 편을 둘이 함께 이끈다. 신전, 일꾼, 건물은 함께 쓰고, 금과 신앙은 반씩 나누어 각자 쓰며, 병사와 영웅은 뽑은 사람의 것이다.
    방장의 휴대폰이 싸움을 계산하고(Battle), 다른 휴대폰은 그 결과를 받아 그린다(Mirror). 화면의 명령은 모두 B.do(이름, ...) 하나로 지나간다 */
+/* 친구 대전은 모두 영웅 둘과 함께 시작한다. 병사로 싸우는 두 신은 몇 명을 더 데리고 시작해 처음 힘을 맞춘다 */
+var WITH = { hades: { shade: 3 }, jupiter: { legion: 2 } };
 const num = (v, a, b) => Number.isFinite(+v) ? clamp(+v, a, b) : null;
 const mineU = (B, u) => u.own === undefined || u.own === B.me_;
 const OPS = {
@@ -37,7 +39,7 @@ REASON.seat = '기도할 자리가 없습니다'; REASON.dark = '보이지 않�
     act(p, n, a) { const S = this.sides.find(S => S.pl && S.pl.includes(p)); if (!S || this.over || !Object.prototype.hasOwnProperty.call(OPS, n)) return 'no'; const c = S.cur; S.cur = S.pl.length > 1 ? S.pl.indexOf(p) : -1; let r; try { r = OPS[n](this, S, p, ...a); } catch (e) { r = 'no'; } S.cur = c; return r ?? ''; },
     /* mp: 편마다 [{p, hero}]. 비어 있으면 컴퓨터가 이끈다. 누구나 영웅 둘과 함께 시작한다 */
     mpSetup(mp, me) {
-      this.mp = 1; this.me_ = me; this.sides.forEach((S, i) => { S.pl = (mp[i] || []).map(q => q.p); S.cur = -1; if (S.pl.length > 1) this.purse(S); const T = S.main, d = T.z > 0 ? 1 : -1, H = (mp[i] || []).map(q => q.hero); for (const h of S.F.heroes) if (H.length < 2 && !H.includes(h)) H.push(h); S.order = [...H, ...S.F.heroes.filter(h => !H.includes(h))]; H.forEach((h, k) => { const u = this.addHero(S, h, T.x + (k ? 7 : -7), T.z - d * 5); u.a = d > 0 ? Math.PI : 0; if (S.pl.length) u.own = S.pl[k % S.pl.length]; }); S.popX = 8; S.gold += 90; }); this.ev.length = 0; this.hash(); this.tally(); for (const S of this.sides) this.seeFor(S, 1); this.viewAs(me); },
+      this.mp = 1; this.me_ = me; this.sides.forEach((S, i) => { S.pl = (mp[i] || []).map(q => q.p); S.cur = -1; if (S.pl.length > 1) this.purse(S); const T = S.main, d = T.z > 0 ? 1 : -1, H = (mp[i] || []).map(q => q.hero); for (const h of S.F.heroes) if (H.length < 2 && !H.includes(h)) H.push(h); S.order = [...H, ...S.F.heroes.filter(h => !H.includes(h))]; H.forEach((h, k) => { const u = this.addHero(S, h, T.x + (k ? 7 : -7), T.z - d * 5); u.a = d > 0 ? Math.PI : 0; if (S.pl.length) u.own = S.pl[k % S.pl.length]; }); S.popX = 8; S.gold += 90; const X = WITH[S.f]; if (X) { let i = 0; for (const k in X) for (let n = 0; n < X[k]; n++, i++) { const u = this.mk(k, S.i, T.x + (i - 1.5) * 1.8, T.z - d * 8); u.a = d > 0 ? Math.PI : 0; if (S.pl.length) u.own = S.pl[i % S.pl.length]; } } }); this.ev.length = 0; this.hash(); this.tally(); for (const S of this.sides) this.seeFor(S, 1); this.viewAs(me); },
     /* 할 일이 정해진 싸움(거인 사냥, 신전 지키기)을 함께 할 때 */
     mpStory(mp, me) { this.mp = 1; this.me_ = me; this.sides.forEach((S, i) => { S.pl = (mp[i] || []).map(q => q.p); S.cur = -1; if (S.pl.length > 1) this.purse(S); }); this.viewAs(me); },
     /* 화면을 보는 사람의 주머니를 쓴다 */

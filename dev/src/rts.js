@@ -1,5 +1,6 @@
 /* ───────── 실시간 전략 규칙 (그림과 무관, node 에서도 돈다) ───────── */
 const REASON = { gold: '금이 모자랍니다', faith: '신앙이 모자랍니다', pop: '인구가 가득 찼습니다. 집을 지으세요', popmax: '인구 한도에 닿았습니다', tier2: '본신전 2단계가 필요합니다', tier3: '본신전 3단계가 필요합니다', queue: '대기열이 가득 찼습니다', land: '여기에는 지을 수 없습니다', far: '우리 신전의 땅 안에만 지을 수 있습니다', worker: '일꾼이 필요합니다', max: '더 지을 수 없습니다', req: '병영을 먼저 지으세요', done: '이미 끝났습니다', altar: '영웅의 제단이 필요합니다' };
+var ROME_CD = .95;
 const LAND = { temple: 25, shrine: 16 };
 class Battle {
   constructor(o) {
@@ -36,7 +37,7 @@ class Battle {
     const d = UNITS[type], S = this.sides[side], up = S ? S.up : {}, b = S ? S.b : {}, sk = S && S.ai ? S.ai.str * S.pow : 1; if (!d.fly) [x, z] = this.near(x, z);
     const u = { id: this.id++, type, d, model: d.model, side, kind: d.kind, x, z, a: side === 1 ? 0 : Math.PI, r: d.r || .5, fly: d.fly ? 1 : 0, hp: d.hp, max: d.hp, atk: d.atk, arm: d.arm, cd: d.cd, range: d.range, spd: d.spd, proj: d.proj, splash: d.splash || 0, leech: d.leech || 0, sight: d.sight || 10, killheal: d.killheal || 0,
       cdT: rand(.5), tgt: null, scan: rand(.3), buffs: [], move: 0, atkT: 9, flash: 0, dead: 0, born: this.t, sh: 0, ord: null, ax: x, az: z, ...o };
-    if (S && !u.hero) { const lv = up[d.kind] || 0, hm = 1 + lv * .07 + (d.kind === 'inf' ? b.inf || 0 : d.kind === 'myth' ? b.myth || 0 : 0), am = 1 + lv * .06 + (d.kind === 'rng' ? b.rng || 0 : d.kind === 'cav' ? b.cav || 0 : 0); u.max = u.hp = d.hp * hm * sk; u.atk *= am * sk; u.arm += b.arm || 0; u.spd *= 1 + (b.spd || 0) + (S.f === 'poseidon' ? .08 : 0); if (S.f === 'jupiter') u.cd *= .92; if (S.bl) this.blUnit(u, S); }
+    if (S && !u.hero) { const lv = up[d.kind] || 0, hm = 1 + lv * .07 + (d.kind === 'inf' ? b.inf || 0 : d.kind === 'myth' ? b.myth || 0 : 0), am = 1 + lv * .06 + (d.kind === 'rng' ? b.rng || 0 : d.kind === 'cav' ? b.cav || 0 : 0); u.max = u.hp = d.hp * hm * sk; u.atk *= am * sk; u.arm += b.arm || 0; u.spd *= 1 + (b.spd || 0) + (S.f === 'poseidon' ? .08 : 0); if (S.f === 'jupiter') u.cd *= ROME_CD; if (S.bl) this.blUnit(u, S); }
     this.units.push(u); return u;
   }
   mkBld(k, side, ci, cj, full) {
@@ -50,7 +51,7 @@ class Battle {
   camp(T, u) { let x = 0, z = 0, n = 0, b = null, bd = 1e9; for (const v of this.units) if (v.camp === T && !v.dead) { x += v.x; z += v.z; n++; const d = u ? hyp(v.x - u.x, v.z - u.z) : 0; if (d < bd) { bd = d; b = v; } } if (n && T.mid) return [b.x, b.z]; if (n) return [x / n, z / n]; const s = u ? Math.sign(u.z - T.z) || 1 : 1; return [T.x, T.z + s * 6.4]; }
   heroStat(u) { const h = HEROES[u.hero], S = this.sides[u.side], L = u.lv - 1, R = u.relics.map(k => RELICS[k]), sum = k => R.reduce((a, r) => a + (r[k] || 0), 0), old = u.max || 1, fr = u.hp / old, sk = S.ai ? S.ai.str * S.pow : 1;
     u.max = (h.hp + L * 84) * (1 + (S.b.hero || 0) + (S.up.hero || 0) * .05) + sum('hp'); u.max *= sk; u.hp = fr * u.max; u.atk = sk * (h.atk + L * 3.6) * (1 + (S.b.hatk || 0) + (S.up.hero || 0) * .04) + sum('atk'); u.arm = h.arm + L * .38 + sum('arm') + (S.b.arm || 0);
-    u.spd = h.spd * (1 + sum('spd') + (S.b.spd || 0) + (S.f === 'poseidon' ? .08 : 0)); u.cd = h.cd * (S.f === 'jupiter' ? .92 : 1); u.regen = 1.6 + L * .25 + sum('regen'); u.cdr = 1 - Math.min(.4, sum('cdr')); u.sp = (1 + L * .055) * (1 + sum('sp') + (S.up.hero || 0) * .05 + S.tech.myst * .12); u.poison = sum('poison'); u.killheal = sum('killheal'); u.aura = sum('aura'); u.cleave = sum('cleave'); u.goldInc = sum('gold'); { const L = pairsOf(u.relics); u.prs = L.length ? L : null; u.leech = u.d.leech || 0; if (L.length) { const f0 = u.hp / u.max; for (const p of L) if (p.unit) p.unit(u); u.hp = f0 * u.max; } } if (S.bl) { const f0 = u.hp / u.max; u.range = u.d.range; this.blUnit(u, S); u.hp = f0 * u.max; } }
+    u.spd = h.spd * (1 + sum('spd') + (S.b.spd || 0) + (S.f === 'poseidon' ? .08 : 0)); u.cd = h.cd * (S.f === 'jupiter' ? ROME_CD : 1); u.regen = 1.6 + L * .25 + sum('regen'); u.cdr = 1 - Math.min(.4, sum('cdr')); u.sp = (1 + L * .055) * (1 + sum('sp') + (S.up.hero || 0) * .05 + S.tech.myst * .12); u.poison = sum('poison'); u.killheal = sum('killheal'); u.aura = sum('aura'); u.cleave = sum('cleave'); u.goldInc = sum('gold'); { const L = pairsOf(u.relics); u.prs = L.length ? L : null; u.leech = u.d.leech || 0; if (L.length) { const f0 = u.hp / u.max; for (const p of L) if (p.unit) p.unit(u); u.hp = f0 * u.max; } } if (S.bl) { const f0 = u.hp / u.max; u.range = u.d.range; this.blUnit(u, S); u.hp = f0 * u.max; } }
   addHero(S, id, x, z) {
     const lv = clamp((S.lv[id] || 1) + (S.ai ? DIFF.hard === S.ai ? 1 : DIFF.god === S.ai ? 2 : 0 : 0), 1, 20), u = this.mk('hero_' + id, S.i, x, z, { hero: id, lv, xp: 0, lvMax: Math.max(10, Math.min(20, lv + 8)), pts: lv, sk: [0, 0, 0], scd: [0, 0, 0], scdM: [1, 1, 1], relics: (S.relics[id] || []).slice(0, 3), fk: (S.forks[id] || []).slice(0, 3), busy: 0, sight: 11 });
     const rk = S.ranks[id]; if (rk) for (let i = 0; i < 3; i++) while (u.sk[i] < rk[i] && this.learn(u, i)); if (S.ai) for (let g = 0; g < 9; g++) for (const k of [2, 0, 1]) this.learn(u, k); if (!S.ai && u.pts === 1 && lv === 1) this.learn(u, 0); this.heroStat(u); u.hp = u.max; S.heroes.push(u); this.ev.push({ k: 'hero', u }); return u; }
@@ -66,7 +67,7 @@ class Battle {
   pop(s) { return this.sides[s].popN; }
   cap(s) { return this.sides[s].popC; }
   price(S, d) { return Math.round((d.cost || 0) * (1 - (S.b.cost || 0)) * (S.f === 'athena' && d.kind !== 'wrk' && this.has(S.i, 'uniq') ? .88 : 1) / 5) * 5; }
-  trainT(S, d) { let k = S.f === 'jupiter' ? .85 : 1; if (S.f === 'athena' && d.kind !== 'wrk' && this.has(S.i, 'uniq')) k *= .75; return d.t * k; }
+  trainT(S, d) { let k = S.f === 'jupiter' && d.kind !== 'wrk' ? .85 : 1; if (S.f === 'athena' && d.kind !== 'wrk' && this.has(S.i, 'uniq')) k *= .75; return d.t * k; }
   /* 지금 만들 수 있나? 안 되면 까닭 */
   heroCost(s, id) { const S = this.sides[s], h = S.heroes.find(h => h.hero === id); if (h) return [Math.round(70 + h.lv * 18), 0, Math.round((12 + h.lv * 2) * (1 - (S.b.rev || 0)))]; const n = S.heroes.length + this.units.reduce((a, b) => a + (b.side === s && b.q ? b.q.filter(q => q.hero && !q.rev).length : 0), 0); return HERO_COST[Math.min(2, n)]; }
   canHero(s, id) { const S = this.sides[s], h = S.heroes.find(h => h.hero === id); if (h) return h.dead ? '' : 'done'; const n = S.heroes.length + this.units.reduce((a, b) => a + (b.side === s && b.q ? b.q.filter(q => q.hero && !q.rev).length : 0), 0); return n >= S.tier ? 'tier' + (S.tier + 1) : ''; }
