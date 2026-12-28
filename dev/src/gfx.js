@@ -281,7 +281,7 @@ class View {
       if (u.prog < 1) HP(u.x, v.y + v.h * .8 + .6, u.z, 3, u.prog, 3, 0, 1); else if (u.hp < u.max * .995 || isSel) HP(u.x, v.y + v.h + .3, u.z, u.n > 3 ? 5 : 3, u.hp / u.max, u.side === me ? 0 : u.side < 0 ? 2 : 1, 0, 1);
       if (near && u.prog < 1 && this.frame % 7 === u.id % 7) this.dust(u.x + rand(-1, 1) * u.n * .8, u.z + rand(-1, 1) * u.n * .8, 1, 1.1); if (near && u.prog >= 1 && u.hp < u.max * .55 && this.frame % 4 === u.id % 4) { const a = rand(-1, 1) * u.n * .5, h = rand(.3, .7) * v.h; this.part(u.x + a, v.y + h, u.z + u.n * .35, 0, rand(1.5, 3), 0, rand(.5, .9), rand(.9, 1.6), .15, pick(['#ff7a2a', '#ffc04a']), { i: 4 }); if (this.frame % 8 < 4) this.part(u.x + a, v.y + h + .8, u.z, .3, 2.2, 0, 1.6, 1, 2.8, '#4a4458', { i: 2, add: 0 }); }
       if (u.temple && near && this.frame % 4 === 0 && u.side >= 0) for (const s of [1, -1]) this.part(u.x + s * (u.n + .75), v.y + 6.9, u.z + (u.n + .75) * .8, 0, rand(.6, 1.6), 0, .7, .5, .05, this.fire[u.side], { i: 1 }); }
-    this.props_(cx, cz, vr, sel); this.lines(cx, cz, vr, sel);
+    this.props_(cx, cz, vr, sel); this.woods();
     for (const [k, v] of this.bv) if (!live.has(k)) { this.scene.remove(v.g); this.bv.delete(k); }
     B.ores.forEach((o, i) => { const [g, b] = this.oreM[i], k = o.left / o.max; g.visible = o.left > 0; g.scale.setScalar(g.userData.s * (.55 + .45 * k)); b.visible = this.line; if (o.left > 0 && this.frame % 40 === i % 40 && Math.abs(o.x - cx) < vr && Math.abs(o.z - cz) < vr * 1.3) this.part(o.x + rand(-.8, .8), this.hAt(o.x, o.z) + rand(.6, 1.6), o.z + rand(0, .8), 0, .2, 0, .6, .1, .7, '#fff3b0', { i: 1, rot: 2 }); });
     // 점령 고리
