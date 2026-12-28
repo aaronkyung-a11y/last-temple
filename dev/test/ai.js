@@ -1,5 +1,5 @@
 // node test/ai.js 판수 [난이도] [지도] : AI끼리 붙여 균형을 본다
-const fs = require('fs'), R = __dirname + '/../src/'; const src = ['data', 'map', 'cast', 'rts', 'form', 'ai'].map(f => fs.readFileSync(R + f + '.js', 'utf8')).join('\n');
+const fs = require('fs'), R = __dirname + '/../src/'; const src = ['data', 'map', 'cast', 'rts', 'form', 'ai', 'bless', 'fork'].map(f => fs.readFileSync(R + f + '.js', 'utf8')).join('\n');
 new Function('process', 'console', src + `
 const N = +process.argv[2] || 4, diff = process.argv[3] || 'normal', maps = process.argv[4] ? [process.argv[4]] : ['plain', 'gorge', 'strait']; const W = {}, G = {}, FF = {}, WF = {}, TY = {}; let side = [0, 0], T = [], to = 0, cpu = 0, steps = 0; const verb = process.env.V;
 for (let g = 0; g < N; g++) for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { if (a === b || (process.env.ONE && !(a === 0 && b === 3))) continue; const map = maps[(g + a + b) % maps.length], B = new Battle({ map, seed: 7 + g * 13 + a, sides: [{ f: FKEYS[a], ai: diff }, { f: FKEYS[b], ai: diff }] }); if (process.env.NOFORM) B.sides[(g + a + b) % 2].form = 0; const t0 = Date.now(); let nx = 60;
