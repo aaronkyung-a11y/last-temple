@@ -41,6 +41,11 @@ def quad(P,col,o):
     for _,p,v in bones: m=np.eye(4); m[:3,3]=v; bind.append(m)
     return A,names,[idx[p] if p else -1 for _,p,_ in bones],bind
 S={
+ 'lion':dict(tex=768,belly=.36,knee=.18,zf=.38,zh=-.3,hx=.16,lx=.6,neck=(.42,.52),head=(.6,.6),tail=(-.32,.52),tail2=-.5,taily=.42),
+ 'bull':dict(tex=768,yaw=18.7,belly=.36,knee=.17,zf=.18,zh=-.61,hx=.15,lx=.6,neck=(.45,.62),head=(.6,.66),tail=(-.68,.55),tail2=-.78,taily=.28),
+ 'boar':dict(tex=512,yaw=2.5,belly=.3,knee=.15,zf=.1,zh=-.45,hx=.17,lx=.6,neck=(.38,.5),head=(.52,.45),tail=(-.6,.55),tail2=-.7,taily=.3),
+ 'hind':dict(tex=512,belly=.4,knee=.2,zf=.1,zh=-.29,hx=.11,lx=.6,neck=(.15,.55),head=(.24,.7),tail=(-.32,.46),tail2=-.36,taily=.4),
+ 'mare':dict(tex=512,belly=.4,knee=.2,zf=.21,zh=-.32,hx=.11,lx=.6,neck=(.24,.6),head=(.42,.78),tail=(-.43,.6),tail2=-.52,taily=.12),
  'wolf':dict(tex=512,belly=.38,knee=.19,zf=.23,zh=-.33,hx=.09,lx=.4,neck=(.33,.68),head=(.52,.84),tail=(-.42,.58),tail2=-.55,taily=.1),
  'bellerophon':dict(tex=768,belly=.30,knee=.16,zf=.16,zh=-.2,hx=.05,neck=(.13,.44),head=(.27,.6),tail=(-.27,.4),tail2=-.35,rider=(.47,-.27,.07),wing=(.09,.5,-.03,.32),wing2y=.72,wingy=.42,white=1),
  'hippeus':dict(tex=512,belly=.38,knee=.2,zf=.18,zh=-.24,hx=.08,lx=.16,foot=.28,neck=(.22,.55),head=(.36,.72),tail=(-.33,.55),tail2=-.42,rider=(.56,-.13,.14)),
@@ -54,6 +59,8 @@ S={
 if __name__=='__main__':
     for n in (sys.argv[1:] or S):
         o=S[n]; P,N,UV,I,A,out,im=conv.model(n,o['tex'],rigid=True)
+        if n=='lion':
+            import lion; P,N,UV,I=lion.fix(P,N,UV,I,im); P,N=rot(P,N,33); a=np.radians(10); M=np.array([[1,0,0],[0,np.cos(a),-np.sin(a)],[0,np.sin(a),np.cos(a)]]); P=P@M.T; N=N@M.T; P[:,1]-=P[:,1].min(); P/=P[:,1].max(); out['n']=len(P); out['t']=len(I)//3
         if 'yaw' in o: P,N=rot(P,N,o['yaw'])
         T=np.asarray(im); q=o['tex']-1; u=(UV%1*q).astype(int); col=T[u[:,1],u[:,0]].astype(float)
         A,names,par,bind=quad(P,col,o); out['par']=par; out['bind']=bind; conv.pack(n,P,N,UV,I,A,out,im,names); print('  ',{k:int((A[:,i]>.5).sum()) for i,k in enumerate(names)}, 'z',P[:,2].min().round(2),P[:,2].max().round(2))

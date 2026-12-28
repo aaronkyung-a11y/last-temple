@@ -2,7 +2,7 @@
 # 설치되는 앱판을 만든다: index.html(build.py 결과) → 저장소 폴더. build_pwa.py <저장소 폴더>
 import sys,os,re,json,hashlib,shutil,glob
 R='/home/claude/temenos/'; OUT=os.path.abspath(sys.argv[1])+'/'; URL='https://aaronkyung-a11y.github.io/last-temple/'; NAME='라스트 템플'
-DESC='그리스 신화를 싸우며 읽는 애니메이션풍 실시간 전략 게임. 아킬레우스와 헥토르가 나오는 트로이 전쟁 이야기 9장, 신 넷과 영웅들의 한 판 싸움. 설치 없이 바로 한다.'
+DESC='그리스 신화를 싸우며 읽는 애니메이션풍 실시간 전략 게임. 트로이 전쟁 9장, 테세우스와 미노타우로스의 미궁 7장, 신 넷과 영웅들의 한 판 싸움. 설치 없이 바로 한다.'
 rd=lambda p: open(p,encoding='utf8').read()
 def wr(p,s): os.makedirs(os.path.dirname(OUT+p) or OUT,exist_ok=True); open(OUT+p,'w',encoding='utf8',newline='\n').write(s)
 def one(s,a,b): assert s.count(a)==1,(s.count(a),a[:80]); return s.replace(a,b)
@@ -35,6 +35,7 @@ os.makedirs(OUT+'versions',exist_ok=True)
 for f in glob.glob(R+'versions/temenos-v*.html'):
     s=rd(f); v=re.search(r'v([\d.]+)\.html',f).group(1); s=s.replace('<head>\n','<head>\n<base href="../">\n',1) if v!='0.1' else s
     if v in ('0.2','0.3','0.4','0.5','0.6'): s=one(s,"img/${{ u: 'units', b: 'blds', s: 'skills' }[k]}.webp","versions/img/${{ u: 'units-%s', b: 'blds-0.6', s: 'skills-0.6' }[k]}.webp"%('0.6' if v=='0.6' else '0.5'))  # 아이콘 모음이 바뀌어도 옛 화면은 그때 그림을 쓴다
+    if v.startswith('0.7'): s=one(s,"img/${{ u: 'units', b: 'blds', s: 'skills' }[k]}.webp","${{ u: 'versions/img/units-0.7', b: 'img/blds', s: 'versions/img/skills-0.7' }[k]}.webp")
     wr('versions/'+os.path.basename(f),s)
 shutil.rmtree(OUT+'versions/img',ignore_errors=True); shutil.copytree(R+'versions/img',OUT+'versions/img')
 wr('CHANGELOG.md','\n'.join(l for l in rd(R+'CHANGELOG.md').split('\n') if '크레딧' not in l or '컷인' in l))

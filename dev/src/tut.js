@@ -94,7 +94,7 @@ const TUT = {
     F.hidden = R.hidden = true; this.point(w);
   },
   /* 단추나 판에 가린 자리인가 */
-  cov(w) { const pt = vw.w < vw.h; return w.x < 14 || w.x > vw.w - 14 || w.y < 66 || w.y > vw.h - G.pad() - 6 || !this.on && (w.y < (pt ? 128 : 100) && w.x > 60 && w.x < vw.w - 60 || w.x > vw.w - 76 && w.y < (pt ? 262 : 230) || w.x < 72 && w.y < 74 + 66 * G.B.sides[0].heroes.length); },
+  cov(w) { const pt = vw.w < vw.h, gp = $('#gps'), gr = gp && gp.lastElementChild && gp.lastElementChild.getBoundingClientRect(), g0 = gr && gr.width ? gr : null, ao = app.getBoundingClientRect(); if (g0 && w.y > g0.top - ao.top - 8 && w.y < g0.bottom - ao.top + 8 && w.x < g0.right - ao.left + 8) return true; return w.x < 14 || w.x > vw.w - 14 || w.y < 66 || w.y > vw.h - G.pad() - 6 || !this.on && (w.y < (pt ? 128 : 100) && w.x > 60 && w.x < vw.w - 60 || w.x > vw.w - 76 && w.y < (pt ? 262 : 230) || w.x < 72 && w.y < 74 + 66 * G.B.sides[0].heroes.length); },
   /* 화면 밖을 가리키는 노란 화살표 */
   point(w) { const A = $('#arrow'), bot = vw.h - G.pad() - (G.pad() ? 130 : 70), l = 80, r = vw.w - 80, t = 150, b = Math.max(t + 60, bot - 30), cx = vw.w / 2, cy = (t + b) / 2, dx = w.x - cx, dy = w.y - cy, k = Math.min(Math.abs(((dx > 0 ? r : l) - cx) / (dx || 1)), Math.abs(((dy > 0 ? b : t) - cy) / (dy || 1))); A.style.display = ''; A.style.transform = `translate(${cx + dx * k}px,${cy + dy * k}px) rotate(${Math.atan2(dx, -dy) * 180 / Math.PI}deg)`;
   },

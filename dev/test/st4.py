@@ -1,11 +1,12 @@
 # 화면이 가리키는 곳만 진짜 터치로 눌러 임무를 끝까지: st4.py W H 장번호
 import sys; sys.path.insert(0,'/home/claude/temenos/test'); from shot import *
+F=os.environ.get('F','athena')
 W,H,ch=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]); S=[]
 with sync_playwright() as p:
     b,c,pg=open_page(p,W,H,1,url=''); pg.goto(f'http://127.0.0.1:{PORT}/index.html'); time.sleep(6); E=pg.evaluate
     def shot(): f=f'/tmp/s4_{ch}_{len(S)}.png'; pg.screenshot(path=f,timeout=120000); S.append(f)
-    E("i=>{ SET.snd=0; AU.on=0; SET.q='low'; SET.spd=2; World.start('athena','easy'); World.W.st.athena=i; World.save(); G.lastPick='a'; startCh(i,1); }",ch-1); pg.wait_for_function("G.st==='battle'",timeout=180000); E("vw.setQuality(.35,false)"); t0=time.time(); taps=0; cuts=set(); last=0
-    while time.time()-t0<500:
+    E("i=>{ SET.snd=0; AU.on=0; SET.q='low'; SET.spd=2; World.start('%s','easy'); World.W.st['%s']=i; World.save(); G.lastPick='a'; startCh(i,1); }"%(F,F),ch-1); pg.wait_for_function("G.st==='battle'",timeout=180000); E("vw.setQuality(.35,false)"); t0=time.time(); taps=0; cuts=set(); last=0
+    while time.time()-t0<int(os.environ.get('LIM','500')):
         st=E('''()=>{ if(G.st!=='battle')return {end:G.st}; if(document.querySelector('#talk'))return {talk:1}; if(CUT.on)return {cut:document.querySelector('.nm2 b')?.textContent}; G.sel.forEach(u=>{if(u.hero)u.autoC=2}); G.tapT=0; TUT.tick(); const h=TUT.h; if(!h)return {t:G.B.t}; const w=h.sel||h.p?TUT.where(h):TUT.where({p:h.arrow}); return {t:G.B.t,w,cov:w&&!h.sel&&TUT.cov(w),sel:h.sel,p:h.p||null,arrow:h.arrow||null}; }''')
         if st.get('end'): break
         if st.get('talk'): shot(); pg.tap('.skip'); time.sleep(.5); continue

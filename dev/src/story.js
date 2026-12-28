@@ -23,7 +23,7 @@ Object.assign(LAYOUT, {
 const KN = { easy: .7, normal: 1, hard: 1.2, god: 1.4 };
 class Story {
   constructor(B, o) {
-    this.B = B; this.o = o; this.d = CH[o.id]; this.tm = []; this.wh = []; this.obj = []; this.vars = {}; this.n = KN[o.diff] || 1; this.home = [0, 40]; this.wt = 0; this.talks = 0; const [S, E] = B.sides; S.fi = this.d.fi ?? .35; E.still = this.d.base > 1 ? 0 : 1; E.pow = this.d.pow || 1; if (this.d.tier) S.tier = this.d.tier; if (!this.d.base) { S.gold = 0; S.faith = 60; S.popX = 99; } S.autoWork = false; this.setup = this.d.setup; this.setup(this, B, S, E); B.tally(); B.hash(); }
+    this.B = B; this.o = o; this.d = CH[o.id]; this.tm = []; this.wh = []; this.obj = []; this.vars = {}; this.n = KN[o.diff] || 1; this.home = [0, 40]; this.wt = 0; this.talks = 0; const [S, E] = B.sides; S.fi = this.d.fi ?? .35; E.still = this.d.base > 1 ? 0 : 1; S.mf = this.d.mf; E.pow = this.d.pow || 1; if (this.d.tier) S.tier = this.d.tier; if (!this.d.base) { S.gold = 0; S.faith = 60; S.popX = 99; } S.autoWork = false; this.setup = this.d.setup; this.setup(this, B, S, E); B.tally(); B.hash(); }
   /* 때와 조건 */
   at(t, f) { this.tm.push({ t: this.B.t + t, f }); } when(c, f) { this.wh.push({ c, f }); } every(t, n, f) { let i = 0; const g = () => { f(i++); if (i < n) this.at(t, g); }; this.at(t, g); }
   say(who, text, t) { this.B.ev.push({ k: 'say', who, text, t }); }
@@ -44,10 +44,10 @@ class Story {
   win() { if (this.B.over) return; this.B.end(0, 'story'); } lose(w) { if (this.B.over) return; this.why = w; this.B.end(1, w); }
   step(dt) { const B = this.B; if (this.hold) return; for (const q of this.tm.slice()) if (B.t >= q.t) { this.tm.splice(this.tm.indexOf(q), 1); q.f(); } this.wt -= dt; if (this.wt > 0) return; this.wt = .25;
     for (const q of this.wh.slice()) if (q.c()) { this.wh.splice(this.wh.indexOf(q), 1); q.f(); } for (const o of this.obj) if (!o.done && o.ok && o.ok()) { o.done = 1; B.ev.push({ k: 'goalok', o }); o.end && o.end(); }
-    if (this.d.tick) this.d.tick(this, B); if (!this.d.base && !B.over && !this.mine().length && !this.safe) this.lose('모두 쓰러졌다'); }
+    if (this.d.tick) this.d.tick(this, B); this.more(); if (!this.d.base && !B.over && !this.mine().length && !this.safe) this.lose('모두 쓰러졌다'); }
   now() { return this.obj.filter(o => !o.done && !o.bg); }
   flip(T, s, old) { if (T.main && old === 0 && this.d.base === 1) return this.lose('제단을 빼앗겼다'); this.flipped && this.flipped(T, s); }
-  died(v) { const B = this.B; if (v.hero && v.side === 0 && !this.d.base && !v.final) this.at(18, () => { if (B.over || !v.dead) return; const [x, z] = B.near(this.home[0] + rand(-2, 2), this.home[1]); Object.assign(v, { x, z, ax: x, az: z, dead: 0, deadT: 0, hp: v.max, tgt: null, ord: null, buffs: [], busy: 0, dash: null, pend: null, hop: 0, born: B.t }); if (!B.units.includes(v)) B.units.push(v); B.ev.push({ k: 'revive', u: v }); }); this.onDie && this.onDie(v); }
+  died(v) { const B = this.B; if (v.hero && v.side === 0 && !this.d.base && !v.final) this.at(18, () => { if (B.over || !v.dead) return; const [x, z] = B.near(this.home[0] + rand(-2, 2), this.home[1]); Object.assign(v, { x, z, ax: x, az: z, dead: 0, deadT: 0, hp: v.max, tgt: null, ord: null, buffs: [], busy: 0, dash: null, pend: null, hop: 0, born: B.t }); if (!B.units.includes(v)) B.units.push(v); if (!this.d.dodge) { const A = this.mine().filter(u => u !== v); if (A.length) { const c = A.reduce((a, u) => [a[0] + u.x / A.length, a[1] + u.z / A.length], [0, 0]); B.cmd([v], { k: 'amove', x: c[0], z: c[1] }); } } B.ev.push({ k: 'revive', u: v }); }); this.onDie && this.onDie(v); }
   woke(u) { if (this.vars.woke) return; this.vars.woke = 1; this.onWake && this.onWake(u); }
 }
 /* 여느 싸움처럼 일꾼 여섯으로 시작 */

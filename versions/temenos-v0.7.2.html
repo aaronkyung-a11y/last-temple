@@ -1750,7 +1750,7 @@ const X_ = '<svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg>', CL = '
 const SET = { snd: 1, q: 'auto', spd: 1, tut: 0, diff: 'easy', cut: 1, done: 0 }; try { Object.assign(SET, JSON.parse(localStorage.getItem('temenos.set.v2') || '{}')); } catch (e) {} const saveSet = () => { try { localStorage.setItem('temenos.set.v2', JSON.stringify(SET)); } catch (e) {} };
 const ic = n => `<svg class="gi" viewBox="0 0 512 512" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 /* 그림 모음에서 한 칸 */
-const spr = (k, n, S) => { const [ix, C, R] = ATL[k], i = ix[n]; if (i === undefined) return ''; return `<i class="sp" style="width:${S}px;height:${S}px;background-image:url(${ASSET(`img/${{ u: 'units', b: 'blds', s: 'skills' }[k]}.webp`)});background-size:${C * S}px ${R * S}px;background-position:-${i % C * S}px -${(i / C | 0) * S}px"></i>`; };
+const spr = (k, n, S) => { const [ix, C, R] = ATL[k], i = ix[n]; if (i === undefined) return ''; return `<i class="sp" style="width:${S}px;height:${S}px;background-image:url(${ASSET(`${{ u: 'versions/img/units-0.7', b: 'img/blds', s: 'versions/img/skills-0.7' }[k]}.webp`)});background-size:${C * S}px ${R * S}px;background-position:-${i % C * S}px -${(i / C | 0) * S}px"></i>`; };
 const FCOL = { athena: '--c1:#4f7be0;--c2:#16296e', poseidon: '--c1:#2fb8b0;--c2:#0b4a5c', hades: '--c1:#8a55d8;--c2:#2a1552', jupiter: '--c1:#e0574a;--c2:#5a1420', troy: '--c1:#e08a3a;--c2:#5a2a10', n: '--c1:#b89a5a;--c2:#4a3820' };
 const mug = (k, f, S = 56) => `<span class="fc" style="${FCOL[f] || FCOL.n};width:${S}px;height:${S}px">${spr('u', k, S)}</span>`;
 const pic = k => `background-image:url(${ASSET(`img/${k}.webp`)})`;
