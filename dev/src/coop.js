@@ -23,6 +23,8 @@ const OPS = {
   repeat(B, S, p, b, t) { if (!own_(b, S)) return; b.rep = t && UNITS[t] && UNITS[t].at === b.bld ? t : null; b.repP = p; },
   autoWork(B, S, p, v) { S.autoWork = !!v; },
   form(B, S, p, v) { S.form = v ? 1 : 0; },
+  bless(B, S, p, i) { return B.st && B.st.pick ? B.st.pick(p, i) : 'no'; },
+  callw(B, S, p) { return B.st && B.st.call ? B.st.call() : 'no'; },
 };
 function own_(b, S) { return b && b.still && !b.dead && b.side === S.i; }
 function hero_(u, S, p) { return u && u.hero && !u.dead && u.side === S.i && (u.own === undefined || u.own === p); }

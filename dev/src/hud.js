@@ -59,7 +59,7 @@ const HUD = {
     [...$('#pws').children].forEach((e, i) => { const w = B.canPow(0, i), P = POWERS[S.F.powers[i]]; e.className = 'pw' + (w.startsWith('tier') ? ' lk' : w ? ' no' : ' rdy') + (G.aim && G.aim.k === 'pow' && G.aim.i === i ? ' on' : ''); e.querySelector('.cd').style.setProperty('--k', S.pcd[i] > 0 ? S.pcd[i] / P.cd : 0); });
     // 묶음
     const idle = B.workers(0).filter(u => !u.ord && !u.dead).length, gr = G.grp.map(g => g.filter(u => !u.dead).length); const nA = B.army(0).filter(u => mineU(B, u)).length; this.set('gps', [idle, gr, G.boxOn, nA].join('|'), () => { $('#gps').innerHTML = `<button class="gb al${nA ? '' : ' em'}" data-g="all" aria-label="전군 고르기">${ic('rally-the-troops')}전군${nA ? `<small>${nA}</small>` : ''}</button>` + [0, 1, 2].map(i => `<button class="gb" data-g="${i}" aria-label="${i + 1}번 부대">${i + 1}${gr[i] ? `<small>${gr[i]}</small>` : ''}</button>`).join('') + `<button class="gb ${G.boxOn ? 'on' : ''}" data-g="box" aria-label="네모로 고르기">${ic('expand')}</button>${idle ? `<button class="gb idle" data-g="idle" aria-label="쉬는 일꾼">${ic('mining')}${idle}</button>` : ''}`; });
-    FORKUI.hud(); this.info(f); this.cmds(f);
+    FORKUI.hud(); if (G.cfg && G.cfg.sp && MODES[G.cfg.sp].hud) MODES[G.cfg.sp].hud(); this.info(f); this.cmds(f);
   },
   info() {
     const B = G.B, L = G.sel, u = L[0], el = $('#inf'); if (G.place) { this.set('inf', 'pl' + G.place.k + (G.place.at?.why || ''), () => { const k = G.place.k; el.innerHTML = `<span class="fc" style="${FCOL[B.sides[0].f]}">${spr('b', bmodel(B.sides[0].f, k).slice(2), 52)}</span><div class="tx"><b>${bname(B.sides[0].f, k)}</b><span style="${G.place.at?.why ? 'color:#ff9d92' : ''}">${G.place.at?.why ? REASON[G.place.at.why] : '끌어서 자리를 잡으세요'}</span></div>`; }); return; }

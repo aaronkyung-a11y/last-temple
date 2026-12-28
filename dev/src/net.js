@@ -22,7 +22,7 @@ class MQ {
   bye() { this.off = 1; clearTimeout(this.R); clearInterval(this.P); try { this.tx(new Uint8Array([0xE0, 0])); this.w.close(); } catch (e) {} }
 }
 /* 남이 보낸 글은 짧게 자르고 꺾쇠를 없앤다 */
-const RMODE = { coop: '한편으로', duel: '2:2 대전', hunt: '거인 사냥' }, fk_ = s => /^[ab]{3}$/.test(s || '') ? s : 'aaa';
+const RMODE = { coop: '한편으로', duel: '2:2 대전', hunt: '거인 사냥', hold: '신전 지키기' }, fk_ = s => /^[ab]{3}$/.test(s || '') ? s : 'aaa';
 const say_ = (s, n = 10) => String(s ?? '').replace(/[<>&"'`\\\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, '').trim().slice(0, n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NET = {
@@ -51,7 +51,7 @@ const NET = {
   /* 방 안에서 바꾸기. 방장은 바로, 친구는 방장에게 부탁한다 */
   ask(k, v) { if (this.host) this.want(this.me, k, v); else this.toHost({ k: 'want', w: k, v }); },
   want(p, k, v) {
-    const R = this.room; if (!R || R.s !== 'open' || !R.P[p]) return; const t = this.team(p); if (k === 'hero') { const [h, f] = Array.isArray(v) ? v : [v]; this.pickHero(p, h); R.P[p].fk = fk_(f); } else if (k === 'seat' && Array.isArray(v)) { const [a, b] = v; if (R.seat[a] && R.seat[a][b] === null) { R.seat[t][R.seat[t].indexOf(p)] = null; R.seat[a][b] = p; this.pickHero(p); } } else if (k === 'god' && FKEYS.includes(v) && (t === 0 || t === 1) && (R.seat[t].find(q => q) === p || p === R.host) && !R.f.includes(v)) { R.f[t] = v; for (const q of R.seat[t]) if (q) { R.P[q].h = null; this.pickHero(q); } }
+    const R = this.room; if (!R || R.s !== 'open' || !R.P[p]) return; const t = this.team(p); if (k === 'hero') { const [h, f] = Array.isArray(v) ? v : [v]; this.pickHero(p, h); R.P[p].fk = fk_(f); } else if (k === 'seat' && Array.isArray(v)) { const [a, b] = v; if (R.seat[a] && R.seat[a][b] === null) { R.seat[t][R.seat[t].indexOf(p)] = null; R.seat[a][b] = p; this.pickHero(p); } } else if (k === 'god' && FKEYS.includes(v) && (t === 0 || t === 1) && (R.seat[t].find(q => q) === p || p === R.host) && (R.m === 'hold' || !R.f.includes(v))) { if (R.f[1 - t] === v) R.f[1 - t] = R.f[t]; R.f[t] = v; for (const q of R.seat[t]) if (q) { R.P[q].h = null; this.pickHero(q); } }
     if (p === R.host) { if (k === 'god1' && FKEYS.includes(v) && !R.f.includes(v)) { R.f[1] = v; if (R.seat[1]) for (const q of R.seat[1]) if (q) { R.P[q].h = null; this.pickHero(q); } } if (k === 'map' && MAPS[v]) R.mp = v; if (k === 'diff' && DIFF[v]) R.d = v; if (k === 'boss' && HUNTS[v]) R.b = v | 0; if (k === 'mode' && RMODE[v] && v !== R.m) { if (v !== 'duel') { const L = R.seat.flat().filter(q => q); if (L.length > 2) return this.ui('full'); R.seat = [[L[0], L[1] || null]]; } else R.seat = [R.seat[0], [null, null]]; R.m = v; for (const q of R.seat.flat()) if (q) this.pickHero(q); } if (k === 'kick' && v !== R.host) { this.toPeer(v, { k: 'no', w: 'kick' }); this.drop(v); } }
     this.share(); },
   fromPeer(p, b, m) {
