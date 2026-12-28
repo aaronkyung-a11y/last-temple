@@ -36,6 +36,8 @@ REASON.seat = '기도할 자리가 없습니다'; REASON.dark = '보이지 않�
     /* mp: 편마다 [{p, hero}]. 비어 있으면 컴퓨터가 이끈다. 누구나 영웅 둘과 함께 시작한다 */
     mpSetup(mp, me) {
       this.mp = 1; this.me_ = me; this.sides.forEach((S, i) => { S.pl = (mp[i] || []).map(q => q.p); S.cur = -1; if (S.pl.length > 1) this.purse(S); const T = S.main, d = T.z > 0 ? 1 : -1, H = (mp[i] || []).map(q => q.hero); for (const h of S.F.heroes) if (H.length < 2 && !H.includes(h)) H.push(h); S.order = [...H, ...S.F.heroes.filter(h => !H.includes(h))]; H.forEach((h, k) => { const u = this.addHero(S, h, T.x + (k ? 7 : -7), T.z - d * 5); u.a = d > 0 ? Math.PI : 0; if (S.pl.length) u.own = S.pl[k % S.pl.length]; }); S.popX = 8; S.gold += 90; }); this.ev.length = 0; this.hash(); this.tally(); for (const S of this.sides) this.seeFor(S, 1); this.viewAs(me); },
+    /* 할 일이 정해진 싸움(거인 사냥, 신전 지키기)을 함께 할 때 */
+    mpStory(mp, me) { this.mp = 1; this.me_ = me; this.sides.forEach((S, i) => { S.pl = (mp[i] || []).map(q => q.p); S.cur = -1; if (S.pl.length > 1) this.purse(S); }); this.viewAs(me); },
     /* 화면을 보는 사람의 주머니를 쓴다 */
     viewAs(p) { for (const S of this.sides) S.cur = S.pl && S.pl.length > 1 ? S.pl.indexOf(p) : -1; },
     purse(S) { for (const k of ['gold', 'faith']) { const a = [S[k] / 2, S[k] / 2]; Object.defineProperty(S, k, { configurable: true, enumerable: true, get: () => S.cur < 0 ? a[0] + a[1] : a[S.cur], set: v => { if (S.cur >= 0) { a[S.cur] = v; return; } const d = v - a[0] - a[1]; if (d >= 0) { a[0] += d / 2; a[1] += d / 2; return; } let need = -d; const h = Math.min(need / 2, a[0], a[1]); a[0] -= h; a[1] -= h; need -= h * 2; const i = a[0] > a[1] ? 0 : 1; a[i] -= need; } }); (S.pur = S.pur || {})[k] = a; } },
@@ -80,6 +82,8 @@ class SnapOut {
     if (e.k === 'shot') { const p = e.p; this.ev.push({ k: 'shot', p: [p.id, p.src ? p.src.id : 0, p.v ? p.v.id : 0, p.kind, p.spd, r1(p.sx), r1(p.sz), r1(p.tx), r1(p.tz), p.side, p.splash ? r1(p.splash) : 0, p.o.line || 0] }); return; }
     if (this.ev.length < 160) this.ev.push(this.ref(e)); }
   take(ev) { for (const e of ev) this.event(e); }
+  /* 할 일 판: 글, 셈, 힘 막대, 남은 때, 사람마다 갈 곳 */
+  sto() { const B = this.B, st = B.st; if (!st) return null; const g = st.now()[0], P = B.sides[0].pl || [], V = st.vars, q = p => p ? [r1(p[0]), r1(p[1])] : 0; return { t: g ? g.t : '', n: g && g.n ? g.n() : 0, b: g && g.bar ? (([a, b, c]) => [a, Math.round(b * 500) / 500, c || 0])(g.bar()) : 0, tm: g && g.time ? 1 : 0, e: st.end === undefined ? 0 : r1(st.end), a: g && g.at ? P.map((_, k) => q(g.at(k))) : 0, hr: g && g.hr || 0, v: { f: V.f || 0, sky: V.sky ? 1 : 0, wv: V.wv || 0, ...(V.net || {}) }, y: st.why || 0 }; }
   frame() {
     const B = this.B, w = new Pack(), J = {}, all = this.all; this.all = 0; this.fr++; w.u8(0xF1); w.u16(this.seq = this.seq + 1 & 65535); w.f32(B.t); const at = w.n; w.u16(0); let n = 0; const seen = new Set();
     for (const u of B.units) {
@@ -91,6 +95,7 @@ class SnapOut {
     w.v.setUint16(at, n); for (const id of this.L.keys()) if (!seen.has(id)) { this.L.delete(id); (J.d = J.d || []).push(id); }
     w.u8(Math.min(60, this.hits.length)); for (const e of this.hits) { w.i16(clamp(e.x, -50, 50) * 600); w.i16(clamp(e.z, -76, 76) * 400); w.u8(clamp((e.y + 2) * 20, 0, 255)); w.u8((e.big ? 1 : 0) | (e.stone ? 2 : 0)); } this.hits.length = 0;
     if (all || this.fr % 2 === 0) { B.sides.forEach((S, i) => { const o = this.side(S), l = this.sd[i], d = {}; let c = 0; for (const k in o) { const s = JSON.stringify(o[k]); if (l[k] !== s) { l[k] = s; d[k] = o[k]; c = 1; } } if (c) (J.s = J.s || {})[i] = d; }); B.temples.forEach((T, i) => { const s = [T.owner, T.cap | 0, T.capSide, T.guard ? 1 : 0].join(); if (this.tp[i] !== s) { this.tp[i] = s; (J.t = J.t || {})[i] = [T.owner, T.cap | 0, T.capSide, T.guard ? 1 : 0]; } }); B.ores.forEach((o, i) => { const s = Math.ceil(o.left / o.max * 12); if (this.or[i] !== s) { this.or[i] = s; (J.o = J.o || {})[i] = o.left | 0; } }); }
+    if (B.st && (all || B.over || this.fr % 3 === 0)) { const g = this.sto(), k = JSON.stringify(g); if (all || k !== this.gk) { this.gk = k; J.g = g; } }
     if (all) J.full = 1; if (this.ev.length) { J.e = this.ev; this.ev = []; } if (B.over && !this.ov) { this.ov = 1; } if (B.over) J.over = B.over.win; if (Object.keys(J).length) w.raw(new TextEncoder().encode(JSON.stringify(J))); return w.out(); }
   side(S) { const P = S.pur && S.pl.length > 1 ? S.pur : null, t = this.B.t; return { g: P ? P.gold.map(Math.floor) : [S.gold | 0], f: P ? P.faith.map(Math.floor) : [S.faith | 0], pl: S.pl, ti: S.tier, pn: S.popN, pc: S.popC, pd: S.pcd.map(c => c > 0 ? r1(t + c) : 0), h: S.heroes.map(h => h.id), od: S.order, te: [S.tech.atk, S.tech.arm, S.tech.myst], bt: [S.busyTech.atk || 0, S.busyTech.arm || 0, S.busyTech.myst || 0], up: S.upT || 0, aw: S.autoWork ? 1 : 0, fm: S.form, ss: [S.stat.kill, S.stat.lost, S.stat.cap, S.stat.gold | 0], ai: S.ai ? 1 : 0 }; }
 }
@@ -98,7 +103,7 @@ class SnapOut {
 /* ── 받는 쪽: 받은 것을 조금 늦춰 매끄럽게 이어 그린다. 자기 편이 늘 아래쪽(0번)에 오게 뒤집는다 ── */
 class Mirror extends Battle {
   constructor(o) {
-    super({ ...o, sides: (o.flip ? [o.sides[1], o.sides[0]] : o.sides).map(s => ({ ...s, ai: null })) }); this.flip = o.flip ? 1 : 0; this.mp = 1; this.me_ = o.me; this.send = o.send || (() => {}); this.units = []; this.squads = []; this.by = new Map(); this.trk = new Map(); this.Q = []; this.lag = .22; this.gap = .13; this.on = 0; this.seq = -1;
+    super({ ...o, story: undefined, blank: o.story ? 1 : 0, sides: (o.flip ? [o.sides[1], o.sides[0]] : o.sides).map(s => ({ ...s, ai: null })) }); this.flip = o.flip ? 1 : 0; this.mp = 1; this.me_ = o.me; this.send = o.send || (() => {}); this.units = []; this.squads = []; this.by = new Map(); this.trk = new Map(); this.Q = []; this.lag = .22; this.gap = .13; this.on = 0; this.seq = -1; if (o.story) this.st = new StView(this, o.story);
     const near = (L, q) => { let b = 0, bd = 1e9; L.forEach((p, i) => { const d = hyp(p.x - q.x, p.z - q.z); if (d < bd) { bd = d; b = i; } }); return b; }; const s = this.flip ? -1 : 1; this.tm = this.map.temples.map(T => near(this.map.temples, { x: s * T.x, z: s * T.z })); this.om = this.ores.map(q => near(this.ores, { x: s * q.x, z: s * q.z })); this.sides.forEach(S => { S.pl = []; S.cur = -1; S.popN = S.popC = 0; S.jobs = []; }); this.hash(); }
   sd(i) { return this.flip && (i === 0 || i === 1) ? 1 - i : i; }
   /* 명령: 안 되는 까닭은 여기서 먼저 알려 주고, 되면 방장에게 보낸다 */
@@ -132,7 +137,7 @@ class Mirror extends Battle {
     if (J.d) for (const id of J.d) { const u = this.by.get(id); if (u && !u.hero) { this.gone(u); this.units = this.units.filter(q => q !== u); } }
     if (J.s) for (const i in J.s) { const S = this.sides[this.sd(+i)], d = J.s[i]; if (d.pl) S.pl = d.pl; if (d.g) S.gR = d.g; if (d.f) S.fR = d.f; const k = S.pl.length > 1 ? Math.max(0, S.pl.indexOf(this.me_)) : 0; S.gold = (S.gR || [0])[k] ?? 0; S.faith = (S.fR || [0])[k] ?? 0; if (d.ti) S.tier = d.ti; if (d.pn !== undefined) S.popN = d.pn; if (d.pc !== undefined) S.popC = d.pc; if (d.pd) S.pdR = d.pd; if (d.od) S.order = d.od; if (d.h) S.hR = d.h; if (d.te) [S.tech.atk, S.tech.arm, S.tech.myst] = d.te; if (d.bt) [S.busyTech.atk, S.busyTech.arm, S.busyTech.myst] = d.bt; if (d.up !== undefined) S.upT = d.up; if (d.aw !== undefined) S.autoWork = !!d.aw; if (d.fm !== undefined) S.form = d.fm; if (d.ss) [S.stat.kill, S.stat.lost, S.stat.cap, S.stat.gold] = d.ss; } for (const S of this.sides) if (S.hR) S.heroes = S.hR.map(i => this.by.get(i)).filter(Boolean);
     if (J.t) for (const i in J.t) { const T = this.temples[this.tm[i]], [o, c, s, g] = J.t[i]; T.owner = this.sd(o); T.cap = c; T.capSide = this.sd(s); T.guard = g; } if (J.o) for (const i in J.o) { const o = this.ores[this.om[i]]; o.left = J.o[i]; if (o.left <= 0) this.map.pass[this.cell(o.x, o.z)] = this.map.base[this.cell(o.x, o.z)]; }
-    for (const h of F.H) this.ev.push(h); if (J.e && !J.full) for (const e of J.e) { if (e.k === 'shot') { this.shotIn(e.p); continue; } const q = this.un(e); if (('u' in q && !q.u && e.u) || ('p' in q && !q.p)) continue; if (q.k === 'bank' && q.side !== 0) continue; this.ev.push(q); } if (J.over !== undefined && !this.over) this.over = { win: this.sd(J.over), t: this.t }; }
+    if (J.g && this.st) this.st.set(J.g); for (const h of F.H) this.ev.push(h); if (J.e && !J.full) for (const e of J.e) { if (e.k === 'shot') { this.shotIn(e.p); continue; } const q = this.un(e); if (('u' in q && !q.u && e.u) || ('p' in q && !q.p)) continue; if (q.k === 'bank' && q.side !== 0) continue; this.ev.push(q); } if (J.over !== undefined && !this.over) this.over = { win: this.sd(J.over), t: this.t }; }
   shotIn([id, s, v, kind, spd, sx, sz, tx, tz, side, splash, line]) { const f = this.flip ? -1 : 1, src = this.by.get(s) || null, w = this.by.get(v) || null, p = { id, x: f * sx, z: f * sz, sx: f * sx, sz: f * sz, tx: f * tx, tz: f * tz, v: w, src, side: this.sd(side), kind, spd, splash, o: { line }, t: 0 }; p.sy = this.y(p.x, p.z) + (src && src.still ? src.bld === 'tower' ? 5.4 : 5 : src && src.fly ? 2.6 : src && src.d.big ? 2.8 : 1.3); p.D = Math.max(.5, hyp(p.tx - p.x, p.tz - p.z)); if (line) { p.tx = p.x + (p.tx - p.x) / p.D * line; p.tz = p.z + (p.tz - p.z) / p.D * line; p.D = line; p.v = null; } this.proj.push(p); this.ev.push({ k: 'shot', p }); }
   clear(u) { for (let j = u.cj; j < u.cj + u.n; j++) for (let i = u.ci; i < u.ci + u.n; i++) this.map.pass[j * GX + i] = this.map.base[j * GX + i]; }
   gone(u) { if (u.still && !u.dead) this.clear(u); if (!u.hero) { this.by.delete(u.id); this.trk.delete(u.id); } }
@@ -144,6 +149,13 @@ class Mirror extends Battle {
     this.units = this.units.filter(u => !u.dead || u.deadT <= (u.still ? 1.2 : 3)); for (const S of this.sides) if (S.pdR) for (let i = 0; i < 3; i++) S.pcd[i] = S.pdR[i] ? Math.max(0, S.pdR[i] - t) : 0;
     for (const p of this.proj) { p.t += dt; if (p.v && !p.v.dead) { p.tx = p.v.x; p.tz = p.v.z; } const dx = p.tx - p.x, dz = p.tz - p.z, q = hyp(dx, dz), s = p.spd * dt; if (q <= s + .25 || p.t > 4) { p.x = p.tx; p.z = p.tz; p.gone = 1; if (!p.o.line) this.ev.push({ k: 'phit', p }); } else { p.x += dx / q * s; p.z += dz / q * s; } } this.proj = this.proj.filter(p => !p.gone);
     this.hash(); const S = this.sides[0]; S.visT -= dt; if (S.visT <= 0) { S.visT = .25; this.seeFor(S); } }
+}
+/* 받는 쪽의 할 일 판 */
+class StView {
+  constructor(B, o) { this.B = B; this.o = o; this.d = o.d; this.vars = {}; this.holds = []; this.obj = []; this.g = null; }
+  set(g) { this.g = g; Object.assign(this.vars, g.v); this.why = g.y || undefined; this.end = g.e || undefined; }
+  now() { const g = this.g, B = this.B; if (!g || !g.t) return []; const k = Math.max(0, (B.sides[0].pl || []).indexOf(B.me_)); return [{ t: g.t, n: g.n ? () => g.n : null, bar: g.b ? () => g.b : null, time: g.tm, hr: g.hr || undefined, at: () => g.a && g.a[k] || null }]; }
+  left() { return this.end === undefined ? null : Math.max(0, this.end - this.B.t); } mine() { return this.B.army(0).filter(u => !u.down); } resume() {} step() {} woke() {} died() {}
 }
 /* 방장 쪽: 친구가 보낸 명령의 표시를 진짜 병사와 신전으로 바꾼다 */
 function opArgs(B, v, d = 0) { if (v === null || typeof v !== 'object') return v; if (d > 3) return null; if ('$u' in v) return B.units.find(u => u.id === v.$u) || null; if ('$t' in v) return B.temples[v.$t] || null; if ('$o' in v) return B.ores[v.$o] || null; if (Array.isArray(v)) return v.slice(0, 120).map(x => opArgs(B, x, d + 1)); const o = {}; for (const k of Object.keys(v).slice(0, 8)) if (k !== '__proto__') o[k] = opArgs(B, v[k], d + 1); return o; }
