@@ -69,7 +69,7 @@ const CH = {
       st.when(() => st.tag('tw').length < 2 || B.t > 70, come); } },
   /* 3 강가의 들판: 기지를 갖춘 큰 싸움 */
   troy3: { map: 'plain', mood: 'day', lv: 3, base: 2, heroes: ['achilles', 'odysseus', 'diomedes'], foe: ['hector', 'aeneas', 'paris'], want: 5,
-    setup(st, B, S, E) { B.start(S); B.start(E); S.gold = 260; st.d.cam = null; B.temples.forEach((t, i) => { if (t.mid) t.nm = '스카만드로스 강의 신전'; });
+    setup(st, B, S, E) { B.start(S); B.start(E); S.gold = 320; E.pow = .88; st.d.cam = null; B.temples.forEach((t, i) => { if (t.mid) t.nm = '스카만드로스 강의 신전'; });
       st.at(2, () => st.say('agamemnon', '트로이 성은 높다. 먼저 이 들판부터 우리 것으로 만들어라.')); st.at(16, () => st.say('odysseus', '금을 캐고 병영을 지어라. 신전 다섯이면 들판은 우리 것이다.'));
       st.goal({ t: '신전 다섯 곳을 차지하라', n: () => [B.mine(0).length, 5], ok: () => B.mine(0).length >= 5, end: () => st.win() }); st.flipped = (T, s) => { if (s === 1 && !B.mine(0).length) st.lose('신전을 모두 빼앗겼다'); if (s === 0 && T.i === 1) st.win(); }; st.when(() => B.sides[1].heroes.some(h => h.hero === 'hector' && !h.dead && B.visible(0, h)), () => st.say('hector', '나는 헥토르. 이 성이 서 있는 한 너희는 한 걸음도 못 들어온다.')); } },
   /* 4 분노한 아킬레우스: 5분 버티기 */

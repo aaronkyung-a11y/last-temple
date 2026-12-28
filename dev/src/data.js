@@ -1,5 +1,5 @@
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '1.2';
+const VER = '1.3';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -213,7 +213,7 @@ const POWERS = {
 /* 대형: 같은 갈래의 병사가 min 명 모이면 저절로 짠다 */
 const FORMS = {
   phalanx: { name:'팔랑크스', w:'그리스 보병의 밀집 대형', kind:'inf', min:6, max:15, bound:1, icon:'shield-reflect', row:1, sp:.82, d:'방패를 맞대고 창을 내민다. 앞에서 오는 피해 절반, 뒷줄 창도 닿고, 앞으로 달려든 기병은 되레 다친다. 공격력 20% 증가. 걸음이 느려지고 옆과 뒤가 약하다' },
-  testudo: { name:'거북 대형', w:'로마 군단의 방패 지붕', kind:'inf', min:6, max:16, bound:1, icon:'breastplate', row:0, sp:.88, d:'앞과 머리 위를 방패로 덮고 다가간다. 화살과 망루, 마법 피해 70% 감소. 적에게 붙으면 대형을 풀고 6초 동안 30% 빠르게 벤다' },
+  testudo: { name:'거북 대형', w:'로마 군단의 방패 지붕', kind:'inf', min:6, max:16, bound:1, icon:'breastplate', row:0, sp:.88, d:'앞과 머리 위를 방패로 덮고 다가간다. 화살과 망루, 마법 피해 70% 감소. 적에게 붙으면 대형을 풀고 6초 동안 25% 빠르게 벤다' },
   crescent:{ name:'초승달 대형', w:'파도처럼 감싸 안는 대형', kind:'inf', min:6, max:15, bound:0, icon:'trident', sp:1, eng:9, d:'둥글게 다가가 적을 에워싼다. 공격 속도 20% 증가, 맞은 적이 느려진다' },
   swarm:   { name:'망자의 물결', w:'한 덩어리로 밀려드는 떼', kind:'inf', min:6, max:18, bound:0, icon:'raise-zombie', sp:1.12, eng:10, d:'한꺼번에 달려든다. 이동 속도 15% 증가, 한 적을 여럿이 때릴수록 더 아프다(30%까지)' },
   wedge:   { name:'쐐기 대형', w:'세모꼴로 꿰뚫는 기병 대형', kind:'cav', min:4, max:10, bound:0, icon:'cavalry', sp:1.05, eng:13, d:'달려가 처음 부딪힐 때 피해가 두 배가 되고 적을 밀어낸다' },

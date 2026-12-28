@@ -29,7 +29,7 @@ const LAYOUT = {
 /* 이야기 싸움터(free): 맞은편을 만들지 않고 적은 대로 놓는다. T 신전, road 길, pr 놓인 것, flat 고른 땅, eg 네 가장자리 [종류, 안으로 들어온 만큼] */
 function buildMap(kind, seed) {
   const L = LAYOUT[kind], N = makeNoise(seed), FR = L.free, mir = a => FR ? a || [] : a.concat(a.map(s => s.length > 4 ? [-s[0], -s[1], -s[2], -s[3], ...s.slice(4)] : [-s[0], -s[1], s[2]]));
-  const mt = mir(L.mt), wt = mir(L.wt), fd = mir(L.ford);
+  const mt = mir(L.mt), wt = mir(L.wt), fd = mir(L.ford), GD = typeof GROUND !== 'undefined' && GROUND[kind] || {}, hi = mir(GD.hi || []), fo = mir(GD.fo || []);
   const temples = FR ? L.T.map(t => ({ ...t })) : [{ x: 1, z: HOME, main: 1, own: 0 }, { x: -1, z: -HOME, main: 1, own: 1 }];
   if (!FR) { L.tp.forEach(t => { temples.push({ x: t[0], z: t[1], camp: t[2], own: -1 }, { x: -t[0], z: -t[1], camp: t[2], own: -1 }); }); temples.push({ x: 0, z: 0, camp: L.mid, own: -1, mid: 1 }); }
   const props = FR ? (L.pr || []).map(p => ({ ...p })) : [], flat = L.flat || [], wl = L.wl || [];
@@ -49,9 +49,9 @@ function buildMap(kind, seed) {
     let f = 0; for (const s of fd) f = Math.max(f, sst(s[2] + 1, s[2] - 2, hyp(x - s[0], z - s[1]) + j));
     h = lerp(h, -3.1, w); if (f && h < -.32) h = lerp(h, -.32, f);
     let fl = 0; for (const t of temples) { const d = hyp(x - t.x, z - t.z), R = t.main ? 21 : 13; fl = Math.max(fl, sst(R + 4, R - 1, d)); } for (const q of flat) fl = Math.max(fl, sst(q[2] + 4, q[2] - 1, hyp(x - q[0], z - q[1]))); for (const p of props) if (p.b && !p.nf) fl = Math.max(fl, sst(4, 1, Math.max(Math.abs(x - p.x) - p.b[0], Math.abs(z - p.z) - p.b[1]))); if (L.even) fl = Math.max(fl, sst(L.even[1], L.even[1] - 4, Math.abs(z - (L.even[2] || 0))) * sst(L.even[0], L.even[0] - 4, Math.abs(x))); const eg = FR ? 1 : sst(1.5, 5, Math.min(ex, ez)); fl *= eg;
-    h += m * (1 - fl) * .82 * (FR ? 1 : 1 - .75 * sst(56, 66, z)); return { h: lerp(h, 1.1, fl), m: m * (1 - fl), w: w * (1 - fl), f };
+    h += m * (1 - fl) * .82 * (FR ? 1 : 1 - .75 * sst(56, 66, z)); let hl = 0; for (const s of hi) if (Math.abs(x - s[0]) < 9 && Math.abs(z - s[1]) < 9) hl = Math.max(hl, sst(s[2] + 2, s[2] + .1, hyp(x - s[0], z - s[1]) + j * .5)); return { h: lerp(h, 1.1, fl) + hl * HILL_H, m: m * (1 - fl), w: w * (1 - fl), f, hl };
   }
   const pass = new Uint8Array(GX * GZ);
   for (let j = 0; j < GZ; j++) for (let i = 0; i < GX; i++) { const x = -MW / 2 + (i + .5) * CELL, z = -MH / 2 + (j + .5) * CELL, q = height(x, z); pass[j * GX + i] = q.h > -.75 && q.m < 1.25 ? 1 : 0; if (pass[j * GX + i]) for (const p of props) if (p.b && Math.abs(x - p.x) < p.b[0] + .1 && Math.abs(z - p.z) < p.b[1] + .1) { pass[j * GX + i] = 0; break; } if (pass[j * GX + i]) for (const w of wl) if (Math.abs(x - w[0]) < w[2] / 2 && Math.abs(z - w[1]) < w[3] / 2) { pass[j * GX + i] = 0; break; } }
-  return { props, wl, wlc: L.wlc, gr: L.gr, deco: L.deco, ghost: L.ghost, pave: L.pave || [], free: FR || 0, sand: L.sand, fires: L.fires || [], dirt: L.dirt || 0, kind, seed, temples, ores, roads, mt, wt, fd, height, base: pass, pass: pass.slice(), cost: new Uint8Array(GX * GZ), noise: N };
+  return { hi, fo, props, wl, wlc: L.wlc, gr: L.gr, deco: L.deco, ghost: L.ghost, pave: L.pave || [], free: FR || 0, sand: L.sand, fires: L.fires || [], dirt: L.dirt || 0, kind, seed, temples, ores, roads, mt, wt, fd, height, base: pass, pass: pass.slice(), cost: new Uint8Array(GX * GZ), noise: N };
 }
