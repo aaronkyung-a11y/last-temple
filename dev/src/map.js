@@ -53,5 +53,5 @@ function buildMap(kind, seed) {
   }
   const pass = new Uint8Array(GX * GZ);
   for (let j = 0; j < GZ; j++) for (let i = 0; i < GX; i++) { const x = -MW / 2 + (i + .5) * CELL, z = -MH / 2 + (j + .5) * CELL, q = height(x, z); pass[j * GX + i] = q.h > -.75 && q.m < 1.25 ? 1 : 0; if (pass[j * GX + i]) for (const p of props) if (p.b && Math.abs(x - p.x) < p.b[0] + .1 && Math.abs(z - p.z) < p.b[1] + .1) { pass[j * GX + i] = 0; break; } if (pass[j * GX + i]) for (const w of wl) if (Math.abs(x - w[0]) < w[2] / 2 && Math.abs(z - w[1]) < w[3] / 2) { pass[j * GX + i] = 0; break; } }
-  return { props, wl, wlc: L.wlc, gr: L.gr, deco: L.deco, pave: L.pave || [], free: FR || 0, sand: L.sand, fires: L.fires || [], dirt: L.dirt || 0, kind, seed, temples, ores, roads, mt, wt, fd, height, base: pass, pass: pass.slice(), cost: new Uint8Array(GX * GZ), noise: N };
+  return { props, wl, wlc: L.wlc, gr: L.gr, deco: L.deco, ghost: L.ghost, pave: L.pave || [], free: FR || 0, sand: L.sand, fires: L.fires || [], dirt: L.dirt || 0, kind, seed, temples, ores, roads, mt, wt, fd, height, base: pass, pass: pass.slice(), cost: new Uint8Array(GX * GZ), noise: N };
 }
