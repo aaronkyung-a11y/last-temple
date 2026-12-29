@@ -125,4 +125,4 @@ t=T(2.4); S['bell']=sum(np.sin(2*np.pi*f*t)*np.exp(-t*r)*g for f,r,g in((146,1.4
 t=T(.55); f=np.interp(t,[0,.12,.4,.55],[150,185,120,95]); ph=np.cumsum(f)/SR; g=(2*(ph%1)-1); S['fall']=(bp(g,500,900)+bp(g,1000,1500)*.5+bp(R.normal(0,1,len(t)),600,2500)*.15)*env(len(t),.02,.3)*1.4
 sp={}; o=[]; k=0
 for n,y in S.items(): y=y/np.max(np.abs(y))*.9; y[-200:]*=np.linspace(1,0,200); y=np.pad(y,(0,int(.06*SR))); sp[n]=[round(k/SR,4),round(len(y)/SR,4)]; o.append(y); k+=len(y)
-save(np.concatenate(o),'sfx','72k'); meta['sfx']=sp; json.dump(meta,open(OUT+'meta.json','w')); 
+save(np.concatenate(o),'sfx','72k'); meta['sfx']=sp; old=json.load(open(OUT+'meta.json')) if os.path.exists(OUT+'meta.json') else {}; json.dump({**old,**meta},open(OUT+'meta.json','w')); 

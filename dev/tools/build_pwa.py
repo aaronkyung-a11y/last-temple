@@ -25,7 +25,7 @@ h=one(h,f'<title>{NAME}</title>\n',f'''<title>{NAME}</title>
 ''')
 h=one(h,'<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>',f'<script src="lib/three.min.js?h={man["lib/three.min.js"]}"></script>')
 wr('index.html',h); man={'index.html':H('index.html'),**man}
-CORE=['index.html','manifest.webmanifest','lib/three.min.js','icons/icon-192.png','title/p.webp','title/l.webp','img/units.webp','img/skills.webp','img/blds.webp','audio/sfx.mp3','audio/map.mp3','m/clips.json']
+CORE=['index.html','manifest.webmanifest','lib/three.min.js','icons/icon-192.png','title/p.webp','title/l.webp','img/units.webp','img/skills.webp','img/blds.webp','audio/sfx.mp3','audio/title.mp3','m/clips.json']
 wr('sw.js',rd(R+'tools/sw.js').replace('__VER__',VER).replace('__MAN__',json.dumps(man)).replace('__CORE__',json.dumps(CORE)))
 wr('VERSION',VER+'\n'); wr('.nojekyll','')
 # 소스와 버전별 화면, 변경 기록

@@ -1,5 +1,5 @@
 /* ───────── 이야기의 진행과 저장 ───────── */
-const UPS = { inf: ['근접 훈련', 'spartan', '근접 병사 체력 +7%, 공격 +6%'], rng: ['원거리 훈련', 'bowman', '원거리 체력 +7%, 공격 +6%'], cav: ['돌격대 훈련', 'cavalry', '돌격 체력 +7%, 공격 +6%'], myth: ['신수 길들이기', 'minotaur', '신수 체력 +7%, 공격 +6%'], hero: ['영웅 단련', 'laurel-crown', '영웅 체력·기술 +5%, 공격 +4%'], miracle: ['깊은 신심', 'prayer', '기적의 위력 +12%'], temple: ['견고한 신전', 'greek-temple', '신전 체력 +10%'] };
+const UPS = { inf: ['근접 훈련', 'spartan', '체력 +7%, 공격 +6%'], rng: ['원거리 훈련', 'bowman', '체력 +7%, 공격 +6%'], cav: ['돌격대 훈련', 'cavalry', '체력 +7%, 공격 +6%'], myth: ['신수 길들이기', 'minotaur', '체력 +7%, 공격 +6%'], hero: ['영웅 단련', 'laurel-crown', '체력·기술 +5%, 공격 +4%'], miracle: ['깊은 신심', 'prayer', '기적의 위력 +12%'], temple: ['견고한 신전', 'greek-temple', '신전 체력 +10%'] };
 const UP_COST = [80, 140, 220, 320, 440];
 const World = {
   W: null, key: 'temenos.world.v1',

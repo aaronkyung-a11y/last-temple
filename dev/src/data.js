@@ -1,5 +1,5 @@
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '2.0.1';
+const VER = '2.1';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -152,18 +152,18 @@ const SKILLS = {
   lastwall: { name:'최후의 성벽', icon:'flaming-claw', cd:46, ult:1, d:r=>`불타는 칼을 크게 휘둘러 넓게 ${[240,370][r]} 피해와 화상` },
   venomshot:{ name:'독화살', icon:'poison-bottle', cd:8, d:r=>`${[60,95,135][r]} 피해와 5초 동안 독` },
   arrowrain:{ name:'화살비', icon:'arrow-cluster', cd:14, d:r=>`넓은 땅에 화살을 퍼부어 한 발에 ${[34,46,60][r]} 피해` },
-  heelshot: { name:'아폴론의 화살', icon:'broadhead-arrow', cd:46, ult:1, d:r=>`아폴론이 이끄는 화살. 한 명에게 ${[340,520][r]} 피해와 기절` },
+  heelshot: { name:'아폴론의 화살', sn:'아폴론 화살', icon:'broadhead-arrow', cd:46, ult:1, d:r=>`아폴론이 이끄는 화살. 한 명에게 ${[340,520][r]} 피해와 기절` },
   harpe:    { name:'하르페 질주', icon:'scythe', cd:8,  d:r=>`적 사이를 꿰뚫고 달리며 ${[70,115,165][r]} 피해` },
   gorgon:   { name:'메두사의 눈', icon:'medusa-head', cd:15, d:r=>`앞쪽 부채꼴의 적을 ${[1.8,2.4,3][r]}초 동안 돌로 만든다` },
   talaria:  { name:'날개 샌들', icon:'feathered-wing', cd:42, ult:1, d:r=>`솟구쳤다 내려찍어 넓게 ${[260,400][r]} 피해와 기절` },
   axes:     { name:'열두 도끼', icon:'broadhead-arrow', cd:8, d:r=>`일직선의 적을 모두 꿰뚫어 ${[75,120,170][r]} 피해` },
   siren:    { name:'세이렌의 노래', sn:'세이렌', icon:'lyre', cd:14, d:r=>`${[4,5,6][r]}초 동안 노래가 흐르는 땅의 적을 느리게 하고 피해` },
   horse:    { name:'트로이의 목마', sn:'목마', icon:'trojan-horse', cd:55, ult:1, d:r=>`목마를 떨어뜨려 ${[180,280][r]} 피해, 안에서 병사 ${[4,6][r]}명이 쏟아진다` },
-  hurl:     { name:'청동 창 투척', icon:'thrown-spear', cd:7, d:r=>`한 명에게 ${[120,190,270][r]} 피해, 영웅은 잠시 기절` },
+  hurl:     { name:'청동 창 투척', sn:'청동 창', icon:'thrown-spear', cd:7, d:r=>`한 명에게 ${[120,190,270][r]} 피해, 영웅은 잠시 기절` },
   warcry:   { name:'전우의 함성', icon:'sonic-shout', cd:16, d:r=>`8초 동안 주변 아군 공격력 ${[20,30,40][r]}% 증가` },
   aristeia: { name:'신을 찌른 창', sn:'신의 창', icon:'sun-spear', cd:50, ult:1, d:r=>`10초 동안 공격 속도 ${[70,110][r]}% 증가, 주변까지 베고 피를 흡수` },
   labyrinth:{ name:'미궁 돌파', icon:'maze', cd:9, d:r=>`돌진해 부딪힌 적을 1.2초 기절, ${[65,105,150][r]} 피해` },
-  thread:   { name:'아리아드네의 실', icon:'yarn', cd:12, d:r=>`먼 적을 끌어와 ${[80,130,180][r]} 피해와 1.5초 기절` },
+  thread:   { name:'아리아드네의 실', sn:'붉은 실', icon:'yarn', cd:12, d:r=>`먼 적을 끌어와 ${[80,130,180][r]} 피해와 1.5초 기절` },
   bullrage: { name:'황소 사냥', icon:'charging-bull', cd:45, ult:1, d:r=>`땅을 세 번 울려 매번 ${[110,170][r]} 피해와 밀어내기` },
   dive:     { name:'급강하', icon:'pegasus', cd:9, d:r=>`내리꽂혀 넓게 ${[75,120,170][r]} 피해` },
   leadspear:{ name:'납 창', icon:'flaming-trident', cd:12, d:r=>`키마이라를 녹인 창. 5초에 걸쳐 ${[140,220,310][r]} 피해` },
@@ -172,23 +172,23 @@ const SKILLS = {
   hounds:   { name:'시리우스', icon:'hound', cd:26, d:r=>`사냥개 ${[1,2,3][r]}마리를 부른다` },
   starfall: { name:'별자리 낙하', icon:'falling-star', cd:50, ult:1, d:r=>`넓은 땅에 별 ${[12,18][r]}개가 떨어진다` },
   reap:     { name:'영혼 수확', icon:'reaper-scythe', cd:8, d:r=>`낫을 크게 돌려 ${[70,112,158][r]} 피해, 준 피해의 30% 회복` },
-  deathkiss:{ name:'죽음의 입맞춤', icon:'death-skull', cd:13, d:r=>`${[110,170,240][r]} 피해. 체력 30% 아래면 두 배` },
+  deathkiss:{ name:'죽음의 입맞춤', sn:'입맞춤', icon:'death-skull', cd:13, d:r=>`${[110,170,240][r]} 피해. 체력 30% 아래면 두 배` },
   dread:    { name:'조종', icon:'ringing-bell', cd:48, ult:1, d:r=>`주변 적이 ${[2.5,3.5][r]}초 달아나고 ${[150,240][r]} 피해` },
   seeds:    { name:'석류 씨앗', icon:'apple-seeds', cd:8, d:r=>`한 명에게 ${[85,135,190][r]} 피해, 주변 아군 ${[45,70,100][r]} 회복` },
   winter:   { name:'겨울의 숨', icon:'snowflake-2', cd:13, d:r=>`서리를 내려 ${[60,95,135][r]} 피해와 4초 둔화` },
   spring2:  { name:'봄의 귀환', icon:'flowers', cd:55, ult:1, d:r=>`주변 아군을 크게 회복하고 망자 ${[4,7][r]}명을 일으킨다` },
   oar:      { name:'노 후려치기', icon:'paddles', cd:8, d:r=>`${[65,105,150][r]} 피해와 밀어내기` },
   fare:     { name:'뱃삯', icon:'two-coins', cd:15, d:r=>`${[90,145,205][r]} 피해. 이 기술로 쓰러뜨리면 금 ${[25,40,60][r]}` },
-  ferry:    { name:'저승의 나룻배', icon:'drakkar', cd:55, ult:1, d:r=>`나룻배가 지나가며 ${[200,320][r]} 피해, 망자 ${[4,6][r]}명이 내린다` },
+  ferry:    { name:'저승의 나룻배', sn:'저승 나룻배', icon:'drakkar', cd:55, ult:1, d:r=>`나룻배가 지나가며 ${[200,320][r]} 피해, 망자 ${[4,6][r]}명이 내린다` },
   club:     { name:'곤봉 강타', icon:'wood-club', cd:9, d:r=>`땅을 내리쳐 ${[80,130,185][r]} 피해와 1.2초 기절` },
-  lionskin: { name:'네메아의 가죽', icon:'lion', cd:16, d:r=>`6초 동안 받는 피해 ${[40,50,60][r]}% 감소, 적의 공격을 끌어온다` },
+  lionskin: { name:'네메아의 가죽', sn:'사자 가죽', icon:'lion', cd:16, d:r=>`6초 동안 받는 피해 ${[40,50,60][r]}% 감소, 적의 공격을 끌어온다` },
   labors:   { name:'열두 과업', icon:'strong', cd:52, ult:1, d:r=>`12초 동안 거인이 되어 체력 ${[500,900][r]}과 휩쓸기 공격을 얻는다` },
   wolfrush: { name:'늑대의 돌격', icon:'wolf-head', cd:8, d:r=>`달려들어 ${[80,125,175][r]} 피해, 잠시 공격 속도 증가` },
-  shewolf:  { name:'암늑대의 부름', icon:'wolf-howl', cd:26, d:r=>`늑대 ${[1,2,3][r]}마리를 부른다` },
+  shewolf:  { name:'암늑대의 부름', sn:'늑대 부름', icon:'wolf-howl', cd:26, d:r=>`늑대 ${[1,2,3][r]}마리를 부른다` },
   founding: { name:'로마 건국', icon:'flying-flag', cd:55, ult:1, d:r=>`군기를 꽂아 12초 동안 주변 아군 공격과 방어 증가, 병사 ${[3,5][r]}명 합류` },
-  venus:    { name:'베누스의 가호', icon:'healing-shield', cd:12, d:r=>`주변 아군 ${[55,90,130][r]} 회복, 보호막 생성` },
-  vulcan:   { name:'불카누스의 검', icon:'flaming-claw', cd:9, d:r=>`앞을 불길로 베어 ${[80,125,175][r]} 피해와 화상` },
-  comet:    { name:'율리우스의 별', icon:'burning-meteor', cd:50, ult:1, d:r=>`혜성을 떨어뜨려 ${[300,460][r]} 피해와 화상` },
+  venus:    { name:'베누스의 가호', sn:'베누스 가호', icon:'healing-shield', cd:12, d:r=>`주변 아군 ${[55,90,130][r]} 회복, 보호막 생성` },
+  vulcan:   { name:'불카누스의 검', sn:'불카누스 검', icon:'flaming-claw', cd:9, d:r=>`앞을 불길로 베어 ${[80,125,175][r]} 피해와 화상` },
+  comet:    { name:'율리우스의 별', sn:'율리우스 별', icon:'burning-meteor', cd:50, ult:1, d:r=>`혜성을 떨어뜨려 ${[300,460][r]} 피해와 화상` },
 };
 
 /* 신의 기적 (신앙으로 쓴다) */
