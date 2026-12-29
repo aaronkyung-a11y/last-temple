@@ -35,7 +35,7 @@
 ## 폴더
 
 - `index.html` 게임(만들어진 파일), `sw.js` 오프라인 저장, `manifest.webmanifest` 앱 정보
-- `m/` 3D 모델, `img/` 초상과 아이콘, `cut/` 영웅 컷인, `title/` 타이틀, `story/` 이야기 그림, `audio/` 음악과 효과음, `lib/` three.js
+- `m/` 3D 모델, `img/` 초상과 아이콘, `cut/` 영웅 컷인, `title/` 타이틀, `story/` 이야기 그림, `audio/` 음악과 효과음, `voice/` 영웅과 신의 목소리, `lib/` three.js
 - `dev/` 소스(`src`), 만드는 도구(`tools`), 시험(`test`)
 - `versions/` 버전별 화면, `CHANGELOG.md` 변경 기록, `LICENSES.md` 쓴 것들
 
