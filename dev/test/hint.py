@@ -11,10 +11,10 @@ with sync_playwright() as p:
         if st.get('talk'): E("document.querySelector('.skip').click()"); time.sleep(.4); continue
         k=str(st.get('g'))+' / '+str(st.get('say'))
         if k!=last: log.append(f"{st['t']}초 {k}"); last=k; f=f'/tmp/hn_{F}{ch}_{len(S)}.png'; pg.screenshot(path=f); S.append(f)
-        if '지어라' not in k and '뽑아라' not in k and '세워라' not in k and st['t']>5: break
+        if len(sys.argv)<5 and '지어라' not in k and '뽑아라' not in k and '세워라' not in k and st['t']>5: break
         if st.get('x') is not None:
             if 0<st['x']<W and 40<st['y']<H: pg.touchscreen.tap(st['x'],st['y'])
             else: E("([a])=>{const h=TUT.h,u=h.u||{x:h.p[0],z:h.p[1]};G.cam(u.x,u.z)}",[0])
         time.sleep(.45)
-    print(F,ch,'끝',st.get('t'),st.get('g'),[e[:200] for e in pg.errs if 'deprecated' not in e][:3]); print('\n'.join(log[:26])); b.close()
+    print(F,ch,'끝',st.get('t'),st.get('g'),[e[:200] for e in pg.errs if 'deprecated' not in e][:3]); print('\n'.join(log[:60])); b.close()
 I=[Image.open(s).convert('RGB') for s in S[:10]]; o=Image.new('RGB',(len(I)*W,H)); [o.paste(i,(n*W,0)) for n,i in enumerate(I)]; o.save(f'/tmp/hint_{F}{ch}.jpg',quality=82)

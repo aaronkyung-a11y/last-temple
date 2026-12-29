@@ -67,7 +67,7 @@ class Battle {
   pop(s) { return this.sides[s].popN; }
   cap(s) { return this.sides[s].popC; }
   price(S, d) { return Math.round((d.cost || 0) * (1 - (S.b.cost || 0)) * (S.f === 'athena' && d.kind !== 'wrk' && this.has(S.i, 'uniq') ? .88 : 1) / 5) * 5; }
-  trainT(S, d) { let k = S.f === 'jupiter' && d.kind !== 'wrk' ? .85 : 1; if (S.f === 'athena' && d.kind !== 'wrk' && this.has(S.i, 'uniq')) k *= .75; return d.t * k; }
+  trainT(S, d) { let k = S.f === 'jupiter' && d.kind !== 'wrk' ? .88 : 1; if (S.f === 'athena' && d.kind !== 'wrk' && this.has(S.i, 'uniq')) k *= .75; return d.t * k; }
   /* 지금 만들 수 있나? 안 되면 까닭 */
   heroCost(s, id) { const S = this.sides[s], h = S.heroes.find(h => h.hero === id); if (h) return [Math.round(70 + h.lv * 18), 0, Math.round((12 + h.lv * 2) * (1 - (S.b.rev || 0)))]; const n = S.heroes.length + this.units.reduce((a, b) => a + (b.side === s && b.q ? b.q.filter(q => q.hero && !q.rev).length : 0), 0); return HERO_COST[Math.min(2, n)]; }
   canHero(s, id) { const S = this.sides[s], h = S.heroes.find(h => h.hero === id); if (h) return h.dead ? '' : 'done'; const n = S.heroes.length + this.units.reduce((a, b) => a + (b.side === s && b.q ? b.q.filter(q => q.hero && !q.rev).length : 0), 0); return n >= S.tier ? 'tier' + (S.tier + 1) : ''; }

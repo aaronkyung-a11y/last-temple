@@ -1,5 +1,5 @@
 /* ───────── 이야기 싸움의 공통 장치: 우두머리의 기술, 따라오기, 자리 지키기, 붉은 땅 ───────── */
-Object.defineProperties(Story.prototype, { D: { get() { return { easy: .5, normal: .72, hard: .95, god: 1.1 }[this.o.diff] || .72; } }, W: { get() { return { easy: 1.3, normal: 1.12 }[this.o.diff] || 1; } } });
+Object.defineProperties(Story.prototype, { D: { get() { return ({ easy: .5, normal: .72, hard: .95, god: 1.1 }[this.o.diff] || .72) * (1 - .12 * (this.o.ez | 0)); } }, W: { get() { return { easy: 1.3, normal: 1.12 }[this.o.diff] || 1; } } });
 Object.assign(Story.prototype, {
   /* 난이도에 따른 우두머리 피해와, 붉은 땅이 터지기까지의 여유 */
   warn(x, z, r, T, c = '#ff4a3a') { this.B.ev.push({ k: 'fx', n: 'warn', x, z, r, dur: T, c }); },

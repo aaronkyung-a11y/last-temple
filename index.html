@@ -435,7 +435,7 @@ const ATL = {"u":[{"hoplite":0,"perseus":1,"odysseus":2,"diomedes":3,"theseus":4
 </script>
 <script>
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '2.3';
+const VER = '2.4';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -449,7 +449,7 @@ const FACTIONS = {
     line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 20% 확률로 망자가 되어 싸운다. 여섯이 모이면 망자의 물결',
     heroes:['thanatos','persephone','charon'], form:'swarm', units:['shade','bonebow','erinys','necro','empusa','harpy','cerberus'], powers:['raise','styx','tartarus'], temple:'dark' },
   jupiter: { id:'jupiter', wk:'worker', god:'제우스', name:'로마 군단', land:'라티움', col:'#c42f2a', hi:'#ffb199', fire:'#ff9a3c', gold:'#ffd257', icon:'eagle-emblem',
-    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'병사 훈련 시간 15% 단축, 공격 속도 5% 증가. 여섯이 모이면 거북 대형',
+    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'병사 훈련 시간 12% 단축, 공격 속도 5% 증가. 여섯이 모이면 거북 대형',
     heroes:['hercules','romulus','aeneas'], form:'testudo', units:['legion','pilum','gladiator','centurion','equites','ballista','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
 };
 const FKEYS = Object.keys(FACTIONS);
@@ -557,18 +557,18 @@ const KIND_NAME = { wrk:'일꾼', hero:'영웅', inf:'근접', rng:'원거리', 
 
 /* 영웅. s=[기술1, 기술2, 궁극기] */
 const HEROES = {
-  perseus:  { name:'페르세우스', f:'athena', sub:'메두사를 벤 자', hp:717, atk:29, arm:3.5, range:2.2, cd:1.15, spd:4.47, s:['harpe','gorgon','talaria'] },
+  perseus:  { name:'페르세우스', f:'athena', sub:'메두사를 벤 자', hp:700, atk:29, arm:3.5, range:2.2, cd:1.15, spd:4.47, s:['harpe','gorgon','talaria'] },
   odysseus: { name:'오디세우스', f:'athena', sub:'꾀 많은 이타카의 왕', hp:602, atk:31, arm:1.5, range:10.5, cd:1.35, spd:4.21, proj:'arrow', s:['axes','siren','horse'] },
-  diomedes: { name:'디오메데스', f:'athena', sub:'신을 찌른 전사', hp:768, atk:30, arm:3.5, range:2.3, cd:1.1, spd:4.3, s:['hurl','warcry','aristeia'] },
+  diomedes: { name:'디오메데스', f:'athena', sub:'신을 찌른 전사', hp:750, atk:30, arm:3.5, range:2.3, cd:1.1, spd:4.3, s:['hurl','warcry','aristeia'] },
   theseus:  { name:'테세우스', f:'poseidon', sub:'미궁을 나온 왕자', hp:768, atk:28, arm:4, range:2.2, cd:1.15, spd:4.39, s:['labyrinth','thread','bullrage'] },
   bellerophon:{ name:'벨레로폰', f:'poseidon', sub:'페가수스의 기수', hp:678, atk:30, arm:2, range:3, cd:1.2, spd:5.68, fly:1, mount:1, s:['dive','leadspear','gale'] },
   orion:    { name:'오리온', f:'poseidon', sub:'별이 된 사냥꾼', hp:640, atk:31, arm:1.5, range:10.5, cd:1.3, spd:4.3, proj:'star', s:['multishot','hounds','starfall'] },
-  thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:790, atk:33, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
-  persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:640, atk:27, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
-  charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:880, atk:29, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
-  hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:31, arm:4, range:2.4, cd:1.35, spd:4.21, s:['club','lionskin','labors'] },
-  romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:730, atk:30, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
-  aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:755, atk:28, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
+  thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:820, atk:35, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
+  persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:680, atk:30, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
+  charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:920, atk:31, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
+  hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:33, arm:4, range:2.4, cd:1.3, spd:4.21, s:['club','lionskin','labors'] },
+  romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:760, atk:31, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
+  aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:785, atk:30, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
 };
 Object.assign(HEROES, {
   achilles: { name:'아킬레우스', f:'athena', sub:'발뒤꿈치 말고는 다치지 않는 전사', story:1, hp:860, atk:36, arm:4.5, range:2.5, cd:1.02, spd:4.9, s:['pelion','styxskin','wrath'] },
@@ -1009,7 +1009,7 @@ class Battle {
   pop(s) { return this.sides[s].popN; }
   cap(s) { return this.sides[s].popC; }
   price(S, d) { return Math.round((d.cost || 0) * (1 - (S.b.cost || 0)) * (S.f === 'athena' && d.kind !== 'wrk' && this.has(S.i, 'uniq') ? .88 : 1) / 5) * 5; }
-  trainT(S, d) { let k = S.f === 'jupiter' && d.kind !== 'wrk' ? .85 : 1; if (S.f === 'athena' && d.kind !== 'wrk' && this.has(S.i, 'uniq')) k *= .75; return d.t * k; }
+  trainT(S, d) { let k = S.f === 'jupiter' && d.kind !== 'wrk' ? .88 : 1; if (S.f === 'athena' && d.kind !== 'wrk' && this.has(S.i, 'uniq')) k *= .75; return d.t * k; }
   /* 지금 만들 수 있나? 안 되면 까닭 */
   heroCost(s, id) { const S = this.sides[s], h = S.heroes.find(h => h.hero === id); if (h) return [Math.round(70 + h.lv * 18), 0, Math.round((12 + h.lv * 2) * (1 - (S.b.rev || 0)))]; const n = S.heroes.length + this.units.reduce((a, b) => a + (b.side === s && b.q ? b.q.filter(q => q.hero && !q.rev).length : 0), 0); return HERO_COST[Math.min(2, n)]; }
   canHero(s, id) { const S = this.sides[s], h = S.heroes.find(h => h.hero === id); if (h) return h.dead ? '' : 'done'; const n = S.heroes.length + this.units.reduce((a, b) => a + (b.side === s && b.q ? b.q.filter(q => q.hero && !q.rev).length : 0), 0); return n >= S.tier ? 'tier' + (S.tier + 1) : ''; }
@@ -1418,10 +1418,10 @@ Object.assign(LAYOUT, {
   city: { free: 1, dirt: .5, eg: { b: ['no', 0], t: mt3, l: ['mt', 1], r: ['mt', 1] }, T: [{ x: 0, z: -50, main: 1, own: 1, dry: 1, nm: '프리아모스의 궁전' }], mt: [], flat: [[0, 0, 46], [0, 34, 40]], road: [[0, 66, 0, -40], [-26, -14, 0, -16], [-26, -14, -26, 20], [-26, 21, 26, 21], [0, 3, 30, 3], [30, 3, 30, -20]], pave: [[-26, -20, 9.5], [0, 12, 7], [0, -14, 6]], fires: [[-19, -14], [4, -12], [-30, 10], [24, 8]],
     pr: [8.8, 15.4, 22, 28.6, 35.2, 41.8, 48.4].flatMap(x => [WL(x, 28, 'troy'), WL(-x, 28, 'troy')]).concat([{ m: 'b_thorse', x: -26, z: -23, w: 9.5, ry: 0, b: [2.4, 4.2] }], [[-38, 14], [-18, 13], [-10, 14], [10, 14], [19, 14], [38, 15], [-40, 2, 7], [-18, 3], [-9, 3], [12, -5, 7], [21, -6], [39, 2, 7], [-40, -10, 7], [-12, -8, 7], [12, -16, 6], [22, -17, 7], [40, -12, 7], [-14, -22, 6.5], [13, -27, 7], [-40, -30, 7], [38, -26, 7], [27, -30, 6], [-30, -40, 7], [30, -44, 7], [-36, -52, 7], [36, -56, 7]].map(a => HS(...a))) },
 });
-const KN = { easy: .7, normal: 1, hard: 1.2, god: 1.4 };
+const KN = { easy: .7, normal: 1, hard: 1.2, god: 1.4 }, KN2 = { ...KN, hard: 1.32, god: 1.75 }, KEEP = 'troy2 troy3 troy9 sea5 dead1 dead3 dead4 lab2 lab7 lab8 lab9 troy4'.split(' '); /* 이미 매운 장은 그대로 둔다 */
 class Story {
   constructor(B, o) {
-    this.B = B; this.o = o; this.d = o.d || CH[o.id]; this.tm = []; this.wh = []; this.obj = []; this.vars = {}; this.n = KN[o.diff] || 1; this.home = [0, 40]; this.wt = 0; this.talks = 0; const [S, E] = B.sides; S.fi = this.d.fi ?? .35; E.still = this.d.base > 1 ? 0 : 1; S.mf = this.d.mf; E.pow = this.d.pow || 1; if (this.d.tier) S.tier = this.d.tier; if (!this.d.base) { S.gold = 0; S.faith = 60; S.popX = 99; } S.autoWork = false; this.setup = this.d.setup; this.setup(this, B, S, E); B.tally(); B.hash(); }
+    this.B = B; this.o = o; this.d = o.d || CH[o.id]; this.tm = []; this.wh = []; this.obj = []; this.vars = {}; this.n = ((o.d || KEEP.includes(o.id) ? KN : KN2)[o.diff] || 1) * (1 - .13 * (o.ez | 0)); /* ez: 쉬움에서 같은 장을 거듭 지면 적이 조금씩 준다 */ this.home = [0, 40]; this.wt = 0; this.talks = 0; const [S, E] = B.sides; S.fi = this.d.fi ?? .35; E.still = this.d.base > 1 ? 0 : 1; S.mf = this.d.mf; E.pow = (this.d.pow || 1) * (1 - .1 * (o.ez | 0)); if (this.d.tier) S.tier = this.d.tier; if (!this.d.base) { S.gold = 0; S.faith = 60; S.popX = 99; } S.autoWork = false; this.setup = this.d.setup; this.setup(this, B, S, E); B.tally(); B.hash(); }
   /* 때와 조건 */
   at(t, f) { this.tm.push({ t: this.B.t + t, f }); } when(c, f) { this.wh.push({ c, f }); } every(t, n, f) { let i = 0; const g = () => { f(i++); if (i < n) this.at(t, g); }; this.at(t, g); }
   say(who, text, t) { this.B.ev.push({ k: 'say', who, text, t }); }
@@ -1467,7 +1467,7 @@ const CH = {
       st.when(() => st.tag('tw').length < 2 || B.t > 200, come); } },
   /* 3 강가의 들판: 기지를 갖춘 큰 싸움 */
   troy3: { map: 'plain', mood: 'day', lv: 3, base: 2, heroes: ['achilles', 'odysseus', 'diomedes'], foe: ['hector', 'aeneas', 'paris'], want: 5,
-    setup(st, B, S, E) { B.start(S); B.start(E); S.gold = 300; E.pow = .92; st.d.cam = null; B.temples.forEach((t, i) => { if (t.mid) t.nm = '스카만드로스 강의 신전'; });
+    setup(st, B, S, E) { B.start(S); B.start(E); S.gold = 300; E.pow *= st.o.diff === 'easy' ? .72 : .92; st.d.cam = null; B.temples.forEach((t, i) => { if (t.mid) t.nm = '스카만드로스 강의 신전'; });
       st.at(2, () => st.say('agamemnon', '트로이 성은 높다. 먼저 이 들판부터 우리 것으로 만들어라.')); st.at(16, () => st.say('odysseus', '금을 캐고 병영을 지어라. 신전 다섯이면 들판은 우리 것이다.'));
       st.goal({ t: '신전 다섯 곳을 차지하라', n: () => [B.mine(0).length, 5], ok: () => B.mine(0).length >= 5, end: () => st.win() }); st.flipped = (T, s) => { if (s === 1 && !B.mine(0).length) st.lose('신전을 모두 빼앗겼다'); if (s === 0 && T.i === 1) st.win(); }; st.when(() => B.sides[1].heroes.some(h => h.hero === 'hector' && !h.dead && B.visible(0, h)), () => st.say('hector', '나는 헥토르. 이 성이 서 있는 한 너희는 한 걸음도 못 들어온다.')); } },
   /* 4 분노한 아킬레우스: 5분 버티기 */
@@ -1527,7 +1527,7 @@ LAYOUT.gate2 = { ...LAYOUT.gate, T: [{ x: 0, z: 49, main: 1, own: 0, nm: '그리
 </script>
 <script>
 /* ───────── 이야기 싸움의 공통 장치: 우두머리의 기술, 따라오기, 자리 지키기, 붉은 땅 ───────── */
-Object.defineProperties(Story.prototype, { D: { get() { return { easy: .5, normal: .72, hard: .95, god: 1.1 }[this.o.diff] || .72; } }, W: { get() { return { easy: 1.3, normal: 1.12 }[this.o.diff] || 1; } } });
+Object.defineProperties(Story.prototype, { D: { get() { return ({ easy: .5, normal: .72, hard: .95, god: 1.1 }[this.o.diff] || .72) * (1 - .12 * (this.o.ez | 0)); } }, W: { get() { return { easy: 1.3, normal: 1.12 }[this.o.diff] || 1; } } });
 Object.assign(Story.prototype, {
   /* 난이도에 따른 우두머리 피해와, 붉은 땅이 터지기까지의 여유 */
   warn(x, z, r, T, c = '#ff4a3a') { this.B.ev.push({ k: 'fx', n: 'warn', x, z, r, dur: T, c }); },
@@ -3228,12 +3228,14 @@ const World = {
   /* 이 이야기에서 지금까지 만난 영웅 */
   crew(f = this.W.f) { const L = [], n = this.step(f); if (f === 'athena') return ['odysseus', 'diomedes', ...(n > 1 ? ['achilles'] : [])]; STORY[f].ch.forEach((c, i) => { if (i <= n) for (const k of [...CH[c.id].heroes, ...(i < n ? CH[c.id].add || [] : [])]) if (!L.includes(k) && HEROES[k] && !(c.nw === k && i === n)) L.push(k); }); return L; },
   step(f = this.W.f) { return this.W.st[f] || 0; },
+  /* 쉬움에서 같은 장을 진 횟수 (셋까지) */
+  ez(id) { return this.W.diff === 'easy' && this.W.fl ? Math.min(3, this.W.fl[id] || 0) : 0; },
   /* 이번 장의 싸움 준비 */
-  cfg(f, i, pk) { const W = this.W, C = STORY[f].ch[i], d = CH[C.id], hs = [...d.heroes, ...(d.add || [])], o = fn => Object.fromEntries(hs.filter(k => k !== 'patroclus' && HEROES[k]).map(k => [k, fn(this.hero(k))])); return { map: d.map, seed: 5 + i, mood: d.mood, name: C.n, story: { id: C.id, diff: W.diff, pick: pk }, ctx: { f, i }, sides: [{ f: d.mf || f, heroes: d.heroes.slice(), lv: o(h => h.lv), relics: o(h => h.rel.slice()), ranks: o(h => h.rk.slice()), forks: o(h => (h.fk || []).slice()), up: W.up, b: {} }, { f: d.ff || 'troy', ai: W.diff, heroes: d.foe.slice(), lv: Object.fromEntries(d.foe.map(k => [k, d.lv])) }] }; },
+  cfg(f, i, pk) { const W = this.W, C = STORY[f].ch[i], d = CH[C.id], hs = [...d.heroes, ...(d.add || [])], o = fn => Object.fromEntries(hs.filter(k => k !== 'patroclus' && HEROES[k]).map(k => [k, fn(this.hero(k))])); return { map: d.map, seed: 5 + i, mood: d.mood, name: C.n, story: { id: C.id, diff: W.diff, pick: pk, ez: this.ez(C.id) }, ctx: { f, i }, sides: [{ f: d.mf || f, heroes: d.heroes.slice(), lv: o(h => h.lv), relics: o(h => h.rel.slice()), ranks: o(h => h.rk.slice()), forks: o(h => (h.fk || []).slice()), up: W.up, b: {} }, { f: d.ff || 'troy', ai: W.diff, heroes: d.foe.slice(), lv: Object.fromEntries(d.foe.map(k => [k, d.lv])) }] }; },
   finish(B, ctx, win) { const W = this.W, out = { got: [], up: [] }, S = B.sides[0], C = STORY[ctx.f].ch[ctx.i], first = win && this.step(ctx.f) <= ctx.i;
     for (const u of S.heroes) { if (u.hero === 'patroclus') continue; const h = this.hero(u.hero), l0 = h.lv; h.rk = u.sk.slice(); h.rel = u.relics.slice(0, 3); h.lv = Math.max(h.lv, u.rk0 || 1); h.xp += (u.tx || 0) * .13 + (win ? 50 : 30); while (h.lv < 20 && h.xp >= B.need(h.lv)) { h.xp -= B.need(h.lv); h.lv++; } if (h.lv > l0) out.up.push([u.hero, h.lv]); }
     for (const id of S.found || []) { const held = Object.values(W.h).some(h => h.rel.includes(id)); if (!held && !W.store.includes(id)) W.store.push(id); out.got.push(id); }
-    if (win) { W.won++; const g = first ? C.gold : Math.round(C.gold / 3); W.gold += g; out.gold = g; if (first) { W.st[ctx.f] = ctx.i + 1; out.first = 1; if (C.rel && !W.store.includes(C.rel) && !Object.values(W.h).some(h => h.rel.includes(C.rel))) { W.store.push(C.rel); out.got.push(C.rel); } } } else W.lost++; this.save(); return out; },
+    if (win) { W.won++; const g = first ? C.gold : Math.round(C.gold / 3); W.gold += g; out.gold = g; if (first) { W.st[ctx.f] = ctx.i + 1; out.first = 1; if (C.rel && !W.store.includes(C.rel) && !Object.values(W.h).some(h => h.rel.includes(C.rel))) { W.store.push(C.rel); out.got.push(C.rel); } } delete (W.fl || {})[C.id]; } else { W.lost++; if (W.diff === 'easy' && B.t > 40) { W.fl = W.fl || {}; W.fl[C.id] = (W.fl[C.id] || 0) + 1; if (W.fl[C.id] <= 3) out.ez = 1; } } this.save(); return out; },
 };
 </script>
 <script>
@@ -3307,7 +3309,7 @@ function showTitle() {
     <button class="tap" data-a="open">화면을 누르면 시작합니다</button>
     <div class="mn">${on ? b('go', FACTIONS[has.f].icon, `${STORY[has.f].t} 이어 하기`, '') : b('new', '', '이야기 시작', '')}<div class="rw">${b('tri', 'star-gate', Trial.load().run ? `시련 ${Trial.R.room + 1}번째 방` : '신들의 시련', 'q')}${b('hunt', 'lion', '거인 사냥', 'q')}</div><div class="rw">${b('hold', 'shield', '신전 지키기', 'q')}${b('skir', 'crossed-swords', '한 판 싸움', 'q')}</div>${b('fri', 'meeple-group', '멀티플레이', 'fr')}<div class="rw t3${on ? ' t4' : ''}">${on ? b('new', '', '다른 이야기') : ''}${b('tut', '', '튜토리얼')}${b('help', '', '하는 법')}${b('snd', '', SET.snd ? '소리 끄기' : '소리 켜기')}</div></div>
     <div class="ap">${APP.alone ? '' : `<button data-a="ins"${APP.done ? ' hidden' : ''}><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 10L12 14.500L16.5 10M4 17v3.500h16V17"/></svg>앱으로 설치</button>`}<button data-a="shr"><svg viewBox="0 0 24 24"><path d="M12 14V3M7.5 7L12 2.700L16.5 7M7 11H4.500v10h15V11H17"/></svg>친구에게 공유</button></div><small><span id="offl">${APP.off}</span>v${VER} · 5001 games</small></div>`,
-    { open: () => TIT.open(), go: () => showStory(), new: showGods, tri: () => TR.open(), hunt: () => HUNTUI.open(), hold: () => HOLDUI.open(), skir: showSkirmish, fri: () => NETUI.open(), tut: () => G.battle(TUT.cfg('athena', {})), help: () => showHelp(showTitle), snd: b => { SET.snd ^= 1; saveSet(); AU.on = !!SET.snd; AU.apply(); b.textContent = SET.snd ? '소리 끄기' : '소리 켜기'; }, ins: () => APP.install(), shr: () => APP.share() });
+    { open: () => TIT.open(), go: () => showStory(), new: () => showGods(), tri: () => TR.open(), hunt: () => HUNTUI.open(), hold: () => HOLDUI.open(), skir: showSkirmish, fri: () => NETUI.open(), tut: () => G.battle(TUT.cfg('athena', {})), help: () => showHelp(showTitle), snd: b => { SET.snd ^= 1; saveSet(); AU.on = !!SET.snd; AU.apply(); b.textContent = SET.snd ? '소리 끄기' : '소리 켜기'; }, ins: () => APP.install(), shr: () => APP.share() });
   TIT.art();
 }
 /* 싸움터 고르기: 위에서 본 그림. 처음 한 번만 그린다 */
@@ -4246,7 +4248,7 @@ const G = {
   pause() { if (this.st !== 'battle' || this.B.over || this.paused) return; if (this.cfg.net) return NETUI.menu(); CUT.stop(); this.paused = 1; const draw = () => modal(`<h2>멈춤</h2><button class="btn" data-a="go">계속</button><div class="r2"><button class="btn q s" data-a="snd">${SET.snd ? '소리 끄기' : '소리 켜기'}</button><button class="btn q s" data-a="spd">빠르기 ${SET.spd}배</button><button class="btn q s" data-a="q">화질 ${{ auto: '자동', high: '높음', low: '낮음' }[SET.q]}</button><button class="btn q s" data-a="help">하는 법</button></div><div class="r2"><button class="btn q s" data-a="cut">컷인 ${SET.cut ? '켜짐' : '꺼짐'}</button>${TUT.on ? '' : `<button class="btn q s" data-a="tut">안내 ${this.tut ? '켜짐' : '꺼짐'}</button>`}</div>${this.cfg.trial ? '<button class="btn q s" data-a="bl">내 축복 보기</button><button class="btn q s" data-a="later">나중에 이어 하기</button>' : this.B.st ? '<button class="btn q s" data-a="re">처음부터 다시</button>' : ''}<button class="btn q s" data-a="quit">${TUT.on ? '튜토리얼 건너뛰기' : '싸움을 포기한다'}</button>`, { go: () => { closeMod(); this.paused = 0; }, snd: () => { SET.snd ^= 1; saveSet(); AU.on = !!SET.snd; AU.apply(); draw(); }, spd: () => { SET.spd = SET.spd === 1 ? 1.5 : SET.spd === 1.5 ? 2 : 1; saveSet(); draw(); }, q: () => { SET.q = { auto: 'high', high: 'low', low: 'auto' }[SET.q]; saveSet(); this.applyQ(); draw(); }, cut: () => { SET.cut ^= 1; saveSet(); draw(); }, tut: () => { this.tut ^= 1; SET.tut = this.tut ? 0 : 99; saveSet(); TUT.i = -1; TUT.gone = 0; TUT.tick(); draw(); }, help: () => { closeMod(); showHelp(() => { scr.hidden = true; scr.innerHTML = ''; draw(); }); }, bl: () => modal(`<h2>내 축복</h2>${TR.mineHtml(Trial.R)}<button class="btn q s" data-a="x">닫기</button>`, { x: draw }), later: () => { closeMod(); this.paused = 0; this.st = 'menu'; hud.hidden = true; clearTimeout(TALE.T); TR.open(); }, re: () => { closeMod(); this.paused = 0; this.st = 'menu'; hud.hidden = true; if (this.cfg.sp) return MODES[this.cfg.sp].again(); startCh(this.cfg.ctx.i, 1); }, quit: () => { closeMod(); this.paused = 0; if (TUT.on) return TUT.done(0); this.finish(false); } }); draw(); },
   finish(win) {
     if (this.st !== 'battle') return; CUT.stop(); if (this.cfg.net) return NETUI.result(win); if (TUT.on) return TUT.done(win); if (this.cfg.trial) return TR.done(win); if (this.cfg.sp) return MODES[this.cfg.sp].done(win); this.st = 'result'; clearTimeout(TALE.T); const B = this.B, c = this.cfg, S = B.sides[0], ST = B.st, out = c.ctx ? World.finish(B, c.ctx, win) : { got: S.found || [], up: [] }; hud.hidden = true; tags.innerHTML = ''; $('#arrow').style.display = 'none'; this.placeEnd(); this.aim = null; MUS.end(win); const mvp = S.heroes.slice().sort((a, b) => (b.tx || 0) - (a.tx || 0))[0];
-    const L = []; if (out.gold) L.push([`two-coins`, `금 ${out.gold}`]); for (const [h, l] of out.up) L.push(['upgrade', `${HEROES[h].name} Lv.${l}`]); for (const r of out.got) L.push([RELICS[r].icon, `<b>${RELICS[r].name}</b> ${RELICS[r].d}`]); const SC = ST && STORY[c.ctx.f].ch[c.ctx.i]; if (ST && !win) L.push(['laurel-crown', `${ST.why ? ST.why + '. ' : ''}영웅의 경험은 그대로 남습니다`]);
+    const L = []; if (out.gold) L.push([`two-coins`, `금 ${out.gold}`]); for (const [h, l] of out.up) L.push(['upgrade', `${HEROES[h].name} Lv.${l}`]); for (const r of out.got) L.push([RELICS[r].icon, `<b>${RELICS[r].name}</b> ${RELICS[r].d}`]); const SC = ST && STORY[c.ctx.f].ch[c.ctx.i]; if (ST && !win) L.push(['laurel-crown', `${ST.why ? ST.why + '. ' : ''}영웅의 경험은 그대로 남습니다`]); if (out.ez) L.push(['heart-shield', '다시 싸우면 적이 조금 약해집니다']);
     modal(`<div class="res" style="display:grid;gap:15px"><h2 style="font-size:36px;color:${win ? 'var(--gold)' : '#ff9a8c'}">${win ? '승리' : '패배'}</h2>${SC ? `<p class="c" style="margin-top:-9px">${c.ctx.i + 1}장 · ${SC.n}</p>` : ''}<div class="p" style="height:230px;background-size:cover;background-position:50% 12%;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);${pic(mvp ? mvp.hero : S.f)}${win ? '' : ';filter:grayscale(.6) brightness(.7)'}"></div><div class="g"><div><b>${(B.t / 60 | 0)}:${String(B.t % 60 | 0).padStart(2, '0')}</b><span>싸운 시간</span></div><div><b>${S.stat.kill}</b><span>쓰러뜨린 적</span></div>${ST ? `<div><b>${S.stat.lost}</b><span>잃은 병사</span></div><div><b>${DIFF[World.W.diff].name}</b><span>난이도</span></div>` : `<div><b>${S.stat.cap}</b><span>빼앗은 신전</span></div><div><b>${S.stat.gold | 0}</b><span>캔 금</span></div>`}</div>${L.length ? `<div class="gl">${L.map(([i, t]) => `<div>${ic(i)}<span>${t}</span></div>`).join('')}</div>` : ''}<button class="btn" data-a="ok">${ST && win ? '이야기 계속' : '다시 싸운다'}</button>${ST ? win ? '' : `<div class="r2"><button class="btn q s" data-a="ez">${World.W.diff === 'easy' ? '병사 강화' : '난이도 낮추기'}</button><button class="btn q s" data-a="mp">이야기 지도로</button></div>` : '<button class="btn q s" data-a="t">첫 화면으로</button>'}</div>`, { ok: () => { closeMod(); if (ST) { FORKUI.ask(FORKUI.open(S.heroes.map(h => h.hero).filter(k => k !== 'patroclus')), () => { win ? afterCh(c.ctx, out.first) : startCh(c.ctx.i, 1); }); } else this.battle({ ...c, seed: 1 + (Math.random() * 60 | 0) }); }, t: () => { closeMod(); showTitle(); }, mp: () => { closeMod(); showStory(c.ctx.i); }, ez: () => { closeMod(); if (World.W.diff === 'easy') { G.lastSel = c.ctx.i; showUps(); } else { const K = Object.keys(DIFF); World.W.diff = SET.diff = K[K.indexOf(World.W.diff) - 1]; saveSet(); World.save(); showStory(c.ctx.i); flash(`난이도를 ${DIFF[World.W.diff].name}으로 낮췄습니다`); } } });
   },
   /* ── 소리와 알림 ── */

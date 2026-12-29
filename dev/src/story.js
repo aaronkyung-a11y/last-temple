@@ -20,10 +20,10 @@ Object.assign(LAYOUT, {
   city: { free: 1, dirt: .5, eg: { b: ['no', 0], t: mt3, l: ['mt', 1], r: ['mt', 1] }, T: [{ x: 0, z: -50, main: 1, own: 1, dry: 1, nm: '프리아모스의 궁전' }], mt: [], flat: [[0, 0, 46], [0, 34, 40]], road: [[0, 66, 0, -40], [-26, -14, 0, -16], [-26, -14, -26, 20], [-26, 21, 26, 21], [0, 3, 30, 3], [30, 3, 30, -20]], pave: [[-26, -20, 9.5], [0, 12, 7], [0, -14, 6]], fires: [[-19, -14], [4, -12], [-30, 10], [24, 8]],
     pr: [8.8, 15.4, 22, 28.6, 35.2, 41.8, 48.4].flatMap(x => [WL(x, 28, 'troy'), WL(-x, 28, 'troy')]).concat([{ m: 'b_thorse', x: -26, z: -23, w: 9.5, ry: 0, b: [2.4, 4.2] }], [[-38, 14], [-18, 13], [-10, 14], [10, 14], [19, 14], [38, 15], [-40, 2, 7], [-18, 3], [-9, 3], [12, -5, 7], [21, -6], [39, 2, 7], [-40, -10, 7], [-12, -8, 7], [12, -16, 6], [22, -17, 7], [40, -12, 7], [-14, -22, 6.5], [13, -27, 7], [-40, -30, 7], [38, -26, 7], [27, -30, 6], [-30, -40, 7], [30, -44, 7], [-36, -52, 7], [36, -56, 7]].map(a => HS(...a))) },
 });
-const KN = { easy: .7, normal: 1, hard: 1.2, god: 1.4 };
+const KN = { easy: .7, normal: 1, hard: 1.2, god: 1.4 }, KN2 = { ...KN, hard: 1.32, god: 1.75 }, KEEP = 'troy2 troy3 troy9 sea5 dead1 dead3 dead4 lab2 lab7 lab8 lab9 troy4'.split(' '); /* 이미 매운 장은 그대로 둔다 */
 class Story {
   constructor(B, o) {
-    this.B = B; this.o = o; this.d = o.d || CH[o.id]; this.tm = []; this.wh = []; this.obj = []; this.vars = {}; this.n = KN[o.diff] || 1; this.home = [0, 40]; this.wt = 0; this.talks = 0; const [S, E] = B.sides; S.fi = this.d.fi ?? .35; E.still = this.d.base > 1 ? 0 : 1; S.mf = this.d.mf; E.pow = this.d.pow || 1; if (this.d.tier) S.tier = this.d.tier; if (!this.d.base) { S.gold = 0; S.faith = 60; S.popX = 99; } S.autoWork = false; this.setup = this.d.setup; this.setup(this, B, S, E); B.tally(); B.hash(); }
+    this.B = B; this.o = o; this.d = o.d || CH[o.id]; this.tm = []; this.wh = []; this.obj = []; this.vars = {}; this.n = ((o.d || KEEP.includes(o.id) ? KN : KN2)[o.diff] || 1) * (1 - .13 * (o.ez | 0)); /* ez: 쉬움에서 같은 장을 거듭 지면 적이 조금씩 준다 */ this.home = [0, 40]; this.wt = 0; this.talks = 0; const [S, E] = B.sides; S.fi = this.d.fi ?? .35; E.still = this.d.base > 1 ? 0 : 1; S.mf = this.d.mf; E.pow = (this.d.pow || 1) * (1 - .1 * (o.ez | 0)); if (this.d.tier) S.tier = this.d.tier; if (!this.d.base) { S.gold = 0; S.faith = 60; S.popX = 99; } S.autoWork = false; this.setup = this.d.setup; this.setup(this, B, S, E); B.tally(); B.hash(); }
   /* 때와 조건 */
   at(t, f) { this.tm.push({ t: this.B.t + t, f }); } when(c, f) { this.wh.push({ c, f }); } every(t, n, f) { let i = 0; const g = () => { f(i++); if (i < n) this.at(t, g); }; this.at(t, g); }
   say(who, text, t) { this.B.ev.push({ k: 'say', who, text, t }); }
@@ -69,7 +69,7 @@ const CH = {
       st.when(() => st.tag('tw').length < 2 || B.t > 200, come); } },
   /* 3 강가의 들판: 기지를 갖춘 큰 싸움 */
   troy3: { map: 'plain', mood: 'day', lv: 3, base: 2, heroes: ['achilles', 'odysseus', 'diomedes'], foe: ['hector', 'aeneas', 'paris'], want: 5,
-    setup(st, B, S, E) { B.start(S); B.start(E); S.gold = 300; E.pow = .92; st.d.cam = null; B.temples.forEach((t, i) => { if (t.mid) t.nm = '스카만드로스 강의 신전'; });
+    setup(st, B, S, E) { B.start(S); B.start(E); S.gold = 300; E.pow *= st.o.diff === 'easy' ? .72 : .92; st.d.cam = null; B.temples.forEach((t, i) => { if (t.mid) t.nm = '스카만드로스 강의 신전'; });
       st.at(2, () => st.say('agamemnon', '트로이 성은 높다. 먼저 이 들판부터 우리 것으로 만들어라.')); st.at(16, () => st.say('odysseus', '금을 캐고 병영을 지어라. 신전 다섯이면 들판은 우리 것이다.'));
       st.goal({ t: '신전 다섯 곳을 차지하라', n: () => [B.mine(0).length, 5], ok: () => B.mine(0).length >= 5, end: () => st.win() }); st.flipped = (T, s) => { if (s === 1 && !B.mine(0).length) st.lose('신전을 모두 빼앗겼다'); if (s === 0 && T.i === 1) st.win(); }; st.when(() => B.sides[1].heroes.some(h => h.hero === 'hector' && !h.dead && B.visible(0, h)), () => st.say('hector', '나는 헥토르. 이 성이 서 있는 한 너희는 한 걸음도 못 들어온다.')); } },
   /* 4 분노한 아킬레우스: 5분 버티기 */

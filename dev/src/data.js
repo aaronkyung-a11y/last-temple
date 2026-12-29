@@ -1,5 +1,5 @@
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '2.3';
+const VER = '2.4';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -13,7 +13,7 @@ const FACTIONS = {
     line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 20% 확률로 망자가 되어 싸운다. 여섯이 모이면 망자의 물결',
     heroes:['thanatos','persephone','charon'], form:'swarm', units:['shade','bonebow','erinys','necro','empusa','harpy','cerberus'], powers:['raise','styx','tartarus'], temple:'dark' },
   jupiter: { id:'jupiter', wk:'worker', god:'제우스', name:'로마 군단', land:'라티움', col:'#c42f2a', hi:'#ffb199', fire:'#ff9a3c', gold:'#ffd257', icon:'eagle-emblem',
-    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'병사 훈련 시간 15% 단축, 공격 속도 5% 증가. 여섯이 모이면 거북 대형',
+    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'병사 훈련 시간 12% 단축, 공격 속도 5% 증가. 여섯이 모이면 거북 대형',
     heroes:['hercules','romulus','aeneas'], form:'testudo', units:['legion','pilum','gladiator','centurion','equites','ballista','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
 };
 const FKEYS = Object.keys(FACTIONS);
@@ -121,18 +121,18 @@ const KIND_NAME = { wrk:'일꾼', hero:'영웅', inf:'근접', rng:'원거리', 
 
 /* 영웅. s=[기술1, 기술2, 궁극기] */
 const HEROES = {
-  perseus:  { name:'페르세우스', f:'athena', sub:'메두사를 벤 자', hp:717, atk:29, arm:3.5, range:2.2, cd:1.15, spd:4.47, s:['harpe','gorgon','talaria'] },
+  perseus:  { name:'페르세우스', f:'athena', sub:'메두사를 벤 자', hp:700, atk:29, arm:3.5, range:2.2, cd:1.15, spd:4.47, s:['harpe','gorgon','talaria'] },
   odysseus: { name:'오디세우스', f:'athena', sub:'꾀 많은 이타카의 왕', hp:602, atk:31, arm:1.5, range:10.5, cd:1.35, spd:4.21, proj:'arrow', s:['axes','siren','horse'] },
-  diomedes: { name:'디오메데스', f:'athena', sub:'신을 찌른 전사', hp:768, atk:30, arm:3.5, range:2.3, cd:1.1, spd:4.3, s:['hurl','warcry','aristeia'] },
+  diomedes: { name:'디오메데스', f:'athena', sub:'신을 찌른 전사', hp:750, atk:30, arm:3.5, range:2.3, cd:1.1, spd:4.3, s:['hurl','warcry','aristeia'] },
   theseus:  { name:'테세우스', f:'poseidon', sub:'미궁을 나온 왕자', hp:768, atk:28, arm:4, range:2.2, cd:1.15, spd:4.39, s:['labyrinth','thread','bullrage'] },
   bellerophon:{ name:'벨레로폰', f:'poseidon', sub:'페가수스의 기수', hp:678, atk:30, arm:2, range:3, cd:1.2, spd:5.68, fly:1, mount:1, s:['dive','leadspear','gale'] },
   orion:    { name:'오리온', f:'poseidon', sub:'별이 된 사냥꾼', hp:640, atk:31, arm:1.5, range:10.5, cd:1.3, spd:4.3, proj:'star', s:['multishot','hounds','starfall'] },
-  thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:790, atk:33, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
-  persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:640, atk:27, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
-  charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:880, atk:29, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
-  hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:31, arm:4, range:2.4, cd:1.35, spd:4.21, s:['club','lionskin','labors'] },
-  romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:730, atk:30, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
-  aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:755, atk:28, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
+  thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:820, atk:35, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
+  persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:680, atk:30, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
+  charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:920, atk:31, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
+  hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:33, arm:4, range:2.4, cd:1.3, spd:4.21, s:['club','lionskin','labors'] },
+  romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:760, atk:31, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
+  aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:785, atk:30, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
 };
 Object.assign(HEROES, {
   achilles: { name:'아킬레우스', f:'athena', sub:'발뒤꿈치 말고는 다치지 않는 전사', story:1, hp:860, atk:36, arm:4.5, range:2.5, cd:1.02, spd:4.9, s:['pelion','styxskin','wrath'] },
