@@ -7,8 +7,10 @@ const SET = { snd: 1, q: 'auto', spd: 1, tut: 0, diff: 'easy', cut: 1, done: 0 }
 /* 짧은 말은 언제나 한 줄: 넘치면 글자를 조금 줄인다 */
 const one = (e, m = 9.5) => { if (!e) return; const p = e.parentNode; e.style.whiteSpace = p.style.whiteSpace = 'nowrap'; e.style.fontSize = ''; let f = parseFloat(getComputedStyle(e).fontSize); while (f > m && p.scrollWidth > p.clientWidth) e.style.fontSize = (f -= .5) + 'px'; };
 const ic = n => `<svg class="gi" viewBox="0 0 512 512" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+/* 병사의 초상: 제 그림이 없으면 같은 모습의 병사 그림을 쓴다 */
+const uface = n => { const U = ATL.u[0]; if (U[n] !== undefined) return n; const u = UNITS[n], m = (u ? u.model : n).split('~')[0]; return U[m] !== undefined ? m : U[mdl(m)] !== undefined ? mdl(m) : m === 'hound' ? 'wolf' : { robber: { periph: 'periph', sinis: 'sinis', procr: 'procrustes', thrax: 'periph' }[n] }[m] || n; };
 /* 그림 모음에서 한 칸 */
-const spr = (k, n, S) => { const [ix, C, R] = ATL[k], i = ix[n]; if (i === undefined) return ''; return `<i class="sp" style="width:${S}px;height:${S}px;background-image:url(${ASSET(`img/${{ u: 'units', b: 'blds', s: 'skills' }[k]}.webp`)});background-size:${C * S}px auto;background-position:-${i % C * S}px -${(i / C | 0) * S}px"></i>`; };
+const spr = (k, n, S) => { const [ix, C, R] = ATL[k], i = ix[k === 'u' ? uface(n) : n]; if (i === undefined) return ''; return `<i class="sp" style="width:${S}px;height:${S}px;background-image:url(${ASSET(`img/${{ u: 'units', b: 'blds', s: 'skills' }[k]}.webp`)});background-size:${C * S}px auto;background-position:-${i % C * S}px -${(i / C | 0) * S}px"></i>`; };
 const FCOL = { athena: '--c1:#4f7be0;--c2:#16296e', poseidon: '--c1:#2fb8b0;--c2:#0b4a5c', hades: '--c1:#8a55d8;--c2:#2a1552', jupiter: '--c1:#e0574a;--c2:#5a1420', troy: '--c1:#e08a3a;--c2:#5a2a10', crete: '--c1:#c0487a;--c2:#4a1030', rebel: '--c1:#d0a03a;--c2:#4a3410', bandit: '--c1:#a8704a;--c2:#3a2012', amazon: '--c1:#3fa862;--c2:#0f3a20', thebes: '--c1:#e0574a;--c2:#5a1420', beast: '--c1:#b8563f;--c2:#3a1410', dead: '--c1:#7a5aa8;--c2:#1c1234', n: '--c1:#b89a5a;--c2:#4a3820' };
 const mug = (k, f, S = 56) => `<span class="fc" style="${FCOL[f] || FCOL.n};width:${S}px;height:${S}px">${spr('u', k, S)}</span>`;
 const pic = k => `background-image:url(${ASSET(`img/${k}.webp`)})`;

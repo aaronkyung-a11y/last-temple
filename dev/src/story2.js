@@ -16,6 +16,14 @@ Object.assign(Story.prototype, {
   /* 우두머리: 기술을 차례로 쓴다 */
   boss(u, acts, gap = 4, first = 3, R = 0) { const B = this.B; let n = 0; u.bossy = 1; u.preyR = R || (this.d.dodge ? 70 : 26); (this.bosses = this.bosses || []).push(u); const go = () => { if (B.over || u.dead || u.off) return; const g = typeof gap === 'function' ? gap() : gap; this.at(g, go); if (u.busy > 0 || u.m_stun || u.weak > B.t || u.sleep || u.down) return; const T = this.prey(u, u.preyR); if (!T) return; acts[n++ % acts.length](T, n); }; this.at(first, go); return u; },
   prey(u, r = 26) { const L = this.mine().filter(v => near2(v, u.x, u.z, r)); return L.find(v => v.hero && Math.random() < .55) || L.sort((a, b) => hyp(a.x - u.x, a.z - u.z) - hyp(b.x - u.x, b.z - u.z))[0] || null; },
+  /* 기지를 세우고 시작한다: 일꾼 n, 금 g */
+  camp(n, g, o = {}) { const B = this.B, S = B.sides[0]; this.nob = 0; B.start(S, n); S.gold = g; S.faith = o.f ?? 40; S.popX = o.pop ?? 10; S.fast = 1.6; B.ev.push({ k: 'base' }); },
+  /* 차례로 짓고 뽑게 한다: [['barracks'], ['army', 6], ['tower', 2]] */
+  prep(L, end) { const B = this.B, S = B.sides[0], next = i => { if (i >= L.length) return end && end(); const [k, n = 1] = L[i], a = k === 'army' ? this.made || 0 : B.blds(0, k).filter(b => b.prog >= 1).length, cnt = () => (k === 'army' ? this.made || 0 : B.blds(0, k).filter(b => b.prog >= 1).length) - a, nm = k === 'army' ? '' : bname(S.f, k); if (k === 'army') { B.tally(); S.popX += Math.max(0, S.popN + n * (UNITS[S.F.units[0]].pop || 1) + 2 - S.popC); B.tally(); }
+      this.goal({ t: k === 'army' ? `병사 ${{ 4: '네', 5: '다섯', 6: '여섯', 8: '여덟', 10: '열' }[n]} 명을 뽑아라` : n > 1 ? `${nm} ${{ 2: '둘', 3: '셋' }[n]}을 세워라` : `${josa1(nm, '을', '를')} 지어라`, n: n > 1 ? () => [Math.min(n, cnt()), n] : null, ok: () => cnt() >= n, at: () => null, end: () => next(i + 1),
+        hint: () => { if (k !== 'army') return HINT.build(k, a + n); const Q = B.blds(0, 'barracks').filter(b => b.prog >= 1); if (!Q.length) return HINT.build('barracks', 1); const q = Q.reduce((m, b) => m + b.q.length, 0); return cnt() + q >= n ? { say: '뽑고 있습니다. 잠깐 기다리세요' } : S.popN >= S.popC ? (h => h && { ...h, say: '병사 자리가 찼습니다. ' + h.say })(HINT.build('house', B.blds(0, 'house').length + 1)) : HINT.train(Q[0], S.F.units[0], '<b>병사</b> 단추를 누르세요'); } }); }; next(0); },
+  /* 기지를 노리는 무리: t0 뒤부터 gap 마다. L [[x, z, {병사}], ...], stop 이 참이 되면 그친다 */
+  raids(t0, gap, L, stop) { const B = this.B, T = B.sides[0].main; let i = 0; const go = () => { if (B.over || stop && stop()) return; const [x, z, K] = L[i % L.length], M = {}, up = 1 + Math.min(3, i / L.length | 0) * .2; for (const k in K) M[k] = this.num(K[k] * up); this.band(1, M, x, z, { to: [T.x + rand(-4, 4), T.z - 8] }); if (!i) B.ev.push({ k: 'tipx', t: '적이 우리 진영으로 온다', c: 0 }); i++; this.at(gap, go); }; this.at(t0, go); },
   /* 따라오는 사람 */
   follow(u, L, d = 4) { (this.fol = this.fol || []).push({ u, L, d }); },
   /* 여기 서 있으면 차오른다. o: {t 초, foe 적이 있으면 멈춤, hero 영웅만, ok ()=>} */
