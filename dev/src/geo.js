@@ -1,5 +1,5 @@
 /* ───────── 모양 만들기: 작은 도형을 색칠해 이어 붙인다 ───────── */
-const V3 = THREE.Vector3, M4 = THREE.Matrix4, _q = new THREE.Quaternion(), _e = new THREE.Euler(), _c = new THREE.Color();
+const V3 = THREE.Vector3, M4 = THREE.Matrix4, _q = new THREE.Quaternion(), _e = new THREE.Euler(), _q2 = new THREE.Quaternion(), _v2 = new THREE.Vector3(), _c = new THREE.Color();
 const mx = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) => new M4().compose(new V3(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz)), new V3(sx, sy, sz));
 const C = (h, k = 1) => { _c.set(h); return [_c.r * k, _c.g * k, _c.b * k]; }; // 선형 공간
 class Kit {

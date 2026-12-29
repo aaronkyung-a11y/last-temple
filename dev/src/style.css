@@ -216,3 +216,7 @@ h1,h2,h3,.dp{font-family:Hahmlet,'Nanum Myeongjo',serif;font-weight:800;line-hei
 @media (orientation:landscape){.endp .finp{right:46%!important;background-size:cover!important;background-position:50% 22%!important;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}#fin.endp:before{background:linear-gradient(90deg,transparent 30%,#070c22 54%)}#epi .ec{width:min(100%,760px);grid-template-columns:1fr 1fr;padding-top:calc(var(--t) + 14px);gap:12px 20px}#epi h2,#epi .btn{grid-column:1/-1}#epi h2{margin:0}}
 @media (orientation:landscape) and (max-height:460px){#fin.endp h2{font-size:23px}.endp .bx_,.endp .el{gap:7px!important}}
 @media (orientation:portrait){#fin.endp .bx_{min-height:calc(100% - 116vw);align-content:center;gap:16px!important}}
+/* 접은 아래 판: 작은 지도와 짓기만 떠 있다 */
+#hud.slim{--ph:84px}#hud.slim.tu{--ph:130px}#hud.slim #pan{height:auto;background:none;box-shadow:none;pointer-events:none;grid-template:auto/84px minmax(0,1fr);align-items:end;padding-top:0}#hud.slim #pan>*{pointer-events:auto}#hud.slim #inf{display:none}#hud.slim #mini{width:84px;height:126px}#hud.slim #cmd{display:flex;height:58px;margin-bottom:50px;pointer-events:none}#hud.slim #cmd .cb{width:78px;height:58px;pointer-events:auto}
+#hud.slim #gps{left:calc(var(--l) + 101px);bottom:calc(var(--b) + 8px)}#hud.slim .gb[data-g="0"]:not(:has(small)),#hud.slim .gb[data-g="1"]:not(:has(small)),#hud.slim .gb[data-g="2"]:not(:has(small)){display:none}
+#cmd .cb>b:last-child{margin-bottom:5px}
