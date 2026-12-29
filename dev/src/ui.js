@@ -3,9 +3,11 @@ const $ = s => document.querySelector(s), app = $('#app'), scr = $('#scr'), mod 
 /* 파일 주소: 앱판에서는 내용의 지문을 붙여, 바뀐 파일만 새로 받는다 */
 const ASSET = p => window.MAN && window.MAN[p] ? `${p}?h=${window.MAN[p]}` : p;
 const X_ = '<svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg>', CL = '<svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg>';
-const SET = { snd: 1, q: 'auto', spd: 1, tut: 0, diff: 'easy', cut: 1, done: 0 }; try { Object.assign(SET, JSON.parse(localStorage.getItem('temenos.set.v2') || '{}')); } catch (e) {} const saveSet = () => { try { localStorage.setItem('temenos.set.v2', JSON.stringify(SET)); } catch (e) {} };
+const SET = { snd: 1, q: 'auto', spd: 1, tut: 0, diff: 'easy', cut: 1, vo: 1, done: 0 }; try { Object.assign(SET, JSON.parse(localStorage.getItem('temenos.set.v2') || '{}')); } catch (e) {} const saveSet = () => { try { localStorage.setItem('temenos.set.v2', JSON.stringify(SET)); } catch (e) {} };
 /* 짧은 말은 언제나 한 줄: 넘치면 글자를 조금 줄인다 */
 const one = (e, m = 9.5) => { if (!e) return; const p = e.parentNode; e.style.whiteSpace = p.style.whiteSpace = 'nowrap'; e.style.fontSize = ''; let f = parseFloat(getComputedStyle(e).fontSize); while (f > m && p.scrollWidth > p.clientWidth) e.style.fontSize = (f -= .5) + 'px'; };
+/* 제 너비를 넘치는 말 한 줄 */
+const fit = (e, m = 11) => { if (!e) return; e.style.whiteSpace = 'nowrap'; let f = parseFloat(getComputedStyle(e).fontSize); while (f > m && e.scrollWidth > e.clientWidth) e.style.fontSize = (f -= .5) + 'px'; };
 const ic = n => `<svg class="gi" viewBox="0 0 512 512" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 /* 병사의 초상: 제 그림이 없으면 같은 모습의 병사 그림을 쓴다 */
 const uface = n => { const U = ATL.u[0]; if (U[n] !== undefined) return n; const u = UNITS[n], m = (u ? u.model : n).split('~')[0]; return U[m] !== undefined ? m : U[mdl(m)] !== undefined ? mdl(m) : m === 'hound' ? 'wolf' : { robber: { periph: 'periph', sinis: 'sinis', procr: 'procrustes', thrax: 'periph' }[n] }[m] || n; };

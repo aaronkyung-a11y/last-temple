@@ -6,7 +6,7 @@ const AU = {
   raw: {}, dc: {}, pos: {},
   get(k) { if (!this.ctx || this.ld[k] || !AUDIO.meta[k]) return; this.ld[k] = 1; fetch(ASSET(`audio/${k}.mp3`)).then(r => { if (!r.ok) throw Error(k); return r.arrayBuffer(); }).then(b => { this.raw[k] = b; if (k === 'sfx' || this.want === k) this.dec(k); }).catch(() => { this.ld[k] = 0; }); },
   dec(k) { if (this.buf[k] || this.dc[k] || !this.raw[k]) return; this.dc[k] = 1; const sfx = k === 'sfx', b = sfx ? this.raw[k] : this.raw[k].slice(0); if (sfx) delete this.raw[k]; new Promise((ok, no) => this.ctx.decodeAudioData(b, ok, no)).then(d => { this.dc[k] = 0; if (!sfx && this.want !== k) return; this.buf[k] = d; if (!sfx) this.music(k); }).catch(() => { this.dc[k] = 0; }); },
-  apply() { if (this.ctx) { this.sg.gain.value = this.on ? .8 * this.vol : 0; this.mg.gain.value = this.on ? this.mv : 0; } },
+  apply() { if (this.ctx) { VO.stop(); this.mg.gain.cancelScheduledValues(0); this.sg.gain.value = this.on ? .8 * this.vol : 0; this.mg.gain.value = this.on ? this.mv : 0; } },
   /* 지금 곡이 몇 바퀴째인지 */
   played() { const o = this.cur; if (!o || !this.ctx || o.k !== this.want) return 0; const [a, b] = AUDIO.meta[o.k]; return (this.ctx.currentTime - o.t) / (b - a); },
   music(k) {

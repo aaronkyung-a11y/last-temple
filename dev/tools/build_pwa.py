@@ -7,13 +7,13 @@ rd=lambda p: open(p,encoding='utf8').read()
 def wr(p,s): os.makedirs(os.path.dirname(OUT+p) or OUT,exist_ok=True); open(OUT+p,'w',encoding='utf8',newline='\n').write(s)
 def one(s,a,b): assert s.count(a)==1,(s.count(a),a[:80]); return s.replace(a,b)
 VER=re.search(r"const VER = '([^']+)'",rd(R+'src/data.js')).group(1)
-for d in ('m','img','cut','title','audio','story','hunt'):
+for d in ('m','img','cut','title','audio','voice','story','hunt'):
     shutil.rmtree(OUT+d,ignore_errors=True); shutil.copytree(R+d,OUT+d,ignore=shutil.ignore_patterns('meta.json'))
 os.makedirs(OUT+'lib',exist_ok=True); shutil.copy('/home/claude/ref/npm/three/build/three.min.js',OUT+'lib/three.min.js')
 shutil.rmtree(OUT+'icons',ignore_errors=True); shutil.copytree(R+'icons',OUT+'icons')
 wr('manifest.webmanifest',json.dumps({'id':'./','name':NAME,'short_name':NAME,'description':DESC,'lang':'ko','start_url':'./','scope':'./','display':'fullscreen','display_override':['fullscreen','standalone'],'orientation':'any','background_color':'#000000','theme_color':'#0b1334','categories':['games','entertainment'],'icons':[{'src':'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icons/maskable-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},ensure_ascii=False,indent=1)+'\n')
 H=lambda p: hashlib.sha1(open(OUT+p,'rb').read()).hexdigest()[:10]
-files=['manifest.webmanifest','lib/three.min.js','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png']+sorted(os.path.relpath(f,OUT) for d in ('m','img','cut','title','audio','story','hunt') for f in glob.glob(OUT+d+'/*'))
+files=['manifest.webmanifest','lib/three.min.js','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png']+sorted(os.path.relpath(f,OUT) for d in ('m','img','cut','title','audio','voice','story','hunt') for f in glob.glob(OUT+d+'/*'))
 man={f:H(f) for f in files}
 h=rd(R+'index.html'); h=re.sub(r'<meta name="claude:search"[^>]*>\n','',h)
 h=one(h,f'<title>{NAME}</title>\n',f'''<title>{NAME}</title>
