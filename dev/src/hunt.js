@@ -1,6 +1,6 @@
 /* ───────── 거인 사냥: 영웅 둘이 산만 한 괴수 하나를 잡는다. 혼자면 둘 다 이끌고, 친구와 하면 하나씩 이끈다 (규칙. node 에서도 돈다) ───────── */
 const GIANT = (u, k, o = {}) => ({ ...UNITS[u], sc: (UNITS[u].sc || 1) * k, r: (UNITS[u].r || 1) * (1 + (k - 1) * .6), range: UNITS[u].range + (k - 1) * 1.6, ...o });
-Object.assign(UNITS, { g_lion: GIANT('lionN', 1.7), g_bull: GIANT('bull', 1.65), g_boar: GIANT('boar', 1.7), g_hydra: GIANT('hydraL', 1.45), g_mino: GIANT('aster', 1.6), g_geryon: GIANT('geryon', 1.45), g_talos: GIANT('giant', 1.5), g_cronus: GIANT('cronus', 1.25) });
+Object.assign(UNITS, { g_lion: GIANT('lionN', 1.7), g_bull: GIANT('bull', 1.65), g_boar: GIANT('boar', 1.7), g_hydra: GIANT('hydraL', 1.45), g_mino: GIANT('aster', 1.6), g_geryon: GIANT('geryon', 1.45), g_talos: GIANT('giant', 1.5), g_cronus: GIANT('cronus', 1.25), g_typhon: GIANT('typhB', 1.05) });
 /* 신마다 따르는 병사. 뒤로 갈수록 센 무리 */
 const HARMY = {
   athena: [{ hoplite: 5, toxotes: 4 }, { hoplite: 4, spartan: 2, toxotes: 4, priestess: 1 }, { spartan: 5, toxotes: 5, priestess: 1 }], poseidon: [{ triton: 5, harpooner: 4 }, { triton: 4, crab: 1, harpooner: 3, nereid: 2 }, { triton: 4, crab: 2, harpooner: 4, nereid: 1 }],
@@ -26,13 +26,15 @@ const HUNTS = [
     acts: (st, u, K, p) => [T => Trial.slam(st, u, 9, 135 * K), T => Trial.leap(st, u, T, 6.4, 135 * K), T => HUNT.grab(st, u, K) || Trial.leap(st, u, T, 6.4, 135 * K), T => Trial.rain(st, 5 + p * 2, 100 * K, 3.2)] },
   { id: 'cronus', n: '티탄의 왕 크로노스', w: '타르타로스에서 기어 나온 옛 왕', u: 'g_cronus', map: 'tr_abyss', mood: 'cave', ff: 'titan', lv: 12, tr: 2, hp: 56000, k: 1.75, par: 215, ic: 'scythe', cut: 'cronus', mob: { shade: 3, bonebow: 2, empusa: 1 }, seal: '멈춘 시간이 몸을 감쌌다', gap: 3.7, grab: 1,
     acts: (st, u, K, p) => [T => Trial.fan(st, u, T, 3 + p * 2, 22, 1.8, 125 * K, '#c79bff'), T => Trial.leap(st, u, T, 6.6, 145 * K), T => HUNT.grab(st, u, K) || Trial.slam(st, u, 9.5, 150 * K, { T: 1.3 }), T => Trial.rain(st, 6 + p * 2, 98 * K, 3.1, p > 1 ? 'star' : undefined), T => Trial.slam(st, u, 9.5, 150 * K, { T: 1.3 })] },
+  { id: 'typhon', n: '티폰', w: '별에 머리가 닿는 가이아의 막내', u: 'g_typhon', map: 'tr_etna', mood: 'fire', ff: 'gaia', lv: 14, tr: 2, hp: 66000, k: 1.85, par: 240, ic: 'smoking-volcano', cut: 'typhon', end: 1, mob: { gson: 3, gbow: 2, gaxe: 1 }, seal: '땅이 솟아 몸을 감쌌다', gap: 3.6, grab: 1,
+    acts: (st, u, K, p) => [T => Trial.fan(st, u, T, 5 + p, 24, 1.8, 120 * K, '#ff8a4a'), T => Trial.leap(st, u, T, 7, 140 * K), T => HUNT.grab(st, u, K) || Trial.slam(st, u, 10, 150 * K, { T: 1.3 }), T => Trial.rain(st, 7 + p * 2, 98 * K, 3.2), T => st.rush(u, T.x, T.z, { n: 140 * K, w: 3, L: 24 })] },
 ];
 const KH = { easy: .62, normal: 1, hard: 1.3, god: 1.65 };
 const HUNT = {
   key: 'temenos.hunt.v1', M: null,
   load() { if (this.M) return this.M; let m = null; try { m = JSON.parse(localStorage.getItem(this.key)); } catch (e) {} this.M = { v: 1, b: {}, n: 0, ...(m || {}) }; return this.M; },
   save() { try { localStorage.setItem(this.key, JSON.stringify(this.M)); } catch (e) {} },
-  rec(i, d) { const q = this.load().b[HUNTS[i].id]; return q && q[d] || null; }, won(i) { return !!this.load().b[HUNTS[i].id]; }, open(i) { return i < 2 || this.won(i) || this.won(i - 1); },
+  rec(i, d) { const q = this.load().b[HUNTS[i].id]; return q && q[d] || null; }, won(i) { return !!this.load().b[HUNTS[i].id]; }, /* 티폰은 마지막 이야기를 마쳐야 나온다 */ open(i) { return HUNTS[i].end ? this.won(i) || typeof LAST !== 'undefined' && LAST.done() : i < 2 || this.won(i) || this.won(i - 1); },
   /* 별 셋: 잡았다, 시간 안에, 영웅이 쓰러지지 않고 */
   stars(i, t, f) { return 1 | (t <= HUNTS[i].par ? 2 : 0) | (f ? 0 : 4); },
   record(i, d, t, f) { const M = this.load(), h = HUNTS[i], o = M.b[h.id] = M.b[h.id] || {}, q = o[d] || { s: 0, t: 0 }, s = this.stars(i, t, f), add = [1, 2, 4].filter(b => s & b && !(q.s & b)).length * (1 + Object.keys(KH).indexOf(d)); const best = !q.t || t < q.t; o[d] = { s: q.s | s, t: best ? Math.round(t * 10) / 10 : q.t }; M.n++; this.save(); return { s, add, best }; },

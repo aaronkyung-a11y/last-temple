@@ -1,6 +1,6 @@
 /* ───────── 세 이야기에 나오는 진영, 병사, 영웅, 건물 ───────── */
 /* 같은 몸에 옷 색만 다른 병사. 첫 글자로 구별한다. as 는 건물을 빌려 쓰는 신 */
-const TINT = { t_: 'troy', k_: 'crete', r_: 'rebel', z_: 'amazon', h_: 'thebes', p_: 'poseidon' };
+const TINT = { t_: 'troy', k_: 'crete', r_: 'rebel', z_: 'amazon', h_: 'thebes', p_: 'poseidon', e_: 'gaia' };
 const mdl = n => (TINT[n.slice(0, 2)] ? n.slice(2) : n).split('~')[0]; /* ~ 뒤는 같은 몸에 다른 무기 */
 FACTIONS.troy.as = 'athena';
 const mkF = (id, o) => { FACTIONS[id] = { id, wk: 'worker', as: 'athena', form: 'phalanx', units: [], powers: ['hymn', 'plague', 'sunfall'], heroes: [], temple: 'greek', trait: '', traitDesc: '', line: '', fire: '#ffb04a', gold: '#ffd98a', ...o }; };

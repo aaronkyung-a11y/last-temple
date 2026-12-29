@@ -1,5 +1,5 @@
 // 여럿이 함께: 방장의 싸움과 받아 그리는 쪽이 같은지, 얼마나 보내는지. node test/coop.js 모드(coop|duel) 분 씨앗 [plain]
-const fs=require('fs'),vm=require('vm'),c=vm.createContext({console,Math,performance,TextEncoder,TextDecoder,Date}); const J=['data','data2','map','cast','rts','form','ai','depth','story','story2','st_sea','st_dead','st_labor','bless','fork','trial','coop'];
+const fs=require('fs'),vm=require('vm'),c=vm.createContext({console,Math,performance,TextEncoder,TextDecoder,Date}); const J=['data','data2','map','cast','rts','form','ai','depth','story','story2','st_sea','st_dead','st_labor','bless','fork','trial','st_end','hunt','hold','coop'];
 c.localStorage={getItem(){return null},setItem(){}}; vm.runInContext(J.map(f=>fs.readFileSync(__dirname+'/../src/'+f+'.js','utf8')).join('\n;\n')+'\n;Object.assign(globalThis,{Battle,Mirror,SnapOut,opArgs,FACTIONS,HEROES,UNITS,DIFF,hyp,BLD,GX,GZ});',c); module.exports=c;
 if(require.main===module){ const [mode='coop',min='6',seed='3',map='plain']=process.argv.slice(2);
 console.log(vm.runInContext(`(()=>{ const mode='${mode}',MIN=${+min},seed=${+seed}; let R=seed*7919; const rnd=n=>{R=(R*1103515245+12345)&0x7fffffff;return R%n}; const duel=mode==='duel';

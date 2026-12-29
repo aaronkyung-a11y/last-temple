@@ -86,6 +86,7 @@ const RIGSET = {
   wolf: Q({ drop: .15 }), lion: Q({ drop: .15 }), bull: Q({ amp: .8, drop: .25 }), boar: Q({ amp: .75, drop: .2 }), hind: Q({ drop: .15 }), mare: Q({ rear: 1 }),
   /* 노래꾼, 실을 던지는 공주, 도끼의 여왕, 머리 셋의 거인 */ orpheus: HERO({ ...H_CAST, cast2: { c: 'sing', a: 2, b: 44 } }, { c: 'sing', a: 2, b: 44 }, cUp), ariadne: HERO({ ...H_CAST, att: { c: 'throw2', a: 0, b: 30, st: 2, hit: .5 } }, cSp, cSpin), eurydice: H_CAST, hippolyta: HERO({ ...H_SPEAR, att: { c: 'heavy', a: 6, b: 34, hit: .45 } }, cSpin, cJudge), geryon: HERO({ ...H_SMASH, att: { c: 'heavy', a: 4, b: 40, hit: .5 } }, { c: 'a4', a: 6, b: 38 }, cUp), bellerophon: { ...Q({ fly: 1 }), cast: { fn: quadAnim('att', { rear: 1 }), n: 20, fps: 20 }, ult: { fn: quadAnim('run'), n: 14, fps: 24 } }, hippeus: Q({ rear: 1 }), hippocamp: Q({ rear: 1 }), equites: Q({ rear: 1 }), cerberus: Q({ amp: .8, drop: .2 }), aquila: Q({ fly: 1 }), kentaur: Q({}), hydra: Q({ amp: .55, drop: .1, rf: 14 }),
 };
+RIGSET.typhon = { ...H_SMASH, att: { c: 'claw', a: 8, b: 34, hit: .5 }, cast: { c: 'slam', a: 6, b: 52 } }; RIGSET.alky = { ...H_SMASH, att: { c: 'heavy', a: 4, b: 40, hit: .5 }, cast: { c: 'slam', a: 6, b: 52 } };
 RIGSET.cronus = { ...H_SMASH, att: { c: 'heavy', a: 4, b: 40, hit: .5 } }; DRESS.cronus = [RH(WP.sickle, { s: 1.25, rot: [1.2, 0, 0] })];
 for (const [k, w, st] of [['robber', 'iron', { att: { c: 'heavy', a: 6, b: 34, hit: .45 } }], ['robber~pine', 'pine', { att: { c: 'throw2', a: 0, b: 30, hit: .5 } }], ['robber~mallet', 'mallet', { att: { c: 'heavy', a: 4, b: 40, hit: .5 } }]]) { RIGSET[k] = { ...H_SMASH, ...st }; DRESS[k] = [RH(WP[w], { s: 1.05 })]; }
 RIGSET['harpooner~0'] = { ...H_THROW, idle: 'stance' };
@@ -93,6 +94,7 @@ WP.torch = k => { k.add(cyl(.02, .016, .46, 7), { c: '#6b4220', m: mx(0, .1, 0),
 RIGSET.iolaus = HERO({ ...H_SPEAR, att: { c: 'combo', a: 2, b: 26, hit: .5 } }, cL, cSpin); DRESS.iolaus = [RH(WP.torch, { s: 1.2 })];
 Object.assign(DRESS, { orpheus: [LH(WP.lyre, { rot: [.5, .6, 0], off: [.02, .03, .05], s: 1.25 })], ariadne: [RH(WP.orb, { c: '#ff3a3a', s: 1.15 })], hippolyta: [RH(WP.axe, { s: .95 })], geryon: [RH(WP.spear, { len: 1.25, tip: '#ffb06a', em: .4 }), SH(WP.hoplon, { c: '#7a1f1a', s: 1.35 })] });
 /* 다른 도시의 병사: 같은 몸에 다른 옷과 방패 */
-for (const p in TINT) for (const k of ['hoplite', 'toxotes', 'spartan', 'hippeus', 'catapult', 'talos', 'gladiator']) { RIGSET[p + k] = RIGSET[k]; if (DRESS[k]) DRESS[p + k] = DRESS[k]; }
+for (const p in TINT) for (const k of ['hoplite', 'toxotes', 'spartan', 'hippeus', 'catapult', 'talos', 'gladiator', 'cyclops']) { RIGSET[p + k] = RIGSET[k]; if (DRESS[k]) DRESS[p + k] = DRESS[k]; }
 for (const [p, a, b, t] of [['k_', '#a02c5c', '#6e1a3e', '#ffd0e2'], ['r_', '#c89a34', '#8a6418', '#ffe6b0'], ['z_', '#2f8f4e', '#1f6a38', '#d8ffd0'], ['h_', '#c42f2a', '#8a1c1c', '#ffd2b8'], ['p_', '#14a39c', '#0d6f70', '#c8fff6']]) { DRESS[p + 'hoplite'] = [RH(WP.spear), SH(WP.hoplon, { c: a })]; DRESS[p + 'spartan'] = [RH(WP.spear, { len: 1.1, tip: t }), SH(WP.hoplon, { c: b, s: 1.12 })]; }
+DRESS.e_spartan = [RH(WP.spear, { len: 1.1, tip: '#c8d088' }), SH(WP.hoplon, { c: '#6a5636', s: 1.12 })];
 DRESS.t_hoplite = [RH(WP.spear), SH(WP.hoplon, { c: '#d9702a' })]; DRESS.t_spartan = [RH(WP.spear, { len: 1.1, tip: '#ffc48a' }), SH(WP.hoplon, { c: '#a8461e', s: 1.12 })];

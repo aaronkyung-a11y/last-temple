@@ -1,7 +1,7 @@
 # src/ 를 한 장짜리 index.html 로 묶는다 (줄이지 않고 그대로 이어 붙인다)
 import re,base64,json,subprocess,os,sys
 R='/home/claude/temenos/'; S=R+'src/'; rd=lambda p: open(p,encoding='utf8').read(); b64=lambda p: base64.b64encode(open(p,'rb').read()).decode()
-JS=['icons.js','atlas.js','data.js','data2.js','map.js','cast.js','rts.js','form.js','ai.js','depth.js','story.js','story2.js','st_sea.js','st_dead.js','st_labor.js','bless.js','fork.js','trial.js','hunt.js','hold.js','coop.js','geo.js','skin.js','rigs.js','gfx.js','audio.js','world.js','app.js','ui.js','fork_ui.js','depth_ui.js','hud.js','cutin.js','camp.js','tale_sea.js','tale_dead.js','tale_labor.js','trial_ui.js','hunt_ui.js','hold_ui.js','tut.js','net.js','net_ui.js','main.js']
+JS=['icons.js','atlas.js','data.js','data2.js','map.js','cast.js','rts.js','form.js','ai.js','depth.js','story.js','story2.js','st_sea.js','st_dead.js','st_labor.js','bless.js','fork.js','trial.js','st_end.js','hunt.js','hold.js','coop.js','geo.js','skin.js','rigs.js','gfx.js','audio.js','world.js','app.js','ui.js','fork_ui.js','depth_ui.js','hud.js','cutin.js','camp.js','tale_sea.js','tale_dead.js','tale_labor.js','trial_ui.js','tale_end.js','hunt_ui.js','hold_ui.js','tut.js','net.js','net_ui.js','main.js']
 I=JS.index('audio.js')
 subprocess.run([sys.executable,R+'tools/icons.py','/home/claude/ref/npm/gi/package/icons.json'],check=True)
 h=rd(S+'index.tpl.html'); css=rd(S+'style.css')
