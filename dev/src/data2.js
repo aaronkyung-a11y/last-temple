@@ -56,6 +56,7 @@ Object.assign(BLD, {
   kship:  { name: '크레타의 배', n: 3, hp: 900, arm: 1, sight: 9, st: 1, m: 'b_ship', d: '뒤쫓지 못하게 구멍을 낸다' },
   dam:    { name: '둑', n: 3, hp: 900, arm: 2, sight: 6, st: 1, m: 'b_wall', d: '무너뜨리면 강물이 쏟아진다' },
   dung:   { name: '삼십 년 묵은 소똥', n: 2, hp: 900, arm: 3, sight: 3, st: 1, m: 'b_gold~dung', d: '삽으로는 백 년이 걸린다. 강물로 씻어 낸다' },
+  pen:    { name: '짐승 우리', n: 3, hp: 700, arm: 1, sight: 7, st: 1, m: 'b_pen', d: '짐승이 갇혀 있다. 부수면 풀려난다' },
   stall:  { name: '마구간', n: 3, hp: 700, arm: 1, sight: 7, st: 1, m: 'b_house', d: '사나운 말이 갇혀 있다' },
 });
 for (const k of ['gate', 'store', 'ship']) BLD[k].m = { gate: 'b_gate', store: 'b_house', ship: 'b_ship' }[k];

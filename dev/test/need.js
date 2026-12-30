@@ -1,0 +1,5 @@
+// 싸우는 도중에 나오는 병사와 건물의 그림을 모두 미리 받는지: node test/need.js [난이도]
+const c=require('./story.js'),vm=require('vm'),fs=require('fs'); const g=fs.readFileSync(__dirname+'/../src/gfx.js','utf8');
+const bm=g.match(/\nconst (bmodel = [^\n]+)/)[1],nd=g.match(/\n  static (need\(B\) \{[^\n]+)/)[1];
+vm.runInContext('var '+bm+'\nvar View_={'+nd+'};',c);
+console.log(vm.runInContext(`(df=>{ const bad=[]; for(const id of Object.keys(CH)){ if(!CH[id].heroes||!CH[id].foe)continue; let N=null; const miss=new Set(); const o=Battle.prototype.step; let B0=null; Battle.prototype.step=function(dt){ if(B0!==this){B0=this;N=new Set(View_.need(this).map(k=>k.split('|')[0]));} const r=o.call(this,dt); for(const u of this.units){ if(u._ck)continue; u._ck=1; const m=u.still?bmodel(u.temple&&u.temple.god||(u.side<0?'athena':this.sides[u.side].f),u.bld):u.model; if(!N.has(m))miss.add(m+' ('+(u.name||u.bld||u.kind)+' '+u.side+' '+this.t.toFixed(0)+'초)'); } return r; }; for(let i=0;i<2;i++)play(id,df); Battle.prototype.step=o; if(miss.size)bad.push(id+': '+[...miss].join(', ')); } return bad.join('\\n')||'빠진 그림 없음'; })`,c)(process.argv[2]||'normal'));
