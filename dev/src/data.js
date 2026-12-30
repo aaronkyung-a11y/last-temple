@@ -1,5 +1,5 @@
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '2.6';
+const VER = '2.7';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -127,9 +127,9 @@ const HEROES = {
   theseus:  { name:'테세우스', f:'poseidon', sub:'미궁을 나온 왕자', hp:768, atk:28, arm:4, range:2.2, cd:1.15, spd:4.39, s:['labyrinth','thread','bullrage'] },
   bellerophon:{ name:'벨레로폰', f:'poseidon', sub:'페가수스의 기수', hp:678, atk:30, arm:2, range:3, cd:1.2, spd:5.68, fly:1, mount:1, s:['dive','leadspear','gale'] },
   orion:    { name:'오리온', f:'poseidon', sub:'별이 된 사냥꾼', hp:640, atk:31, arm:1.5, range:10.5, cd:1.3, spd:4.3, proj:'star', s:['multishot','hounds','starfall'] },
-  thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:820, atk:35, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
-  persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:680, atk:30, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
-  charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:920, atk:31, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
+  thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:850, atk:36, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
+  persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:710, atk:31, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
+  charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:945, atk:33, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
   hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:33, arm:4, range:2.4, cd:1.3, spd:4.21, s:['club','lionskin','labors'] },
   romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:760, atk:31, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
   aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:785, atk:30, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
