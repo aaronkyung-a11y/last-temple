@@ -106,7 +106,7 @@ const Trial = {
   enlist(b) { const A = this.R.army; for (const k in b) A[k] = (A[k] || 0) + b[k]; let n = this.count(); while (n > ARMY_MAX) { const k = Object.keys(A).sort((p, q) => uPow(p) - uPow(q))[0]; A[k]--; if (!A[k]) delete A[k]; n--; } },
   /* ── 싸움 만들기 ── */
   /* 적의 힘: 방이 깊어질수록 수와 힘이 함께 는다 */
-  K: { a: .9, b: .32, c: .015, m: 116, n: 29, h: 1.4, t: .13 },
+  K: { a: .84, b: .235, c: .009, m: 116, n: 29, h: 1.4, t: .13 },
   pw(i = this.R.room) { return (this.K.a + i * this.K.b + i * i * this.K.c) * (1 + this.R.tier * this.K.t); },
   mass(i = this.R.room) { return this.K.m + i * this.K.n; },
   mix(P, pool, r, big) { const out = {}; let p = 0, n = 0; const U = pool.u, G = pool.big; while (p < P && n < 13) { const k = big > 0 && r() < big ? wpick(G, r) : wpick(U, r), q = uPow(k); if (n > 2 && p + q > P * 1.25) break; out[k] = (out[k] || 0) + 1; p += q; n++; } return out; },

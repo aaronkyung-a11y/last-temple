@@ -12,7 +12,7 @@ const HWAVE = [
 ];
 const HKD = { easy: .6, normal: 1, hard: 1.5, god: 2.1 };
 const HOLD = {
-  key: 'temenos.hold.v1', M: null, P: { a: 34, b: 24, c: 9, n: 24 },
+  key: 'temenos.hold.v1', M: null, P: { a: 34, b: 22, c: 7.4, n: 24 },
   load() { if (this.M) return this.M; let m = null; try { m = JSON.parse(localStorage.getItem(this.key)); } catch (e) {} this.M = { v: 1, b: {}, n: 0, ...(m || {}) }; return this.M; },
   save() { try { localStorage.setItem(this.key, JSON.stringify(this.M)); } catch (e) {} },
   best(d, co) { const q = this.load().b[d]; return q && q[co ? 'c' : 's'] || 0; },
