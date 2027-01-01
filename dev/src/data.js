@@ -1,5 +1,5 @@
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '2.9';
+const VER = '2.9.1';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -10,10 +10,10 @@ const FACTIONS = {
     line:'바다와 지진의 신', trait:'밀물', traitDesc:'이동 속도 8% 증가, 얕은 물에서 체력 회복. 여섯이 모이면 초승달 대형',
     heroes:['theseus','bellerophon','orion'], form:'crescent', units:['triton','nereid','harpooner','siren','hippocamp','crab','cyclops'], powers:['spring','quake','tsunami'], temple:'sea' },
   hades: { id:'hades', wk:'gravekeeper', god:'하데스', name:'저승의 군세', land:'에레보스', col:'#7a3fc4', hi:'#d3a6ff', fire:'#7dffb4', gold:'#b9c7a8', icon:'crowned-skull',
-    line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 12% 확률로 망자가 되어 싸운다. 여섯이 모이면 망자의 물결',
+    line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 10% 확률로 망자가 되어 싸운다. 여섯이 모이면 망자의 물결',
     heroes:['thanatos','persephone','charon'], form:'swarm', units:['shade','bonebow','erinys','necro','empusa','harpy','cerberus'], powers:['raise','styx','tartarus'], temple:'dark' },
   jupiter: { id:'jupiter', wk:'worker', god:'제우스', name:'로마 군단', land:'라티움', col:'#c42f2a', hi:'#ffb199', fire:'#ff9a3c', gold:'#ffd257', icon:'eagle-emblem',
-    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'병사 훈련 시간 12% 단축, 공격 속도 5% 증가. 여섯이 모이면 거북 대형',
+    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'병사 훈련 시간 12% 단축, 공격 속도 7% 증가. 여섯이 모이면 거북 대형',
     heroes:['hercules','romulus','aeneas'], form:'testudo', units:['legion','pilum','gladiator','centurion','equites','ballista','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
 };
 const FKEYS = Object.keys(FACTIONS);
@@ -28,7 +28,7 @@ const UNITS = {
   worker:  { name:'일꾼', kind:'wrk', cost:50, pop:1, t:10, at:'temple', hp:90, atk:6, arm:0, cd:1.3, range:1.4, spd:4.1, model:'worker', r:.45, sight:9, d:'금을 캐고, 건물을 짓고, 신전에서 기도한다' },
   gravekeeper:{ name:'무덤지기', kind:'wrk', cost:50, pop:1, t:10, at:'temple', hp:90, atk:6, arm:0, cd:1.3, range:1.4, spd:4.1, model:'gravekeeper', r:.45, sight:9, d:'금을 캐고, 건물을 짓고, 신전에서 기도한다' },
 
-  hoplite: { name:'호플리테스', kind:'inf', cost:70, pop:1, t:12, at:'barracks', hp:274, atk:18.4, arm:3, cd:1.25, range:1.7, spd:3.7, model:'hoplite', d:'창과 둥근 방패의 보병. 여섯이 모이면 팔랑크스 대형을 짠다', shield:1 },
+  hoplite: { name:'호플리테스', kind:'inf', cost:70, pop:1, t:12, at:'barracks', hp:267, atk:18.1, arm:3, cd:1.25, range:1.7, spd:3.7, model:'hoplite', d:'창과 둥근 방패의 보병. 여섯이 모이면 팔랑크스 대형을 짠다', shield:1 },
   toxotes: { name:'톡소타이', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:140, atk:19.6, arm:0, cd:1.5, range:9, spd:3.9, proj:'arrow', model:'toxotes', d:'멀리서 활을 쏜다. 신수에게 강하다' },
   hippeus: { name:'히페이스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:390, atk:28, arm:2, cd:1.3, range:2.2, spd:5.9, model:'hippeus', r:.8, d:'빠른 기병. 원거리 병사를 짓밟는다' },
   priestess:{ name:'여사제', kind:'rng', cost:110, f:15, pop:1, t:14, at:'barracks', hp:132, atk:11, arm:0, cd:1.5, range:8, spd:3.9, proj:'holy', model:'priestess', heal:6, sp:'ward', lim:3, d:'아테나를 섬기는 사제. 다친 아군을 회복시키고 보호막을 씌운다' },
@@ -52,7 +52,7 @@ const UNITS = {
   harpy:   { name:'하피', kind:'cav', cost:115, f:20, pop:2, t:14, at:'beast', tier:2, hp:236, atk:23, arm:0, cd:.95, range:1.7, spd:6.7, model:'harpy', fly:1, r:.6, vs:{ wrk:1.6 }, steal:3, nf:1, d:'얼굴은 사람, 몸은 새. 날아가 일꾼을 덮치고 때릴 때마다 금을 훔친다' },
   cerberus:{ name:'케르베로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1720, atk:52, arm:4, cd:1.35, range:2.6, spd:4, model:'cerberus', r:1.4, splash:2.3, big:1, d:'머리 셋 달린 저승의 개' },
 
-  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:220, atk:15.6, arm:3.5, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 짧은 칼을 든 로마 군단병. 여섯이 모이면 거북 대형을 짠다', shield:1 },
+  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:228, atk:16.1, arm:3.5, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 짧은 칼을 든 로마 군단병. 여섯이 모이면 거북 대형을 짠다', shield:1 },
   pilum:   { name:'벨리테스', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:124, atk:18.8, arm:.5, cd:1.8, range:8, spd:4, proj:'javelin', model:'pilum', d:'투창을 던지는 늑대 가죽의 경보병' },
   equites: { name:'에퀴테스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:360, atk:27, arm:2.5, cd:1.3, range:2.2, spd:5.9, model:'equites', r:.8, d:'로마의 기병' },
   gladiator:{ name:'검투사', kind:'inf', cost:90, pop:1, t:12, at:'barracks', hp:196, atk:23, arm:1, cd:.98, range:1.7, spd:4.2, model:'gladiator', killheal:45, nf:1, d:'경기장에서 싸우던 전사. 빠르고 세지만 방어가 약하다. 적을 쓰러뜨리면 체력을 되찾는다' },
@@ -130,12 +130,12 @@ const HEROES = {
   thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:850, atk:36, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
   persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:710, atk:31, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
   charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:945, atk:33, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
-  hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:33, arm:4, range:2.4, cd:1.3, spd:4.21, s:['club','lionskin','labors'] },
-  romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:760, atk:31, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
-  aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:785, atk:30, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
+  hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:880, atk:33, arm:4, range:2.4, cd:1.3, spd:4.21, s:['club','lionskin','labors'] },
+  romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:790, atk:32, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
+  aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:800, atk:31, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
 };
 Object.assign(HEROES, {
-  achilles: { name:'아킬레우스', f:'athena', sub:'발뒤꿈치 말고는 다치지 않는 전사', story:1, hp:820, atk:33, arm:4, range:2.5, cd:1.1, spd:4.7, s:['pelion','styxskin','wrath'] },
+  achilles: { name:'아킬레우스', f:'athena', sub:'발뒤꿈치 말고는 다치지 않는 전사', story:1, hp:820, atk:35, arm:4.5, range:2.5, cd:1.06, spd:4.7, s:['pelion','styxskin','wrath'] },
   patroclus:{ name:'파트로클로스', f:'athena', sub:'아킬레우스의 갑옷을 입은 벗', story:1, look:'achilles', hp:760, atk:31, arm:4, range:2.5, cd:1.1, spd:4.6, s:['pelion','warcry','wrath'] },
   hector:   { name:'헥토르', f:'troy', sub:'트로이를 떠받치는 왕자', story:1, hp:900, atk:33, arm:5, range:2.2, cd:1.15, spd:4.3, s:['bulwark','rally','lastwall'] },
   paris:    { name:'파리스', f:'troy', sub:'헬레네를 데려온 왕자', story:1, hp:620, atk:32, arm:1.5, range:10.5, cd:1.25, spd:4.4, proj:'arrow', s:['venomshot','arrowrain','heelshot'] },
@@ -144,9 +144,9 @@ const HKEYS = Object.keys(HEROES);
 
 /* 기술 설명. v=등급별 수치 */
 const SKILLS = {
-  pelion:   { name:'펠리온의 창', icon:'barbed-spear', cd:9, d:r=>`번개처럼 파고들며 지나간 적에게 ${[80,120,165][r]} 피해` },
-  styxskin: { name:'스틱스의 몸', icon:'breastplate', cd:20, d:r=>`${[4,4.5,5][r]}초 동안 받는 피해 ${[50,58,66][r]}% 감소, 적의 공격을 끌어온다` },
-  wrath:    { name:'아킬레우스의 분노', sn:'분노', icon:'sun-spear', cd:50, ult:1, d:r=>`10초 동안 공격 속도 ${[60,90][r]}%, 이동 속도가 오르고 휩쓸어 벤다. 쓰러뜨릴 때마다 회복` },
+  pelion:   { name:'펠리온의 창', icon:'barbed-spear', cd:8, d:r=>`번개처럼 파고들며 지나간 적에게 ${[85,130,180][r]} 피해` },
+  styxskin: { name:'스틱스의 몸', icon:'breastplate', cd:20, d:r=>`${[4,4.5,5][r]}초 동안 받는 피해 ${[55,63,70][r]}% 감소, 적의 공격을 끌어온다` },
+  wrath:    { name:'아킬레우스의 분노', sn:'분노', icon:'sun-spear', cd:50, ult:1, d:r=>`10초 동안 공격 속도 ${[70,100][r]}%, 이동 속도가 오르고 휩쓸어 벤다. 쓰러뜨릴 때마다 회복` },
   bulwark:  { name:'방패 돌진', icon:'shield-reflect', cd:9, d:r=>`방패로 들이받아 ${[75,120,170][r]} 피해와 1.1초 기절` },
   rally:    { name:'성벽의 깃발', icon:'flying-flag', cd:18, d:r=>`8초 동안 주변 아군 공격 ${[20,30,40][r]}%, 방어 증가` },
   lastwall: { name:'최후의 성벽', icon:'flaming-claw', cd:46, ult:1, d:r=>`불타는 칼을 크게 휘둘러 넓게 ${[240,370][r]} 피해와 화상` },
@@ -257,10 +257,12 @@ const RELICS = {
 const RKEYS = Object.keys(RELICS);
 
 /* 영웅이 레벨마다 자라는 정도. up: 한 싸움에서 오를 수 있는 레벨, heal: 레벨이 오를 때 회복 */
-const GROW = { hp: 46, atk: 1.8, arm: .2, regen: .15, sp: .028, up: 4, heal: .15, need: 90 };
+const GROW = { hp: 46, atk: 2.4, arm: .3, sp: .036, up: 4, heal: .15, need: 90 };
+/* 모든 영웅의 타고난 힘: 공격 배, 방어 더하기, 기술 배. 대신 영웅은 저절로 회복하지 않는다 */
+const MIGHT = { atk: 1.12, arm: .8, sp: 1.12 };
 /* 영웅의 기술 한 번이 온전히 닿는 수. 그보다 많으면 뒤로 갈수록 약해진다 */
-const CROWD = 4;
+const CROWD = 5;
 /* 곁에 병사가 없는 영웅: r 안에 near 보다 적으면 병사에게 hit 배로 다친다 */
-const LONE = { r: 10, near: 3, hit: 2.4, heal: .35 };
+const LONE = { r: 10, near: 3, hit: 2.8, heal: .3 };
 const MAPS = { plain:'들판', gorge:'협곡', strait:'해협', isles:'군도', ridge:'설산', grove:'숲' };
 const DIFF = { easy:{name:'쉬움',inc:.62,think:2.4,wk:9,str:.8,wave:300,first:330,cap:26}, normal:{name:'보통',inc:.84,think:1.5,wk:13,str:.92,wave:200,first:250,cap:40}, hard:{name:'어려움',inc:1.05,think:.8,wk:18,str:1.05,wave:140,first:170,cap:56}, god:{name:'신의 시험',inc:1.35,think:.6,wk:20,str:1.15,wave:110,first:140,cap:70} };

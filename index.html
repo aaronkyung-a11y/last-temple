@@ -439,7 +439,7 @@ const ATL = {"u":[{"hoplite":0,"perseus":1,"odysseus":2,"diomedes":3,"theseus":4
 </script>
 <script>
 /* ───────── 라스트 템플 : 데이터 ───────── */
-const VER = '2.9';
+const VER = '2.9.1';
 
 /* 진영 = 믿는 신 */
 const FACTIONS = {
@@ -450,10 +450,10 @@ const FACTIONS = {
     line:'바다와 지진의 신', trait:'밀물', traitDesc:'이동 속도 8% 증가, 얕은 물에서 체력 회복. 여섯이 모이면 초승달 대형',
     heroes:['theseus','bellerophon','orion'], form:'crescent', units:['triton','nereid','harpooner','siren','hippocamp','crab','cyclops'], powers:['spring','quake','tsunami'], temple:'sea' },
   hades: { id:'hades', wk:'gravekeeper', god:'하데스', name:'저승의 군세', land:'에레보스', col:'#7a3fc4', hi:'#d3a6ff', fire:'#7dffb4', gold:'#b9c7a8', icon:'crowned-skull',
-    line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 12% 확률로 망자가 되어 싸운다. 여섯이 모이면 망자의 물결',
+    line:'죽은 자들의 왕', trait:'망자', traitDesc:'쓰러뜨린 적이 10% 확률로 망자가 되어 싸운다. 여섯이 모이면 망자의 물결',
     heroes:['thanatos','persephone','charon'], form:'swarm', units:['shade','bonebow','erinys','necro','empusa','harpy','cerberus'], powers:['raise','styx','tartarus'], temple:'dark' },
   jupiter: { id:'jupiter', wk:'worker', god:'제우스', name:'로마 군단', land:'라티움', col:'#c42f2a', hi:'#ffb199', fire:'#ff9a3c', gold:'#ffd257', icon:'eagle-emblem',
-    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'병사 훈련 시간 12% 단축, 공격 속도 5% 증가. 여섯이 모이면 거북 대형',
+    line:'벼락을 쥔 하늘의 왕', trait:'군율', traitDesc:'병사 훈련 시간 12% 단축, 공격 속도 7% 증가. 여섯이 모이면 거북 대형',
     heroes:['hercules','romulus','aeneas'], form:'testudo', units:['legion','pilum','gladiator','centurion','equites','ballista','aquila'], powers:['bolt','victoria','storm'], temple:'rome' },
 };
 const FKEYS = Object.keys(FACTIONS);
@@ -468,7 +468,7 @@ const UNITS = {
   worker:  { name:'일꾼', kind:'wrk', cost:50, pop:1, t:10, at:'temple', hp:90, atk:6, arm:0, cd:1.3, range:1.4, spd:4.1, model:'worker', r:.45, sight:9, d:'금을 캐고, 건물을 짓고, 신전에서 기도한다' },
   gravekeeper:{ name:'무덤지기', kind:'wrk', cost:50, pop:1, t:10, at:'temple', hp:90, atk:6, arm:0, cd:1.3, range:1.4, spd:4.1, model:'gravekeeper', r:.45, sight:9, d:'금을 캐고, 건물을 짓고, 신전에서 기도한다' },
 
-  hoplite: { name:'호플리테스', kind:'inf', cost:70, pop:1, t:12, at:'barracks', hp:274, atk:18.4, arm:3, cd:1.25, range:1.7, spd:3.7, model:'hoplite', d:'창과 둥근 방패의 보병. 여섯이 모이면 팔랑크스 대형을 짠다', shield:1 },
+  hoplite: { name:'호플리테스', kind:'inf', cost:70, pop:1, t:12, at:'barracks', hp:267, atk:18.1, arm:3, cd:1.25, range:1.7, spd:3.7, model:'hoplite', d:'창과 둥근 방패의 보병. 여섯이 모이면 팔랑크스 대형을 짠다', shield:1 },
   toxotes: { name:'톡소타이', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:140, atk:19.6, arm:0, cd:1.5, range:9, spd:3.9, proj:'arrow', model:'toxotes', d:'멀리서 활을 쏜다. 신수에게 강하다' },
   hippeus: { name:'히페이스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:390, atk:28, arm:2, cd:1.3, range:2.2, spd:5.9, model:'hippeus', r:.8, d:'빠른 기병. 원거리 병사를 짓밟는다' },
   priestess:{ name:'여사제', kind:'rng', cost:110, f:15, pop:1, t:14, at:'barracks', hp:132, atk:11, arm:0, cd:1.5, range:8, spd:3.9, proj:'holy', model:'priestess', heal:6, sp:'ward', lim:3, d:'아테나를 섬기는 사제. 다친 아군을 회복시키고 보호막을 씌운다' },
@@ -492,7 +492,7 @@ const UNITS = {
   harpy:   { name:'하피', kind:'cav', cost:115, f:20, pop:2, t:14, at:'beast', tier:2, hp:236, atk:23, arm:0, cd:.95, range:1.7, spd:6.7, model:'harpy', fly:1, r:.6, vs:{ wrk:1.6 }, steal:3, nf:1, d:'얼굴은 사람, 몸은 새. 날아가 일꾼을 덮치고 때릴 때마다 금을 훔친다' },
   cerberus:{ name:'케르베로스', kind:'myth', cost:280, f:90, pop:5, t:30, at:'beast', tier:3, hp:1720, atk:52, arm:4, cd:1.35, range:2.6, spd:4, model:'cerberus', r:1.4, splash:2.3, big:1, d:'머리 셋 달린 저승의 개' },
 
-  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:220, atk:15.6, arm:3.5, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 짧은 칼을 든 로마 군단병. 여섯이 모이면 거북 대형을 짠다', shield:1 },
+  legion:  { name:'레기오나리', kind:'inf', cost:75, pop:1, t:12, at:'barracks', hp:228, atk:16.1, arm:3.5, cd:1.2, range:1.6, spd:3.6, model:'legion', d:'큰 방패와 짧은 칼을 든 로마 군단병. 여섯이 모이면 거북 대형을 짠다', shield:1 },
   pilum:   { name:'벨리테스', kind:'rng', cost:95, pop:1, t:13, at:'barracks', hp:124, atk:18.8, arm:.5, cd:1.8, range:8, spd:4, proj:'javelin', model:'pilum', d:'투창을 던지는 늑대 가죽의 경보병' },
   equites: { name:'에퀴테스', kind:'cav', cost:140, f:20, pop:2, t:16, at:'beast', tier:2, hp:360, atk:27, arm:2.5, cd:1.3, range:2.2, spd:5.9, model:'equites', r:.8, d:'로마의 기병' },
   gladiator:{ name:'검투사', kind:'inf', cost:90, pop:1, t:12, at:'barracks', hp:196, atk:23, arm:1, cd:.98, range:1.7, spd:4.2, model:'gladiator', killheal:45, nf:1, d:'경기장에서 싸우던 전사. 빠르고 세지만 방어가 약하다. 적을 쓰러뜨리면 체력을 되찾는다' },
@@ -570,12 +570,12 @@ const HEROES = {
   thanatos: { name:'타나토스', f:'hades', sub:'조용한 죽음', hp:850, atk:36, arm:2.5, range:2.5, cd:1.2, spd:4.47, fly:1, s:['reap','deathkiss','dread'] },
   persephone:{ name:'페르세포네', f:'hades', sub:'저승의 왕비', hp:710, atk:31, arm:1.5, range:9.5, cd:1.35, spd:4.21, proj:'petal', s:['seeds','winter','spring2'] },
   charon:   { name:'카론', f:'hades', sub:'스틱스의 뱃사공', hp:945, atk:33, arm:4, range:2.6, cd:1.3, spd:4.13, s:['oar','fare','ferry'] },
-  hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:850, atk:33, arm:4, range:2.4, cd:1.3, spd:4.21, s:['club','lionskin','labors'] },
-  romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:760, atk:31, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
-  aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:785, atk:30, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
+  hercules: { name:'헤라클레스', f:'jupiter', sub:'열두 과업의 영웅', hp:880, atk:33, arm:4, range:2.4, cd:1.3, spd:4.21, s:['club','lionskin','labors'] },
+  romulus:  { name:'로물루스', f:'jupiter', sub:'늑대 젖을 먹은 왕', hp:790, atk:32, arm:3, range:2.2, cd:1.1, spd:4.47, s:['wolfrush','shewolf','founding'] },
+  aeneas:   { name:'아이네이아스', f:'jupiter', sub:'불타는 트로이를 나온 자', hp:800, atk:31, arm:3.5, range:2.2, cd:1.15, spd:4.3, s:['venus','vulcan','comet'] },
 };
 Object.assign(HEROES, {
-  achilles: { name:'아킬레우스', f:'athena', sub:'발뒤꿈치 말고는 다치지 않는 전사', story:1, hp:820, atk:33, arm:4, range:2.5, cd:1.1, spd:4.7, s:['pelion','styxskin','wrath'] },
+  achilles: { name:'아킬레우스', f:'athena', sub:'발뒤꿈치 말고는 다치지 않는 전사', story:1, hp:820, atk:35, arm:4.5, range:2.5, cd:1.06, spd:4.7, s:['pelion','styxskin','wrath'] },
   patroclus:{ name:'파트로클로스', f:'athena', sub:'아킬레우스의 갑옷을 입은 벗', story:1, look:'achilles', hp:760, atk:31, arm:4, range:2.5, cd:1.1, spd:4.6, s:['pelion','warcry','wrath'] },
   hector:   { name:'헥토르', f:'troy', sub:'트로이를 떠받치는 왕자', story:1, hp:900, atk:33, arm:5, range:2.2, cd:1.15, spd:4.3, s:['bulwark','rally','lastwall'] },
   paris:    { name:'파리스', f:'troy', sub:'헬레네를 데려온 왕자', story:1, hp:620, atk:32, arm:1.5, range:10.5, cd:1.25, spd:4.4, proj:'arrow', s:['venomshot','arrowrain','heelshot'] },
@@ -584,9 +584,9 @@ const HKEYS = Object.keys(HEROES);
 
 /* 기술 설명. v=등급별 수치 */
 const SKILLS = {
-  pelion:   { name:'펠리온의 창', icon:'barbed-spear', cd:9, d:r=>`번개처럼 파고들며 지나간 적에게 ${[80,120,165][r]} 피해` },
-  styxskin: { name:'스틱스의 몸', icon:'breastplate', cd:20, d:r=>`${[4,4.5,5][r]}초 동안 받는 피해 ${[50,58,66][r]}% 감소, 적의 공격을 끌어온다` },
-  wrath:    { name:'아킬레우스의 분노', sn:'분노', icon:'sun-spear', cd:50, ult:1, d:r=>`10초 동안 공격 속도 ${[60,90][r]}%, 이동 속도가 오르고 휩쓸어 벤다. 쓰러뜨릴 때마다 회복` },
+  pelion:   { name:'펠리온의 창', icon:'barbed-spear', cd:8, d:r=>`번개처럼 파고들며 지나간 적에게 ${[85,130,180][r]} 피해` },
+  styxskin: { name:'스틱스의 몸', icon:'breastplate', cd:20, d:r=>`${[4,4.5,5][r]}초 동안 받는 피해 ${[55,63,70][r]}% 감소, 적의 공격을 끌어온다` },
+  wrath:    { name:'아킬레우스의 분노', sn:'분노', icon:'sun-spear', cd:50, ult:1, d:r=>`10초 동안 공격 속도 ${[70,100][r]}%, 이동 속도가 오르고 휩쓸어 벤다. 쓰러뜨릴 때마다 회복` },
   bulwark:  { name:'방패 돌진', icon:'shield-reflect', cd:9, d:r=>`방패로 들이받아 ${[75,120,170][r]} 피해와 1.1초 기절` },
   rally:    { name:'성벽의 깃발', icon:'flying-flag', cd:18, d:r=>`8초 동안 주변 아군 공격 ${[20,30,40][r]}%, 방어 증가` },
   lastwall: { name:'최후의 성벽', icon:'flaming-claw', cd:46, ult:1, d:r=>`불타는 칼을 크게 휘둘러 넓게 ${[240,370][r]} 피해와 화상` },
@@ -697,11 +697,13 @@ const RELICS = {
 const RKEYS = Object.keys(RELICS);
 
 /* 영웅이 레벨마다 자라는 정도. up: 한 싸움에서 오를 수 있는 레벨, heal: 레벨이 오를 때 회복 */
-const GROW = { hp: 46, atk: 1.8, arm: .2, regen: .15, sp: .028, up: 4, heal: .15, need: 90 };
+const GROW = { hp: 46, atk: 2.4, arm: .3, sp: .036, up: 4, heal: .15, need: 90 };
+/* 모든 영웅의 타고난 힘: 공격 배, 방어 더하기, 기술 배. 대신 영웅은 저절로 회복하지 않는다 */
+const MIGHT = { atk: 1.12, arm: .8, sp: 1.12 };
 /* 영웅의 기술 한 번이 온전히 닿는 수. 그보다 많으면 뒤로 갈수록 약해진다 */
-const CROWD = 4;
+const CROWD = 5;
 /* 곁에 병사가 없는 영웅: r 안에 near 보다 적으면 병사에게 hit 배로 다친다 */
-const LONE = { r: 10, near: 3, hit: 2.4, heal: .35 };
+const LONE = { r: 10, near: 3, hit: 2.8, heal: .3 };
 const MAPS = { plain:'들판', gorge:'협곡', strait:'해협', isles:'군도', ridge:'설산', grove:'숲' };
 const DIFF = { easy:{name:'쉬움',inc:.62,think:2.4,wk:9,str:.8,wave:300,first:330,cap:26}, normal:{name:'보통',inc:.84,think:1.5,wk:13,str:.92,wave:200,first:250,cap:40}, hard:{name:'어려움',inc:1.05,think:.8,wk:18,str:1.05,wave:140,first:170,cap:56}, god:{name:'신의 시험',inc:1.35,think:.6,wk:20,str:1.15,wave:110,first:140,cap:70} };
 </script>
@@ -886,9 +888,9 @@ const CAST = {
   lullaby(B, u, r) { const a = B.aim(u, 11, 5, { nobld: 1 }); if (!a) return 0; face(u, a.x, a.z); const T = [2.6, 3.4, 4.2][r]; for (const v of B.foes(u.side, a.x, a.z, 5.5, { nobld: 1 })) { if (v.d.boss) continue; v.lull = B.t + T; v.tgt = null; B.buff(v, 'lull', 1, T); } B.zone({ x: a.x, z: a.z, r: 5.5, dur: 1.2, every: .4, pulse: (B, z) => fx(B, 'song', { x: z.x, z: z.z, r: 5.5, dur: .8, c: '#ffe49a' }) }); return 1; },
   charm(B, u, r) { const L = B.foes(u.side, u.x, u.z, 11, { nobld: 1 }).filter(v => !v.hero && !v.d.big && !v.d.mach && !v.d.civ && !v.inv && v.kind !== 'wrk').sort((a, b) => hyp(a.x - u.x, a.z - u.z) - hyp(b.x - u.x, b.z - u.z)).slice(0, r + 1); if (!L.length) return 0; const own = B.units.filter(v => v.tamed && !v.dead && v.side === u.side); if (own.length > 13) return 0; for (const v of L) { B.turncoat(v, u.side); fx(B, 'heal', { x: v.x, z: v.z, r: 2, c: '#ffe49a' }); } fx(B, 'song', { x: u.x, z: u.z, r: 8, dur: 1.2, c: '#ffd0ea' }); return 1; },
   lament(B, u, r, P) { if (!B.aim(u, 9, 5, { nobld: 1 })) return 0; for (const v of B.foes(u.side, u.x, u.z, 9.5, { nobld: 1 })) { B.hurt(v, [150, 240][r] * P, u, { sk: 1 }); if (!v.d.boss) B.buff(v, 'fear', 1, 2.6 * (v.d.big ? .5 : 1), u); } for (const p of B.pals(u.side, u.x, u.z, 11)) B.heal(p, [120, 200][r] * P); fx(B, 'bell', { x: u.x, z: u.z, r: 9.5, c: '#ffe49a' }); fx(B, 'song', { x: u.x, z: u.z, r: 9.5, dur: 1.6, c: '#ffe49a' }); return 1; },
-  pelion(B, u, r, P) { const a = B.aim(u, 13, 2.5); if (!a) return 0; face(u, a.x, a.z); const [x, z] = fwd(u, Math.min(14, hyp(a.x - u.x, a.z - u.z) + 4)); B.dash(u, x, z, 38, { r: 2, n: [80, 120, 165][r] * P, inv: 1 }); fx(B, 'dash', { u, c: '#ffe27a' }); return 1; },
-  styxskin(B, u, r) { const T = [4, 4.5, 5][r]; B.buff(u, 'dr', [.5, .58, .66][r], T); B.buff(u, 'glow', 1, T); u.taunt = B.t + T; fx(B, 'cry', { u, x: u.x, z: u.z, r: 7, c: '#ffe9a8' }); return 1; },
-  wrath(B, u, r) { B.buff(u, 'haste', [.6, .9][r], 10); B.buff(u, 'cleave', .5, 10); B.buff(u, 'leech', .16, 10); B.buff(u, 'glow', 1, 10); fx(B, 'cry', { u, x: u.x, z: u.z, r: 8, c: '#ff8a3a' }); B.area(u.side, u.x, u.z, 6, 60, u, { push: 1.2 }); fx(B, 'slam', { x: u.x, z: u.z, r: 6, c: '#ffd27a', big: 1 }); return 1; },
+  pelion(B, u, r, P) { const a = B.aim(u, 13, 2.5); if (!a) return 0; face(u, a.x, a.z); const [x, z] = fwd(u, Math.min(14, hyp(a.x - u.x, a.z - u.z) + 4)); B.dash(u, x, z, 38, { r: 2, n: [85, 130, 180][r] * P, inv: 1 }); fx(B, 'dash', { u, c: '#ffe27a' }); return 1; },
+  styxskin(B, u, r) { const T = [4, 4.5, 5][r]; B.buff(u, 'dr', [.55, .63, .7][r], T); B.buff(u, 'glow', 1, T); u.taunt = B.t + T; fx(B, 'cry', { u, x: u.x, z: u.z, r: 7, c: '#ffe9a8' }); return 1; },
+  wrath(B, u, r) { B.buff(u, 'haste', [.7, 1][r], 10); B.buff(u, 'cleave', .5, 10); B.buff(u, 'leech', .12, 10); B.buff(u, 'glow', 1, 10); fx(B, 'cry', { u, x: u.x, z: u.z, r: 8, c: '#ff8a3a' }); B.area(u.side, u.x, u.z, 6, 60, u, { push: 1.2 }); fx(B, 'slam', { x: u.x, z: u.z, r: 6, c: '#ffd27a', big: 1 }); return 1; },
   bulwark(B, u, r, P) { const a = B.aim(u, 10, 2.5); if (!a) return 0; face(u, a.x, a.z); const [x, z] = fwd(u, Math.min(11, hyp(a.x - u.x, a.z - u.z) + 1.5)); B.dash(u, x, z, 24, { r: 2, n: [75, 120, 170][r] * P, stun: 1.1, push: .8 }); fx(B, 'dash', { u, c: '#ffc48a' }); return 1; },
   rally(B, u, r) { for (const p of B.pals(u.side, u.x, u.z, 11)) { B.buff(p, 'atk', [.2, .3, .4][r], 8); B.buff(p, 'arm', 2 + r, 8); } fx(B, 'cry', { u, x: u.x, z: u.z, r: 11, c: '#ff9a4a' }); return 1; },
   lastwall(B, u, r, P) { if (!B.aim(u, 6, 3)) return 0; fx(B, 'warn', { x: u.x, z: u.z, r: 6.5, dur: .7, c: '#ff8a4a' }); B.buff(u, 'dr', .5, 1.2); B.zone({ x: u.x, z: u.z, dur: .7, end: B => { if (u.dead) return; B.area(u.side, u.x, u.z, 6.5, [240, 370][r] * P, u, { burn: 14, push: 1.4, stun: .6 }); fx(B, 'slam', { x: u.x, z: u.z, r: 6.5, c: '#ff9a4a', big: 1 }); fx(B, 'fire', { x: u.x, z: u.z, r: 5 }); u.atkT = 0; } }); return 1; },
@@ -953,7 +955,7 @@ raise(B, s, x, z, r, P) { const n = Math.round(5 * P); for (let i = 0; i < n; i+
 <script>
 /* ───────── 실시간 전략 규칙 (그림과 무관, node 에서도 돈다) ───────── */
 const REASON = { gold: '금이 모자랍니다', faith: '신앙이 모자랍니다', pop: '인구가 가득 찼습니다. 집을 지으세요', popmax: '인구 한도에 닿았습니다', tier2: '본신전 2단계가 필요합니다', tier3: '본신전 3단계가 필요합니다', queue: '대기열이 가득 찼습니다', land: '여기에는 지을 수 없습니다', far: '우리 신전의 땅 안에만 지을 수 있습니다', worker: '일꾼이 필요합니다', max: '더 지을 수 없습니다', req: '병영을 먼저 지으세요', done: '이미 끝났습니다', altar: '영웅의 제단이 필요합니다' };
-var ROME_CD = .95;
+var ROME_CD = .93;
 const LAND = { temple: 25, shrine: 16 };
 class Battle {
   constructor(o) {
@@ -1003,8 +1005,8 @@ class Battle {
   /* 신전을 지키는 괴물이 있는 곳 (없으면 신전 앞) */
   camp(T, u) { let x = 0, z = 0, n = 0, b = null, bd = 1e9; for (const v of this.units) if (v.camp === T && !v.dead) { x += v.x; z += v.z; n++; const d = u ? hyp(v.x - u.x, v.z - u.z) : 0; if (d < bd) { bd = d; b = v; } } if (n && T.mid) return [b.x, b.z]; if (n) return [x / n, z / n]; const s = u ? Math.sign(u.z - T.z) || 1 : 1; return [T.x, T.z + s * 6.4]; }
   heroStat(u) { const h = HEROES[u.hero], S = this.sides[u.side], L = u.lv - 1, R = u.relics.map(k => RELICS[k]), sum = k => R.reduce((a, r) => a + (r[k] || 0), 0), old = u.max || 1, fr = u.hp / old, sk = S.ai ? S.ai.str * S.pow : 1;
-    u.max = (h.hp + L * GROW.hp) * (1 + (S.b.hero || 0) + (S.up.hero || 0) * .05) + sum('hp'); u.max *= sk; u.hp = fr * u.max; u.atk = sk * (h.atk + L * GROW.atk) * (1 + (S.b.hatk || 0) + (S.up.hero || 0) * .04) + sum('atk'); u.arm = h.arm + L * GROW.arm + sum('arm') + (S.b.arm || 0);
-    u.spd = h.spd * (1 + sum('spd') + (S.b.spd || 0) + (S.f === 'poseidon' ? .08 : 0)); u.cd = h.cd * (S.f === 'jupiter' ? ROME_CD : 1); u.regen = 1.6 + L * GROW.regen + sum('regen'); u.cdr = 1 - Math.min(.4, sum('cdr')); u.sp = (1 + L * GROW.sp) * (1 + sum('sp') + (S.up.hero || 0) * .05 + S.tech.myst * .12); u.poison = sum('poison'); u.killheal = sum('killheal'); u.aura = sum('aura'); u.cleave = sum('cleave'); u.goldInc = sum('gold'); { const L = pairsOf(u.relics); u.prs = L.length ? L : null; u.leech = u.d.leech || 0; if (L.length) { const f0 = u.hp / u.max; for (const p of L) if (p.unit) p.unit(u); u.hp = f0 * u.max; } } if (S.bl) { const f0 = u.hp / u.max; u.range = u.d.range; this.blUnit(u, S); u.hp = f0 * u.max; } }
+    u.max = (h.hp + L * GROW.hp) * (1 + (S.b.hero || 0) + (S.up.hero || 0) * .05) + sum('hp'); u.max *= sk; u.hp = fr * u.max; u.atk = sk * (h.atk * MIGHT.atk + L * GROW.atk) * (1 + (S.b.hatk || 0) + (S.up.hero || 0) * .04) + sum('atk'); u.arm = h.arm + MIGHT.arm + L * GROW.arm + sum('arm') + (S.b.arm || 0);
+    u.spd = h.spd * (1 + sum('spd') + (S.b.spd || 0) + (S.f === 'poseidon' ? .08 : 0)); u.cd = h.cd * (S.f === 'jupiter' ? ROME_CD : 1); u.regen = sum('regen'); u.cdr = 1 - Math.min(.4, sum('cdr')); u.sp = (MIGHT.sp + L * GROW.sp) * (1 + sum('sp') + (S.up.hero || 0) * .05 + S.tech.myst * .12); u.poison = sum('poison'); u.killheal = sum('killheal'); u.aura = sum('aura'); u.cleave = sum('cleave'); u.goldInc = sum('gold'); { const L = pairsOf(u.relics); u.prs = L.length ? L : null; u.leech = u.d.leech || 0; if (L.length) { const f0 = u.hp / u.max; for (const p of L) if (p.unit) p.unit(u); u.hp = f0 * u.max; } } if (S.bl) { const f0 = u.hp / u.max; u.range = u.d.range; this.blUnit(u, S); u.hp = f0 * u.max; } }
   addHero(S, id, x, z) {
     const lv = clamp((S.lv[id] || 1) + (S.ai ? DIFF.hard === S.ai ? 1 : DIFF.god === S.ai ? 2 : 0 : 0), 1, 20), u = this.mk('hero_' + id, S.i, x, z, { hero: id, lv, xp: 0, lvMax: Math.min(20, Math.max(6, lv + GROW.up)), pts: lv, sk: [0, 0, 0], scd: [0, 0, 0], scdM: [1, 1, 1], relics: (S.relics[id] || []).slice(0, 3), fk: (S.forks[id] || []).slice(0, 3), busy: 0, sight: 11 });
     const rk = S.ranks[id]; if (rk) for (let i = 0; i < 3; i++) while (u.sk[i] < rk[i] && this.learn(u, i)); if (S.ai) for (let g = 0; g < 9; g++) for (const k of [2, 0, 1]) this.learn(u, k); if (!S.ai && u.pts === 1 && lv === 1) this.learn(u, 0); this.heroStat(u); u.hp = u.max; S.heroes.push(u); this.ev.push({ k: 'hero', u }); return u; }
@@ -1089,7 +1091,7 @@ class Battle {
   /* 노래에 홀려 편을 바꾼다 */
   turncoat(v, s) { if (v.sq) this.leave(v); v.side = s; v.tgt = v.foe = null; v.ord = null; v.camp = null; v.sleep = 0; v.buffs = []; v.ax = v.x; v.az = v.z; v.tamed = 1; v.pend = null; v.a += Math.PI; for (const u of this.units) if (u.tgt === v || u.ord && u.ord.u === v) { u.tgt = null; if (u.ord && u.ord.u === v) u.ord = null; } }
   /* 곁에 우리 편이 거의 없이 적 한가운데 있는 영웅 */
-  alone(u) { u.loT = .5; let n = 0, m = 0; for (const v of this.units) if (!v.dead && v !== u && v.kind !== 'wrk' && !v.d.civ && !v.watch && Math.abs(v.x - u.x) < LONE.r && Math.abs(v.z - u.z) < LONE.r) { if (v.side === u.side) n += v.summoned ? 0 : 1; else if (v.side >= 0 && v.side < 2 && !v.inv) m++; } u.sol = n < LONE.near ? 1 : 0; u.lone = u.sol && m > 1 ? 1 : 0; if (u.lone && !this.loneTip && u.hp < u.max * .75) { this.loneTip = 1; this.ev.push({ k: 'tipx', t: '영웅 혼자서는 더 크게 다칩니다. 병사와 함께 싸우세요', c: 0 }); } }
+  alone(u) { u.loT = .5; let n = 0, m = 0; for (const v of this.units) if (!v.dead && v !== u && v.kind !== 'wrk' && !v.d.civ && !v.watch && Math.abs(v.x - u.x) < LONE.r && Math.abs(v.z - u.z) < LONE.r) { if (v.side === u.side) n += v.summoned ? 0 : 1; else if (v.side >= 0 && v.side < 2 && !v.inv) m++; } u.sol = n < LONE.near ? 1 : 0; u.lone = u.sol && m > 1 ? 1 : 0; if (!this.hpTip && u.hp < u.max * .5) { this.hpTip = 1; this.ev.push({ k: 'hplow', side: u.side }); } if (u.lone && !this.loneTip && u.hp < u.max * .75) { this.loneTip = 1; this.ev.push({ k: 'tipx', t: '영웅 혼자서는 더 크게 다칩니다. 병사와 함께 싸우세요', c: 0 }); } }
   heal(u, n) { if (u.dead || u.still) return; if (u.lone) n *= LONE.heal; u.hp = Math.min(u.max, u.hp + n); }
   hurt(v, n, src, o = {}) {
     if (v.dead || v.inv || this.over) return 0; let d = n; if (v.lone && src && !src.hero && !o.sk && src.d && !src.d.boss) d *= LONE.hit; if (o.sk && src && src.hero && !v.still) { if (src.skT !== this.t) { src.skT = this.t; src.skN = 0; } if (++src.skN > CROWD) d *= Math.max(.2, CROWD / src.skN); } if (src && !o.sk && COUNTER[src.kind] === v.kind) d *= 1.5; if (src && src.d && !o.sk) { if (src.d.vs) d *= src.d.vs[v.kind] || 1; if (src.d.siege && v.still) d *= src.d.siege; } if (v.d.shell && src && src.proj && !o.sk) d *= .5; if (v.still && !o.siege) d *= o.sk ? .6 : src && src.kind === 'myth' ? 1.7 : src && src.kind === 'rng' ? .7 : .95; if (v.still && v.prog < 1) d *= 1.4; if (v.sleep) d *= 2.6; if (v.lull > this.t) { v.lull = 0; v.buffs = v.buffs.filter(b => b.k !== 'lull'); d *= 1.3; } if (v.weak > this.t) d *= v.weakK || 2.2; if (o.sk && src && src.d && src.d.boss && !v.hero && !v.still) d *= .5; if (this.st && this.st.onHurt) d = this.st.onHurt(v, d, src, o); if (v.only && !(src && src.hero)) return 0; const S = this.sides[v.side], Q = src && src.side !== v.side ? this.sides[src.side] : null; if (v.mk2 > this.t && Q) d *= 1.3; if (Q && src.prs) for (const p of src.prs) if (p.hit) d *= p.hit(this, src, v); if (v.prs && src) for (const p of v.prs) if (p.def && !p.def(this)) { this.ev.push({ k: 'miss', x: v.x, z: v.z }); return 0; } if (Q && Q.bl && !o.bl) d = this.blHit(Q, src, v, d, o); if (S && S.bl && !v.still) { d = this.blDef(S, v, src, d, o); if (!d) { this.ev.push({ k: 'miss', x: v.x, z: v.z }); return 0; } } d *= 100 / (100 + (v.arm + (v.m_arm || 0) + (S && !v.still && v.kind !== 'wrk' ? S.tech.arm * 2 : 0)) * 6.5); d *= 1 - (v.m_dr || 0); if (v.fmd && v.sq) { d *= this.guard(v, src, o); if (v.sq.f === 'phalanx' && src && src.kind === 'cav' && !src.dead && !o.sk && !o.rf && !src.proj && Math.abs(angD(Math.atan2(src.x - v.x, src.z - v.z), v.sq.fa)) < 1.15) this.hurt(src, n * .55, v, { sk: 1, rf: 1 }); } else if (v.phalanx) d *= .8;
@@ -1109,7 +1111,7 @@ class Battle {
     if (v.camp && S && !this.units.some(u => !u.dead && u.camp === v.camp)) this.dropRelic(S, v);
     if (v.kind === 'wrk') this.drop(v); if (v.sq) this.leave(v);
     if (v.still) { for (let j = v.cj; j < v.cj + v.n; j++) for (let i = v.ci; i < v.ci + v.n; i++) this.map.pass[j * GX + i] = this.map.base[j * GX + i]; this.recost(); if (v.side < 2) { const Z = this.sides[v.side]; for (const q of v.q) { if (q.tech) Z.busyTech[q.tech] = 0; } } }
-    if (v.kind !== 'bld' && !v.summoned && !v.hero && S && S.f === 'hades' && src.side !== v.side && Math.random() < .12) this.summon(S.i, 'shade', v.x, v.z, src.hero ? src : null, 24);
+    if (v.kind !== 'bld' && !v.summoned && !v.hero && S && S.f === 'hades' && src.side !== v.side && Math.random() < .1) this.summon(S.i, 'shade', v.x, v.z, src.hero ? src : null, 24);
     if (v.hero) { this.ev.push({ k: 'heroDown', u: v }); } if (this.st) this.st.died(v, src);
   }
   xp(S, n, x, z) { if (S.f === 'athena' && this.has(S.i, 'uniq')) n *= 1.25; const L = S.heroes.filter(h => !h.dead && hyp(h.x - x, h.z - z) < 20); for (const h of L) { const g = n * (1 + (S.b.xp || 0)) / Math.sqrt(L.length); h.xp += g; h.tx = (h.tx || 0) + g; while (h.lv < h.lvMax && h.xp >= this.need(h.lv)) { h.xp -= this.need(h.lv); h.lv++; h.pts++; this.heroStat(h); h.hp = Math.min(h.max, h.hp + h.max * GROW.heal); this.ev.push({ k: 'lvl', u: h }); } } }
@@ -1187,7 +1189,7 @@ class Battle {
     let sl = 0, rn = 0, hs = 1, st = 0, pe = 0, fe = 0, am = 1, ar = 0, dr = 0, le = 0, cl = 0; if (u.buffs.length) { for (const b of u.buffs) { b.t -= dt; switch (b.k) { case 'slow': sl = Math.max(sl, b.v); break; case 'haste': hs += b.v; break; case 'run': rn = Math.max(rn, b.v); break; case 'stun': case 'lull': st = 1; break; case 'petr': pe = 1; break; case 'fear': fe = b; break; case 'atk': am += b.v; break; case 'arm': ar += b.v; break; case 'dr': dr = 1 - (1 - dr) * (1 - b.v); break; case 'leech': le += b.v; break; case 'cleave': cl = Math.max(cl, b.v); break; case 'regen': this.heal(u, b.v * dt); break; case 'burn': u.hp -= b.v * dt; if (u.hp <= 0) { this.kill(u, b.src); return; } break; } } u.buffs = u.buffs.filter(b => b.t > 0); sl -= rn; /* 걸음이 빨라진다 */ if (!u.buffs.some(b => b.k === 'shield')) u.sh = 0; }
     if (u.sleep) { if (this.t - (u.hurtT || -9) < .5) this.wake(u); else { u.slT = (u.slT || rand(.4)) - dt; if (u.slT <= 0) { u.slT = .4; let n = 0; this.each(u.x, u.z, u.sleep, v => { if (v.side === 1 - u.side && !v.still && !v.fly) n = 1; }); if (n) this.wake(u); } } if (u.sleep) { u.move = 0; u.tgt = null; return; } } if (u.down || u.watch) { u.tgt = null; u.move = 0; return; }
     u.m_stun = st || pe; u.petr = pe; u.m_dr = dr; u.m_arm = ar; u.m_leech = le; u.giant = u.hero && u.buffs.some(b => b.k === 'giant') ? 1 : 0; const S = this.sides[u.side]; if (S && u.kind !== 'wrk') am += S.tech.atk * .12;
-    u.flash = Math.max(0, u.flash - dt * 6); u.atkT += dt; u.cdT -= dt; u.work = 0; if (u.life !== undefined) { u.life -= dt; if (u.life <= 0) { this.kill(u, null); return; } } if (u.hero && S && (!S.ai || S.solo) && !this.noLone && (u.loT = (u.loT || 0) - dt) <= 0) this.alone(u); const calm = this.t - (u.hurtT || -9); if (u.regen) this.heal(u, u.regen * dt * (calm > 5 && !u.sol ? 3 : 1)); else if (calm > 8 && !u.d.boss) this.heal(u, u.max * .008 * dt);
+    u.flash = Math.max(0, u.flash - dt * 6); u.atkT += dt; u.cdT -= dt; u.work = 0; if (u.life !== undefined) { u.life -= dt; if (u.life <= 0) { this.kill(u, null); return; } } if (u.hero && S && (!S.ai || S.solo) && !this.noLone && (u.loT = (u.loT || 0) - dt) <= 0) this.alone(u); const calm = this.t - (u.hurtT || -9); /* 영웅은 저절로 회복하지 않는다. 유물, 기술, 여사제 같은 병사, 신의 기적으로만 회복한다 */ if (u.hero) { if (u.regen) this.heal(u, u.regen * dt); } else if (calm > 8 && !u.d.boss) this.heal(u, u.max * .008 * dt);
     if (S && S.f === 'poseidon' && !u.fly && this.y(u.x, u.z) < .05) this.heal(u, (4 + u.max * .01) * dt);
     if (u.kt > 0) { u.kt -= dt; this.slide(u, u.kx * dt, u.kz * dt); } if (u.busy > 0) { u.busy -= dt; u.move = lerp(u.move, 0, dt * 8); if (u.dash) this.dashStep(u, dt); return; }
     if (st || pe) { u.move = lerp(u.move, 0, dt * 10); return; }
@@ -1384,6 +1386,7 @@ const HILL_H = 3;
 const DEP = { far: 3, down: 1.15, up: .75, amb: 1.6, ambT: 2.6 };
 /* 처음 만났을 때 한 번 알려 주는 말 */
 const LORE = {
+  heal: ['영웅의 체력', '', '영웅은 저절로 회복하지 않는다. 회복하는 병사와 기술, 신의 기적, 유물로 채운다'],
   hill: ['언덕', '', '언덕 위의 궁수는 더 멀리, 더 아프게 쏜다. 아래에서 날아온 화살은 덜 아프다'],
   wood: ['숲', '', '숲에 든 병사는 적이 가까이 올 때까지 보이지 않는다. 숨어 있다 덮치면 첫 공격이 60% 더 아프다'],
 };
@@ -1438,7 +1441,7 @@ Object.assign(LAYOUT, {
   city: { free: 1, dirt: .5, eg: { b: ['no', 0], t: mt3, l: ['mt', 1], r: ['mt', 1] }, T: [{ x: 0, z: -50, main: 1, own: 1, dry: 1, nm: '프리아모스의 궁전' }], mt: [], flat: [[0, 0, 46], [0, 34, 40]], road: [[0, 66, 0, -40], [-26, -14, 0, -16], [-26, -14, -26, 20], [-26, 21, 26, 21], [0, 3, 30, 3], [30, 3, 30, -20]], pave: [[-26, -20, 9.5], [0, 12, 7], [0, -14, 6]], fires: [[-19, -14], [4, -12], [-30, 10], [24, 8]],
     pr: [8.8, 15.4, 22, 28.6, 35.2, 41.8, 48.4].flatMap(x => [WL(x, 28, 'troy'), WL(-x, 28, 'troy')]).concat([{ m: 'b_thorse', x: -26, z: -23, w: 9.5, ry: 0, b: [2.4, 4.2] }], [[-38, 14], [-18, 13], [-10, 14], [10, 14], [19, 14], [38, 15], [-40, 2, 7], [-18, 3], [-9, 3], [12, -5, 7], [21, -6], [39, 2, 7], [-40, -10, 7], [-12, -8, 7], [12, -16, 6], [22, -17, 7], [40, -12, 7], [-14, -22, 6.5], [13, -27, 7], [-40, -30, 7], [38, -26, 7], [27, -30, 6], [-30, -40, 7], [30, -44, 7], [-36, -52, 7], [36, -56, 7]].map(a => HS(...a))) },
 });
-/* 장마다 적의 수를 조금씩 다르게 */ const NK = { troy2: .93, troy6: .9, troy9: .84, dead6: .86, lab3: .78, sea2: .92, sea3: .92, sea5: .95, end2: .82, end4: .75, end5: .82 };
+/* 장마다 적의 수를 조금씩 다르게 */ const NK = { troy6: .9, troy7: 1.15, troy9: .84, dead6: .86, lab3: .74, sea2: .92, sea3: .92, sea5: .95, end2: .82, end4: .75, end5: .82 };
 const KN = { easy: .7, normal: 1, hard: 1.12, god: 1.32 }, KN2 = { ...KN, normal: 1.1, hard: 1.28, god: 1.65 }, KEEP = 'troy2 troy3 troy4 troy6 troy9 sea2 sea3 sea5 dead1 dead4 dead6 lab7 end2 end5'.split(' '); /* 이미 매운 장은 그대로 둔다 */
 class Story {
   constructor(B, o) {
@@ -1488,7 +1491,7 @@ const CH = {
       st.when(() => st.tag('tw').length < 2 || B.t > 200, come); } },
   /* 3 강가의 들판: 기지를 갖춘 큰 싸움 */
   troy3: { map: 'plain', mood: 'day', lv: 3, base: 2, heroes: ['achilles', 'odysseus', 'diomedes'], foe: ['hector', 'aeneas', 'paris'], want: 5,
-    setup(st, B, S, E) { B.start(S); B.start(E); S.gold = 300; E.pow *= { easy: .68, normal: .78, hard: .85 }[st.o.diff] || .92; st.d.cam = null; B.temples.forEach((t, i) => { if (t.mid) t.nm = '스카만드로스 강의 신전'; });
+    setup(st, B, S, E) { B.start(S); B.start(E); S.gold = 300; E.pow *= { easy: .7, normal: .84, hard: .88 }[st.o.diff] || .92; st.d.cam = null; B.temples.forEach((t, i) => { if (t.mid) t.nm = '스카만드로스 강의 신전'; });
       st.at(2, () => st.say('agamemnon', '트로이 성은 높다. 먼저 이 들판부터 우리 것으로 만들어라.')); st.at(16, () => st.say('odysseus', '금을 캐고 병영을 지어라. 신전 다섯이면 들판은 우리 것이다.'));
       st.goal({ t: '신전 다섯 곳을 차지하라', n: () => [B.mine(0).length, 5], ok: () => B.mine(0).length >= 5, end: () => st.win() }); st.flipped = (T, s) => { if (s === 1 && !B.mine(0).length) st.lose('신전을 모두 빼앗겼다'); if (s === 0 && T.i === 1) st.win(); }; st.when(() => B.sides[1].heroes.some(h => h.hero === 'hector' && !h.dead && B.visible(0, h)), () => st.say('hector', '나는 헥토르. 이 성이 서 있는 한 너희는 한 걸음도 못 들어온다.')); } },
   /* 4 분노한 아킬레우스: 5분 버티기 */
@@ -1512,7 +1515,7 @@ const CH = {
       st.at(3, () => st.say('patroclus', '아킬레우스의 갑옷이다! 트로이 놈들아, 물러서라!')); st.when(() => st.tag('ship').length < 3, () => st.say('odysseus', '배 한 척이 불탔다! 남은 배를 지켜라!')); st.when(() => !st.tag('ship').length, () => st.lose('배가 모두 불탔다'));
       st.goal({ t: '배에 붙은 적을 몰아내라', n: () => [n0 - st.tag('a').length, n0], ok: () => !st.tag('a').length, at: () => { const L = st.tag('a'); return L[0] && [L[0].x, L[0].z]; }, end: () => { st.say('patroclus', '적이 달아난다. 강까지 쫓아가자!'); const R = [...st.band(1, { tspear: N(8), tbow: N(5) }, 0, -12), ...st.band(1, { tspear: N(6), tguard: N(2) }, -4, 12)]; st.goal({ t: '강가의 적을 쓰러뜨려라', n: () => [R.filter(u => u.dead).length, R.length], ok: () => P.dead || R.every(u => u.dead), at: () => st.near(R.filter(u => !u.dead)), end: () => hec() }); } });
       const hec = () => { st.safe = 1; const H = st.hero(1, 'hector', 0, -40, { cut: 1, lv: 8 }); H.inv = 1; st.band(1, { tguard: N(4) }, 0, -44, { to: [0, -20] }); st.say('hector', '그 갑옷, 아킬레우스가 아니구나.'); P.final = 1; H.tgt = P; H.ord = { k: 'att', u: P }; const fall = () => { if (st.vars.fell) return; st.vars.fell = 1; if (!P.dead) B.kill(P, H); st.at(1.6, () => st.talk(TALKS.mourn, rage)); }; st.when(() => P.dead || P.hp < P.max * .4 && near2(P, H.x, H.z, 5), fall); st.at(16, fall); };
-      const rage = () => { const H = E.heroes.find(h => h.hero === 'hector'); if (H) { H.gone = 1; B.units = B.units.filter(u => u !== H); } const A = st.hero(0, 'achilles', 0, 34, { cut: 1, lv: 7 }); B.buff(A, 'atk', .5, 90); B.buff(A, 'regen', 14, 90); st.band(0, { myrmidon: 6, hoplite: 5, toxotes: 4 }, 0, 38); st.safe = 0; const k0 = S.stat.kill, need = N(38); let w = 0; const more = () => { if (B.over) return; if (B.units.filter(u => u.side === 1 && !u.dead && !u.still).length < 24) { const x = [-28, 0, 28][w++ % 3]; st.band(1, w % 3 ? { tspear: N(7), tbow: N(4) } : { tspear: N(4), tguard: N(3), thorse: N(4) }, x, -46, { to: [A.x, A.z] }); } st.at(9, more); }; more(); st.say('achilles', '헥토르! 헥토르는 어디 있느냐!');
+      const rage = () => { const H = E.heroes.find(h => h.hero === 'hector'); if (H) { H.gone = 1; B.units = B.units.filter(u => u !== H); } const A = st.hero(0, 'achilles', 0, 34, { cut: 1, lv: 7 }); B.buff(A, 'atk', .5, 90); B.buff(A, 'dr', .3, 90); st.band(0, { myrmidon: 6, hoplite: 5, toxotes: 4 }, 0, 38); st.safe = 0; const k0 = S.stat.kill, need = N(38); let w = 0; const more = () => { if (B.over) return; if (B.units.filter(u => u.side === 1 && !u.dead && !u.still).length < 24) { const x = [-28, 0, 28][w++ % 3]; st.band(1, w % 3 ? { tspear: N(7), tbow: N(4) } : { tspear: N(4), tguard: N(3), thorse: N(4) }, x, -46, { to: [A.x, A.z] }); } st.at(9, more); }; more(); st.say('achilles', '헥토르! 헥토르는 어디 있느냐!');
         st.goal({ t: '아킬레우스로 적을 쓰러뜨려라', n: () => [Math.min(need, S.stat.kill - k0), need], ok: () => S.stat.kill - k0 >= need, at: () => [0, -14], end: () => st.win() }); }; } },
   /* 7 헥토르와의 결투 */
   troy7: { map: 'gate', mood: 'dusk', lv: 7, tier: 2, need: ['hoplite', 'spartan', 'toxotes', 'myrmidon', 'tspear', 'tbow', 'tguard', 'thorse'], cam: [0, 30], heroes: ['achilles'], foe: ['hector'],
@@ -2462,7 +2465,7 @@ const HUNT = {
   setup(st, B, S, E, h, T) {
     const V = st.vars, kd = KH[st.o.diff] || 1, K = h.k * .92 * (1 + (kd - 1) * .35); st.home = [0, 31]; S.stat.kill = 0; S.faith = 90; V.f = 0; V.ph = 0; st.see(0, 0, 60);
     T.forEach((q, k) => { const x = T.length > 1 ? k ? 8 : -8 : 0, L = st.band(0, HARMY[hgod(q.h)][h.tr], x, 27, { w: 5 }), u = st.hero(0, q.h, x, 22, { lv: h.lv }); u.final = 1; for (const v of [u, ...L]) if (q.p !== undefined) v.own = q.p; });
-    const u = V.u = st.band(1, { [h.u]: 1 }, 0, -8)[0]; u.max = u.hp = h.hp * kd * .84; u.atk = u.d.atk * (.55 + .28 * K) * (.75 + .25 * kd); u.sight = 60;
+    const u = V.u = st.band(1, { [h.u]: 1 }, 0, -8)[0]; u.max = u.hp = h.hp * kd * .79; u.atk = u.d.atk * (.55 + .28 * K) * (.75 + .25 * kd); u.sight = 60;
     const mobs = (k, x, z, to) => { if (B.units.filter(q => q.side === 1 && !q.dead).length > 18) return []; const o = {}; for (const m in h.mob) o[m] = Math.max(1, Math.round(h.mob[m] * k)); const L = st.band(1, o, ...B.near(x, z)); if (to) B.cmd(L, { k: 'amove', x: to[0], z: to[1] }); return L; };
     let n = 0; const act = T_ => { const p = V.ph; if (V.seal) { [() => Trial.rain(st, 3 + p, 70 * K, 2.8), () => Trial.fan(st, u, T_, 4, 22, 1.5, 70 * K, '#ffd98a')][n++ % 2](); return; } const L = h.acts(st, u, K, p); L[n++ % L.length](T_); }; st.boss(u, [act], () => (V.seal ? 4.6 : h.gap - V.ph * .25) * (V.mad ? .72 : 1), 3.4, 80);
     B.noLone = 1; st.at(.6, () => B.ev.push(h.cut ? { k: 'cut', id: h.cut } : { k: 'tipx', t: h.w, c: 1 })); st.at(5.5, () => B.ev.push({ k: 'tipx', t: '붉은 땅이 보이면 비켜서세요', c: 1 })); const near = () => { const q = st.mine()[0]; return q ? [q.x, q.z] : [0, 20]; }; st.at(9, () => mobs(1, 0, -30, near())); st.every(38, 30, () => { if (!V.seal && !u.dead) mobs(.7, Math.random() < .5 ? -24 : 24, -18, near()); });
@@ -3449,7 +3452,7 @@ function showHelp(back) {
   <div class="card"><h3>신들의 시련</h3>${li('star-gate', '<b>열두 방</b><br>짧은 싸움을 이어 갑니다. 이길 때마다 신의 축복, 병사, 유물 가운데 문에 적힌 것을 얻습니다. 살아남은 병사는 다음 방까지 함께 갑니다.')}${li('heart-shield', '<b>기회</b><br>지면 기회를 하나 써서 그 싸움을 다시 할 수 있습니다. 다 쓰면 시련이 끝나고, 지난 방만큼 별을 받습니다.')}${li('eagle-emblem', '<b>별자리</b><br>별로 별자리를 밝히면 다음 시련부터 조금 더 강하게 시작합니다.')}</div>
   <div class="card"><h3>멀티플레이</h3>${li('conversation', '<b>방 목록</b><br>한 사람이 방을 만들면 다른 사람의 목록에 바로 나타납니다. 눌러서 들어가면 됩니다. 두 사람 모두 인터넷에 이어져 있어야 합니다.')}${li('meeple-group', '<b>한 편을 둘이</b><br>신전, 일꾼, 건물은 함께 씁니다. 금과 신앙은 반씩 나눠 각자 쓰고, 병사와 영웅은 뽑은 사람이 이끕니다. 친구의 병사는 발밑이 보랏빛입니다.')}${li('greek-temple', '<b>방장</b><br>싸움은 방장의 휴대폰이 진행합니다. 방장이 다른 앱으로 나가면 모두의 싸움이 잠시 멈춥니다.')}</div>
   <div class="card"><h3>언덕과 숲</h3>${li('hills', '<b>언덕</b><br>언덕 위의 궁수는 더 멀리, 더 아프게 쏩니다. 아래에서 날아온 화살은 덜 아픕니다. 궁수는 가까운 언덕으로 저절로 올라갑니다.')}${li('forest', '<b>숲</b><br>숲에 든 병사는 적이 가까이 올 때까지 보이지 않습니다. 숨어 있다 덮치면 첫 공격이 더 아픕니다. 적도 숨어 있을 수 있습니다.')}</div>
-  <div class="card"><h3>영웅 키우기</h3>${li('direction-signs', '<b>갈림길</b><br>영웅이 Lv 4, 7, 10이 되면 기술 하나씩을 둘 가운데 하나로 다듬습니다. 이야기에서는 영웅 화면에서 언제든 바꿀 수 있습니다.')}${li('star-swirl', '<b>유물 짝</b><br>한 영웅이 서로 맞는 유물 둘을 함께 지니면 힘이 하나 더 생깁니다. 맞는 짝은 유물을 고를 때 나옵니다.')}</div>
+  <div class="card"><h3>영웅 키우기</h3>${li('heart-shield', '<b>체력</b><br>영웅은 저절로 회복하지 않습니다. 회복하는 병사와 기술, 신의 기적, 유물로 채웁니다. 곁에 병사가 없으면 더 크게 다칩니다.')}${li('direction-signs', '<b>갈림길</b><br>영웅이 Lv 4, 7, 10이 되면 기술 하나씩을 둘 가운데 하나로 다듬습니다. 이야기에서는 영웅 화면에서 언제든 바꿀 수 있습니다.')}${li('star-swirl', '<b>유물 짝</b><br>한 영웅이 서로 맞는 유물 둘을 함께 지니면 힘이 하나 더 생깁니다. 맞는 짝은 유물을 고를 때 나옵니다.')}</div>
   <div class="card"><h3>손짓</h3>${li('rally-the-troops', '<b>전군 단추</b><br>싸움 화면 아래의 금빛 단추입니다. 싸울 수 있는 병사와 영웅을 모두 고릅니다.')}${li('pointing', '<b>누르기</b><br>유닛이나 건물을 고릅니다. 고른 채 땅을 누르면 싸우며 나아가고, 적을 누르면 공격하고, 금맥을 누르면 일꾼이 캡니다.')}${li('double-face-mask', '<b>두 번 누르기</b><br>화면에 보이는 같은 병사를 모두 고릅니다.')}${li('expand', '<b>꾹 눌러 끌기</b><br>네모를 그려 여럿을 고릅니다. 그냥 끌면 화면이 움직이고, 두 손가락으로 당기면 커집니다.')}${li('hand', '<b>이름이 낯설 때</b><br>단추를 한 번 누르면 무엇인지 작게 뜹니다. 고른 유닛이나 건물은 아래 판의 이름을 누르세요. 단추를 꾹 누르면 더 자세히 나옵니다. 부대 번호를 꾹 누르면 지금 고른 병사를 그 번호로 묶습니다.')}</div>
   <div class="card"><h3>상성</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;font-size:14px;margin-top:10px">${[['hoplite', '근접'], ['hippeus', '돌격'], ['toxotes', '원거리'], ['talos', '신수']].map(([i, n], k) => `<div style="position:relative;display:grid;justify-items:center;gap:4px">${mug(i, 'athena', 60)}${n}<span style="position:absolute;right:-9px;top:18px;color:var(--gold)">${k < 3 ? '▶' : ''}</span></div>`).join('')}</div><p style="font-size:14px;color:var(--dim);margin-top:10px">왼쪽이 오른쪽에 피해를 50% 더 줍니다. 신수는 다시 근접 병사에게 강합니다.</p></div>
   <p style="font-size:12.5px;color:var(--dim);line-height:1.6;padding:4px 2px 20px">캐릭터·건물·그림은 AI로 만들었습니다. 작은 아이콘 game-icons.net(Lorc, Delapouite 외, CC BY 3.0) · 글꼴 Hahmlet, IBM Plex Sans KR(OFL) · three.js(MIT). 트로이 전쟁의 큰 줄거리는 《일리아스》와 그리스 신화를 따랐고, 싸움의 세부와 진영의 만남은 게임에 맞게 지어냈습니다.</p></div></div>`, { back: () => back() });
@@ -3497,6 +3500,7 @@ const DEPUI = {
   ground(x, z) { const M = G.B.map; for (const [L, k] of [[M.hi, 'hill'], [M.fo, 'wood']]) if (L.some(s => hyp(s[0] - x, s[1] - z) < s[2] + 1)) { AU.play('tap', .4); this.say(k); return; } },
   event(e, see) {
     switch (e.k) {
+      case 'hplow': if (e.side === vw.me) this.once('heal'); return 1;
       case 'ground': if (e.side === 0) { HUD.float(e.x, e.z, e.n === 'hill' ? '언덕 위 · 사거리 +' + DEP.far : '숨음', e.n === 'hill' ? '#ffe9a0' : '#a8e88a'); this.once(e.n); } return 1;
       case 'ambush': if (e.side === 0 || see(e.x, e.z)) { HUD.float(e.x, e.z, '매복!', e.side === 0 ? '#a8ff7a' : '#ff8a6a'); AU.at('dash', e.x, e.z, .5, .9); vw.burst(e.x, vw.hAt(e.x, e.z) + 1.2, e.z, 12, ['#8cc45a', '#4f8a3c', '#d6f0a0'], { sp: 5, s: .32, life: .6, add: 0, i: 3 }); } return 1;
     } return 0; },
@@ -3515,7 +3519,7 @@ const HUD = {
     $('#pz').onclick = () => G.pause();
     /* 짧게 누르면 실행, 꾹 누르면 설명 */
     const press = (root, sel, tap, hold) => { let T = 0, el = null, held = 0, x = 0, y = 0; root.onpointerdown = e => { const b = e.target.closest(sel); if (!b) return; el = b; held = 0; x = e.clientX; y = e.clientY; clearTimeout(T); T = setTimeout(() => { held = 1; hold && hold(b); }, LONG); }; root.onpointermove = e => { if (el && hyp(e.clientX - x, e.clientY - y) > 14) { clearTimeout(T); if (!held) el = null; } }; const end = e => { clearTimeout(T); const b = el; el = null; this.desc(null); if (e.type === 'pointerup' && b && !held) tap(b); }; root.onpointerup = end; root.onpointercancel = end; root.onpointerleave = e => { if (e.target === root) end(e); }; };
-    press($('#cmd'), '.cb', b => this.act(this.cards[+b.dataset.i]), b => this.desc(this.cards[+b.dataset.i])); press($('#pws'), '.pw', b => G.aimPow(+b.dataset.i), b => { const i = +b.dataset.i, P = POWERS[G.B.sides[0].F.powers[i]]; this.desc({ label: P.name, w: MEAN[G.B.sides[0].F.powers[i]], d: P.d, cost: [0, P.cost], why: G.B.canPow(0, i) }); }); press($('#hrs'), '.hb', b => G.heroTap(+b.dataset.i), b => { const h = G.B.sides[0].heroes[+b.dataset.i]; if (h) this.desc({ label: `${HEROES[h.hero].name} Lv.${h.lv}`, d: `${HEROES[h.hero].sub}. 체력 ${Math.round(h.hp)}/${Math.round(h.max)}, 공격 ${Math.round(h.atk)}, 방어 ${h.arm.toFixed(0)}${h.lone ? '<br>곁에 병사가 없어 더 크게 다칩니다' : ''}${h.relics.length ? '<br>유물 ' + h.relics.map(r => `${RELICS[r].name}(${RELICS[r].d})`).join(', ') : ''}` }); });
+    press($('#cmd'), '.cb', b => this.act(this.cards[+b.dataset.i]), b => this.desc(this.cards[+b.dataset.i])); press($('#pws'), '.pw', b => G.aimPow(+b.dataset.i), b => { const i = +b.dataset.i, P = POWERS[G.B.sides[0].F.powers[i]]; this.desc({ label: P.name, w: MEAN[G.B.sides[0].F.powers[i]], d: P.d, cost: [0, P.cost], why: G.B.canPow(0, i) }); }); press($('#hrs'), '.hb', b => G.heroTap(+b.dataset.i), b => { const h = G.B.sides[0].heroes[+b.dataset.i]; if (h) this.desc({ label: `${HEROES[h.hero].name} Lv.${h.lv}`, d: `${HEROES[h.hero].sub}. 체력 ${Math.round(h.hp)}/${Math.round(h.max)}, 공격 ${Math.round(h.atk)}, 방어 ${h.arm.toFixed(0)}${h.regen ? ', 초당 회복 ' + Math.round(h.regen) : ''}${h.lone ? '<br>곁에 병사가 없어 더 크게 다칩니다' : ''}${h.relics.length ? '<br>유물 ' + h.relics.map(r => `${RELICS[r].name}(${RELICS[r].d})`).join(', ') : ''}` }); });
     press($('#gps'), '.gb', b => G.group(b.dataset.g), b => G.groupSet(b.dataset.g)); press($('#inf'), '[data-k]', b => G.infTap(b.dataset.k), null);
     const m = $('#mini'); let on = 0; const go = e => { const r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 96 - 48, z = (e.clientY - r.top) / r.height * 144 - 72; return [x, z]; }; m.onpointerdown = e => { m.setPointerCapture(e.pointerId); on = 1; const [x, z] = go(e); if (G.aim && G.aim.k !== 'pow') { G.fire(x, z); on = 0; return; } G.cam(x, z); }; m.onpointermove = e => { if (on) G.cam(...go(e)); }; m.onpointerup = m.onpointercancel = () => { on = 0; };
   },

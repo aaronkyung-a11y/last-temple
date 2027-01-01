@@ -9,6 +9,7 @@ const DEPUI = {
   ground(x, z) { const M = G.B.map; for (const [L, k] of [[M.hi, 'hill'], [M.fo, 'wood']]) if (L.some(s => hyp(s[0] - x, s[1] - z) < s[2] + 1)) { AU.play('tap', .4); this.say(k); return; } },
   event(e, see) {
     switch (e.k) {
+      case 'hplow': if (e.side === vw.me) this.once('heal'); return 1;
       case 'ground': if (e.side === 0) { HUD.float(e.x, e.z, e.n === 'hill' ? '언덕 위 · 사거리 +' + DEP.far : '숨음', e.n === 'hill' ? '#ffe9a0' : '#a8e88a'); this.once(e.n); } return 1;
       case 'ambush': if (e.side === 0 || see(e.x, e.z)) { HUD.float(e.x, e.z, '매복!', e.side === 0 ? '#a8ff7a' : '#ff8a6a'); AU.at('dash', e.x, e.z, .5, .9); vw.burst(e.x, vw.hAt(e.x, e.z) + 1.2, e.z, 12, ['#8cc45a', '#4f8a3c', '#d6f0a0'], { sp: 5, s: .32, life: .6, add: 0, i: 3 }); } return 1;
     } return 0; },
