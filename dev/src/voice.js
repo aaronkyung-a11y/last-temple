@@ -29,12 +29,13 @@ const VO = {
   /* 이야기 속 대사 가운데 목소리가 있는 것 */
   S: { '비켜라. 트로이 땅은 내가 먼저 밟는다!': 's_achilles', '아킬레우스, 성문 앞에서 그대의 운명이 기다린다.': 's_athena', '산 자가 내 궁전에 걸어 들어왔군. 이유를 말해라.': 's_hades' },
   buf: {}, n: 0, cur: null,
-  /* 이야기 장면의 대사: voice/t_<장><a 앞|b 뒤>.mp3 한 파일에 그 장면의 말이 차례로 들어 있다. AUDIO.vs = {파일: [[시작, 길이], …]} */
+  /* 이야기 장면의 대사: voice/t_<장>.mp3 한 파일에 그 장의 말이 차례로 들어 있다. AUDIO.vs = {t_<장><a 앞|b 뒤>: [[시작, 길이], …]} */
+  file(k) { return !this.has(k) ? k : k.startsWith('t_fin') ? 't_fin' : k.slice(0, -1); },
   has(k) { return k && AUDIO.vs && AUDIO.vs[k]; },
   len(k) { return AUDIO.vo[k] || 0; },
   get(k) {
     if (!AU.ctx || !AUDIO.vo[k] && !this.has(k)) return Promise.resolve(null);
-    return this.buf[k] = this.buf[k] || fetch(ASSET(`voice/${k}.mp3`)).then(r => { if (!r.ok) throw Error(k); return r.arrayBuffer(); }).then(b => new Promise((ok, no) => AU.ctx.decodeAudioData(b, ok, no))).catch(() => { delete this.buf[k]; return null; });
+    k = this.file(k); return this.buf[k] = this.buf[k] || fetch(ASSET(`voice/${k}.mp3`)).then(r => { if (!r.ok) throw Error(k); return r.arrayBuffer(); }).then(b => new Promise((ok, no) => AU.ctx.decodeAudioData(b, ok, no))).catch(() => { delete this.buf[k]; return null; });
   },
   /* 늦게 받아지면 때를 놓친 것이니 틀지 않는다. 말하는 동안 음악을 낮춘다 */
   play(k, wait = 0, o = {}) {

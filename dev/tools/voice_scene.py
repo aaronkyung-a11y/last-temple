@@ -1,5 +1,5 @@
-# 이야기 장면의 말: 한 줄씩 받은 /tmp/vs/raw/NNN.wav 를 앞뒤를 자르고 크기를 맞춰 장면마다 한 파일로 잇는다
-#   voice/t_<장><a 앞|b 뒤>.mp3, 자리는 voice/scene.json = {파일: [[시작, 길이] | null, …]}
+# 이야기 장면의 말: 한 줄씩 받은 /tmp/vs/raw/NNN.wav 를 앞뒤를 자르고 크기를 맞춰 장마다 한 파일로 잇는다
+#   voice/t_<장>.mp3, 자리는 voice/scene.json = {t_<장><a 앞|b 뒤|c d 싸움 속>: [[시작, 길이] | null, …]}. 아티팩트는 파일을 512개까지만 담으므로 장면마다 나누지 않는다
 import subprocess,os,json,glob
 import numpy as np
 R='/home/claude/temenos/voice/'; SR=32000; L=json.load(open('/tmp/story_lines2.json')); M=json.load(open('/tmp/vs/map.json')); src={(m['f'],m['i']):f'/tmp/vs/raw/{n:03d}.wav' for n,m in enumerate(M)}
@@ -33,12 +33,16 @@ for f in glob.glob(R+'t_*.mp3'): os.remove(f)
 S={}; miss=[]; F={}
 for l in L: F.setdefault(l['f'],[]).append(l)
 pad=np.zeros(int(SR*.12),np.float32)
-for f,ls in F.items():
-    o=[]; n=0; pos=[]
-    for l in ls:
-        p=HAVE.get(l['t']) or src.get((f,l['i']))
-        if not p or not os.path.exists(p): pos.append(None); miss.append((f,l['i'],l['t'][:16])); continue
-        a=norm(trim(raw(p)),l['w']); o+=[pad,a,pad]; pos.append([round((n+len(pad)*.55)/SR,2),round((len(a)+len(pad)*.9)/SR,2)]); n+=len(a)+2*len(pad)
-    if not o: continue
-    x=np.concatenate(o); r=subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-sample_fmt','s16p','-b:a','48k',R+f+'.mp3'],input=x.tobytes(),capture_output=True); assert not r.returncode,r.stderr; S[f]=pos
+file=lambda f: 't_fin' if f.startswith('t_fin') else f[:-1]
+W={}
+for f in F: W.setdefault(file(f),[]).append(f)
+for name,fs in W.items():
+    o=[]; n=0
+    for f in fs:
+        pos=S[f]=[]
+        for l in F[f]:
+            p=HAVE.get(l['t']) or src.get((f,l['i']))
+            if not p or not os.path.exists(p): pos.append(None); miss.append((f,l['i'],l['t'][:16])); continue
+            a=norm(trim(raw(p)),l['w']); o+=[pad,a,pad]; pos.append([round((n+len(pad)*.55)/SR,2),round((len(a)+len(pad)*.9)/SR,2)]); n+=len(a)+2*len(pad)
+    x=np.concatenate(o); r=subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-sample_fmt','s16p','-b:a','48k',R+name+'.mp3'],input=x.tobytes(),capture_output=True); assert not r.returncode,r.stderr
 json.dump(S,open(R+'scene.json','w'),separators=(',',':')); print(len(S),'장면',sum(p is not None for v in S.values() for p in v),'마디',round(sum(p[1] for v in S.values() for p in v if p)/60,1),'분',sum(os.path.getsize(p) for p in glob.glob(R+'t_*.mp3'))//1024,'KB'); print('없음',miss)
