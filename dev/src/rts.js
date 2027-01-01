@@ -1,6 +1,6 @@
 /* ───────── 실시간 전략 규칙 (그림과 무관, node 에서도 돈다) ───────── */
 const REASON = { gold: '금이 모자랍니다', faith: '신앙이 모자랍니다', pop: '인구가 가득 찼습니다. 집을 지으세요', popmax: '인구 한도에 닿았습니다', tier2: '본신전 2단계가 필요합니다', tier3: '본신전 3단계가 필요합니다', queue: '대기열이 가득 찼습니다', land: '여기에는 지을 수 없습니다', far: '우리 신전의 땅 안에만 지을 수 있습니다', worker: '일꾼이 필요합니다', max: '더 지을 수 없습니다', req: '병영을 먼저 지으세요', done: '이미 끝났습니다', altar: '영웅의 제단이 필요합니다' };
-var ROME_CD = .93;
+var ROME_CD = .955;
 const LAND = { temple: 25, shrine: 16 };
 class Battle {
   constructor(o) {
@@ -45,7 +45,7 @@ class Battle {
     const u = { id: this.id++, type: k, bld: k, d, side, kind: 'bld', still: 1, x, z, ci, cj, n, a: 0, r: n * CELL / 2 - .35, hp: full ? hp : hp * .12, max: hp, atk: (d.atk || 0) * (S && S.ai ? S.ai.str : 1), arm: d.arm, cd: d.cd || 1, range: d.range || 0, proj: d.proj, spd: 0, sight: d.sight, splash: 0, leech: 0, cdT: rand(1), tgt: null, scan: rand(.3), buffs: [], move: 0, atkT: 9, flash: 0, dead: 0, born: this.t, sh: 0, prog: full ? 1 : 0, q: [], rally: null, spT: 0 };
     for (let j = cj; j < cj + n; j++) for (let i = ci; i < ci + n; i++) this.map.pass[j * GX + i] = 0; this.units.push(u); return u;
   }
-  spawnCamp(T) { const P = { satyr: ['satyr', 'satyr', 'satyr'], kentaur: ['kentaur', 'kentaur', 'satyr'], minotaur: ['minotaur', 'satyr', 'satyr', 'kentaur'], gorgon: ['gorgon', 'gorgon', 'satyr'], hydra: ['hydra', 'satyr', 'satyr'] }[T.camp], d = T.mid ? 1 : Math.sign(T.z || 1);
+  spawnCamp(T) { const P = { satyr: ['satyr', 'satyr', 'satyr'], kentaur: ['kentaur', 'kentaur', 'satyr'], minotaur: ['minotaur', 'satyr', 'satyr', 'kentaur'], gorgon: ['gorgon', 'gorgon', 'satyr'], hydra: ['hydra', 'satyr', 'satyr'], ghost: ['shade', 'shade', 'bonebow', 'shade'], fury: ['erinys', 'erinys', 'shade', 'empusa'], hound: ['cerberus', 'shade', 'shade'], groom: ['rguard', 'rspear', 'rspear', 'rbow'] }[T.camp], d = T.mid ? 1 : Math.sign(T.z || 1);
     P.forEach((k, i) => { const an = (i - (P.length - 1) / 2) * .75, R = 6.6; const u = this.mk(k, 2, T.x + Math.sin(an) * R * (T.mid && i % 2 ? -1 : 1), T.z + Math.cos(an) * R * d * (T.mid && i % 2 ? -1 : 1), { camp: T }); u.ax = u.x; u.az = u.z; u.a = d > 0 ? 0 : Math.PI; }); }
   /* 신전을 지키는 괴물이 있는 곳 (없으면 신전 앞) */
   camp(T, u) { let x = 0, z = 0, n = 0, b = null, bd = 1e9; for (const v of this.units) if (v.camp === T && !v.dead) { x += v.x; z += v.z; n++; const d = u ? hyp(v.x - u.x, v.z - u.z) : 0; if (d < bd) { bd = d; b = v; } } if (n && T.mid) return [b.x, b.z]; if (n) return [x / n, z / n]; const s = u ? Math.sign(u.z - T.z) || 1 : 1; return [T.x, T.z + s * 6.4]; }
@@ -128,7 +128,7 @@ class Battle {
   prime(u, range) { let b = null, s = -1e9; for (const v of this.foes(u.side, u.x, u.z, range)) { const k = (v.hero ? 60 : v.kind === 'myth' ? 45 : v.still ? 6 : 20) - hyp(v.x - u.x, v.z - u.z) - v.hp / v.max * 8; if (k > s) { s = k; b = v; } } return b; }
   power(us) { let s = 0; for (const u of us) if (!u.dead) s += Math.sqrt(Math.max(1, u.hp) * u.atk / u.cd * (1 + u.arm * .06) * (u.splash ? 1.8 : 1)); return s / 10; }
   /* 시야 */
-  seeFor(S, all) { if (S.i === 0 && this.st && this.st.d.hunt) { S.vis.fill(1); S.exp.fill(1); return; } S.vis.fill(0); const V = S.vis, E = S.exp; for (const u of this.units) { if (u.dead || u.side !== S.i) continue; const R = (u.still && u.prog < 1 ? 5 : u.sight) / CELL, ci = (u.x + 48) / CELL, cj = (u.z + 72) / CELL, i0 = Math.max(0, Math.floor(ci - R)), i1 = Math.min(GX - 1, Math.ceil(ci + R)), j0 = Math.max(0, Math.floor(cj - R)), j1 = Math.min(GZ - 1, Math.ceil(cj + R)), R2 = R * R; for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const a = i + .5 - ci, b = j + .5 - cj; if (a * a + b * b <= R2) { V[j * GX + i] = 1; E[j * GX + i] = 1; } } } for (const u of this.units) if (u.still && u.side !== S.i && !u.dead && V[this.cell(u.x, u.z)]) u.seen = 1; }
+  seeFor(S, all) { if (S.i === 0 && this.st && this.st.d.hunt) { S.vis.fill(1); S.exp.fill(1); return; } S.vis.fill(0); const V = S.vis, E = S.exp; for (const u of this.units) { /* 이야기의 우두머리(lit)는 둘레가 늘 밝다 */ const lit = u.lit && S.i === 0; if (u.dead || u.side !== S.i && !lit) continue; const R = (lit ? 10 : u.still && u.prog < 1 ? 5 : u.sight) / CELL, ci = (u.x + 48) / CELL, cj = (u.z + 72) / CELL, i0 = Math.max(0, Math.floor(ci - R)), i1 = Math.min(GX - 1, Math.ceil(ci + R)), j0 = Math.max(0, Math.floor(cj - R)), j1 = Math.min(GZ - 1, Math.ceil(cj + R)), R2 = R * R; for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const a = i + .5 - ci, b = j + .5 - cj; if (a * a + b * b <= R2) { V[j * GX + i] = 1; E[j * GX + i] = 1; } } } for (const u of this.units) if (u.still && u.side !== S.i && !u.dead && V[this.cell(u.x, u.z)]) u.seen = 1; }
   visible(s, u) { return u.side === s || this.sides[s].vis[this.cell(u.x, u.z)] === 1 || this.over; }
 
   /* ── 피해 ── */
@@ -156,7 +156,7 @@ class Battle {
     if (v.camp && S && !this.units.some(u => !u.dead && u.camp === v.camp)) this.dropRelic(S, v);
     if (v.kind === 'wrk') this.drop(v); if (v.sq) this.leave(v);
     if (v.still) { for (let j = v.cj; j < v.cj + v.n; j++) for (let i = v.ci; i < v.ci + v.n; i++) this.map.pass[j * GX + i] = this.map.base[j * GX + i]; this.recost(); if (v.side < 2) { const Z = this.sides[v.side]; for (const q of v.q) { if (q.tech) Z.busyTech[q.tech] = 0; } } }
-    if (v.kind !== 'bld' && !v.summoned && !v.hero && S && S.f === 'hades' && src.side !== v.side && Math.random() < .1) this.summon(S.i, 'shade', v.x, v.z, src.hero ? src : null, 24);
+    if (v.kind !== 'bld' && !v.summoned && !v.hero && S && S.f === 'hades' && src.side !== v.side && Math.random() < .08) this.summon(S.i, 'shade', v.x, v.z, src.hero ? src : null, 24);
     if (v.hero) { this.ev.push({ k: 'heroDown', u: v }); } if (this.st) this.st.died(v, src);
   }
   xp(S, n, x, z) { if (S.f === 'athena' && this.has(S.i, 'uniq')) n *= 1.25; const L = S.heroes.filter(h => !h.dead && hyp(h.x - x, h.z - z) < 20); for (const h of L) { const g = n * (1 + (S.b.xp || 0)) / Math.sqrt(L.length); h.xp += g; h.tx = (h.tx || 0) + g; while (h.lv < h.lvMax && h.xp >= this.need(h.lv)) { h.xp -= this.need(h.lv); h.lv++; h.pts++; this.heroStat(h); h.hp = Math.min(h.max, h.hp + h.max * GROW.heal); this.ev.push({ k: 'lvl', u: h }); } } }

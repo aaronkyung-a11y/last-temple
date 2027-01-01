@@ -29,17 +29,19 @@ const VO = {
   /* 이야기 속 대사 가운데 목소리가 있는 것 */
   S: { '비켜라. 트로이 땅은 내가 먼저 밟는다!': 's_achilles', '아킬레우스, 성문 앞에서 그대의 운명이 기다린다.': 's_athena', '산 자가 내 궁전에 걸어 들어왔군. 이유를 말해라.': 's_hades' },
   buf: {}, n: 0, cur: null,
+  /* 이야기 장면의 대사: voice/t_<장><a 앞|b 뒤>.mp3 한 파일에 그 장면의 말이 차례로 들어 있다. AUDIO.vs = {파일: [[시작, 길이], …]} */
+  has(k) { return k && AUDIO.vs && AUDIO.vs[k]; },
   len(k) { return AUDIO.vo[k] || 0; },
   get(k) {
-    if (!AU.ctx || !AUDIO.vo[k]) return Promise.resolve(null);
+    if (!AU.ctx || !AUDIO.vo[k] && !this.has(k)) return Promise.resolve(null);
     return this.buf[k] = this.buf[k] || fetch(ASSET(`voice/${k}.mp3`)).then(r => { if (!r.ok) throw Error(k); return r.arrayBuffer(); }).then(b => new Promise((ok, no) => AU.ctx.decodeAudioData(b, ok, no))).catch(() => { delete this.buf[k]; return null; });
   },
   /* 늦게 받아지면 때를 놓친 것이니 틀지 않는다. 말하는 동안 음악을 낮춘다 */
   play(k, wait = 0, o = {}) {
-    if (!SET.vo || !AU.on || !AU.ctx || !AUDIO.vo[k]) return; this.stop(); const n = this.n, t0 = performance.now(); this.want = [k, t0];
+    if (!SET.vo || !AU.on || !AU.ctx || !AUDIO.vo[k] && !o.cut) return; this.stop(); const n = this.n, t0 = performance.now(); this.want = [k, t0];
     this.get(k).then(b => {
-      if (!b || n !== this.n || !AU.on || !SET.vo || performance.now() - t0 > (o.late || 1600)) return; const c = AU.ctx, t = c.currentTime + Math.max(0, wait - (performance.now() - t0) / 1000), s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = o.vol || 1.15; s.connect(g); g.connect(AU.out); s.start(t);
-      const m = AU.mg.gain; m.cancelScheduledValues(c.currentTime); m.setTargetAtTime(AU.mv * (o.duck || .4), t, .07); m.setTargetAtTime(AU.mv, t + b.duration, .35); this.cur = { s, k }; s.onended = () => { if (this.cur && this.cur.s === s) this.cur = null; };
+      if (!b || n !== this.n || !AU.on || !SET.vo || performance.now() - t0 > (o.late || 1600)) return; const c = AU.ctx, t = c.currentTime + Math.max(0, wait - (performance.now() - t0) / 1000), s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = o.vol || 1.15; s.connect(g); g.connect(AU.out); const L = o.cut ? o.cut[1] : b.duration; o.cut ? s.start(t, o.cut[0], L) : s.start(t);
+      const m = AU.mg.gain; m.cancelScheduledValues(c.currentTime); m.setTargetAtTime(AU.mv * (o.duck || .4), t, .07); m.setTargetAtTime(AU.mv, t + L, .35); this.cur = { s, k }; s.onended = () => { if (this.cur && this.cur.s === s) this.cur = null; };
     });
   },
   stop() { this.n++; const o = this.cur; this.cur = null; if (o) try { o.s.stop(); } catch (e) {} if (AU.ctx) { const m = AU.mg.gain; m.cancelScheduledValues(AU.ctx.currentTime); m.setTargetAtTime(AU.on ? AU.mv : 0, AU.ctx.currentTime, .15); } },
@@ -58,6 +60,8 @@ const VO = {
   said(h) { const w = this.want; return w && w[0] === 's_' + h && performance.now() - w[1] < 1500 ? Object.keys(this.S).find(t => this.S[t] === w[0]) : ''; },
   /* 대사가 화면에 나올 때 */
   line(t) { const k = this.S[t]; if (k) this.play(k); else if (this.cur && this.cur.k.startsWith('s_')) this.stop(); },
+  /* 이야기 장면의 i 번째 말. 처음 것은 파일이 다 오기를 조금 더 기다린다 */
+  tale(k, i, t) { const L = this.has(k), c = L && L[i]; if (c && SET.vo) this.play(k, .12, { cut: c, late: i ? 2500 : 5000, duck: .5 }); else { this.stop(); this.line(t); } },
   /* 신의 이야기 고르기: 가운데 온 신이 한 번 말한다. 그림을 누르면 다시 말한다 */
   gods() {
     const H = $('.gods'); if (!H) return; const C = [...H.querySelectorAll('.god')], said = new Set(); let was = null, T = 0; Object.keys(this.G).forEach(f => this.get('g_' + f));

@@ -14,7 +14,7 @@ Object.assign(Story.prototype, {
   /* 어지러워 멈춘 동안 피해가 k 배 */
   daze(u, T, k = 2.4) { const B = this.B; u.weak = B.t + T; u.weakK = u.wk || k; u.busy = 0; u.dash = null; u.buffs = u.buffs.filter(b => b.k !== 'stun'); u.buffs.push({ k: 'stun', v: 1, t: T }); B.ev.push({ k: 'daze', u, T, x: u.x, z: u.z }); if (!this.vars.dz) { this.vars.dz = 1; B.ev.push({ k: 'tipx', t: '지금이다! 어지러운 동안 피해가 두 배 넘게 들어간다', c: 1 }); } },
   /* 우두머리: 기술을 차례로 쓴다 */
-  boss(u, acts, gap = 4, first = 3, R = 0) { const B = this.B; let n = 0; u.bossy = 1; u.preyR = R || (this.d.dodge ? 70 : 26); (this.bosses = this.bosses || []).push(u); const go = () => { if (B.over || u.dead || u.off) return; const g = typeof gap === 'function' ? gap() : gap; this.at(g, go); if (u.busy > 0 || u.m_stun || u.weak > B.t || u.sleep || u.down) return; const T = this.prey(u, u.preyR); if (!T) return; acts[n++ % acts.length](T, n); }; this.at(first, go); return u; },
+  boss(u, acts, gap = 4, first = 3, R = 0) { u.lit = 1; const B = this.B; let n = 0; u.bossy = 1; u.preyR = R || (this.d.dodge ? 70 : 26); (this.bosses = this.bosses || []).push(u); const go = () => { if (B.over || u.dead || u.off) return; const g = typeof gap === 'function' ? gap() : gap; this.at(g, go); if (u.busy > 0 || u.m_stun || u.weak > B.t || u.sleep || u.down) return; const T = this.prey(u, u.preyR); if (!T) return; acts[n++ % acts.length](T, n); }; this.at(first, go); return u; },
   prey(u, r = 26) { const L = this.mine().filter(v => near2(v, u.x, u.z, r)); return L.find(v => v.hero && Math.random() < .55) || L.sort((a, b) => hyp(a.x - u.x, a.z - u.z) - hyp(b.x - u.x, b.z - u.z))[0] || null; },
   /* 기지를 세우고 시작한다: 일꾼 n, 금 g */
   camp(n, g, o = {}) { const B = this.B, S = B.sides[0]; this.nob = 0; B.start(S, n); S.gold = g; S.faith = o.f ?? 40; S.popX = o.pop ?? 10; S.fast = 1.6; /* 잠깐 비운 사이에 넘어가지 않게 우리 신전은 더 튼튼하다 */ const m = S.main && S.main.u; if (m && !m.st15) { m.st15 = 1; m.max *= 1.5; m.hp = m.max; } B.ev.push({ k: 'base' }); },
@@ -28,6 +28,12 @@ Object.assign(Story.prototype, {
   follow(u, L, d = 4) { (this.fol = this.fol || []).push({ u, L, d }); },
   /* 여기 서 있으면 차오른다. o: {t 초, foe 적이 있으면 멈춤, hero 영웅만, ok ()=>} */
   post(x, z, r, T, o = {}) { const q = { x, z, r, T, p: 0, ...o }; (this.holds = this.holds || []).push(q); return q; },
+  /* 처음부터 누구 것인 신전. 지키던 괴물은 없앤다 */
+  give(L, s) { const B = this.B; for (const i of L) { const T = B.temples[i]; B.units = B.units.filter(u => u.camp !== T); const n = B.ev.length, f = this.flipped; this.flipped = null; B.flip(T, s); this.flipped = f; B.ev.length = n; B.sides[s].stat.cap--; B.sides[s].faith -= 20; T.u.hp = T.u.max; } },
+  /* 신전 T 곁의 빈자리 (한 변이 n 칸인 건물) */
+  spot(T, n, R = 11) { const B = this.B, c = Math.atan2(-T.x, -T.z); for (const r of [R, R + 2, R + 4]) for (const a of [1.1, -1.1, .7, -.7, 1.5, -1.5, 2, -2, 0]) { const x = T.x + Math.sin(c + a) * r, z = T.z + Math.cos(c + a) * r; let ok = 1; for (let i = -n; i <= n && ok; i += 2) for (let j = -n; j <= n && ok; j += 2) if (!B.ok(x + i, z + j) || B.y(x + i, z + j) < .2 || B.ores.some(o => hyp(o.x - x - i, o.z - z - j) < 2.6)) ok = 0; if (ok) return [x, z]; } return [T.x - Math.sign(T.x) * 10, T.z]; },
+  /* 빼앗을 신전 가운데 가장 가까운 곳 */
+  next(own = 0) { const B = this.B, m = this.mine()[0] || { x: 0, z: 40 }, T = B.temples.filter(t => t.owner !== own).sort((a, b) => hyp(a.x - m.x, a.z - m.z) - hyp(b.x - m.x, b.z - m.z))[0]; return T && B.camp(T, m); },
   /* 뺏고 지키는 자리: 우리만 있으면 차오르고, 적만 있으면 빠진다. own 1 이면 우리 것 */
   flag(x, z, r, o = {}) { const q = { x, z, r, T: 3, p: o.own ? 1 : 0, own: 0, first: 1, ...o }; (this.flags = this.flags || []).push(q); return q; },
   held() { return (this.flags || []).filter(q => q.own && !q.off).length; },

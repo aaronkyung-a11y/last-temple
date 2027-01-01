@@ -8,7 +8,7 @@ def wr(p,s): os.makedirs(os.path.dirname(OUT+p) or OUT,exist_ok=True); open(OUT+
 def one(s,a,b): assert s.count(a)==1,(s.count(a),a[:80]); return s.replace(a,b)
 VER=re.search(r"const VER = '([^']+)'",rd(R+'src/data.js')).group(1)
 for d in ('m','img','cut','title','audio','voice','story','hunt'):
-    shutil.rmtree(OUT+d,ignore_errors=True); shutil.copytree(R+d,OUT+d,ignore=shutil.ignore_patterns('meta.json'))
+    shutil.rmtree(OUT+d,ignore_errors=True); shutil.copytree(R+d,OUT+d,ignore=shutil.ignore_patterns('meta.json','scene.json'))
 os.makedirs(OUT+'lib',exist_ok=True); shutil.copy('/home/claude/ref/npm/three/build/three.min.js',OUT+'lib/three.min.js')
 shutil.rmtree(OUT+'icons',ignore_errors=True); shutil.copytree(R+'icons',OUT+'icons')
 wr('manifest.webmanifest',json.dumps({'id':'./','name':NAME,'short_name':NAME,'description':DESC,'lang':'ko','start_url':'./','scope':'./','display':'fullscreen','display_override':['fullscreen','standalone'],'orientation':'any','background_color':'#000000','theme_color':'#0b1334','categories':['games','entertainment'],'icons':[{'src':'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icons/maskable-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},ensure_ascii=False,indent=1)+'\n')

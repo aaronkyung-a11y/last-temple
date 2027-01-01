@@ -16,7 +16,7 @@ for fam,wt,css_w in (('hahmlet','800','800 900'),('ibm-plex-sans-kr','600','500 
         font+=f"@font-face{{font-family:'{'Hahmlet' if fam=='hahmlet' else 'IBM Plex Sans KR'}';font-weight:{css_w};src:url(data:font/woff2;base64,{b64(out)}) format('woff2');unicode-range:{rng}}}\n"; print(fam,sub,os.path.getsize(out))
 ref=rd('/home/claude/ref/c1/index.html'); m=re.search(r'<style>/\* 5001 games 로고.*?</style>\s*<div id="logo".*?</div>',ref,re.S); assert m
 logo=m.group(0)+"\n<script>{const b=document.getElementById('logo');const k=()=>b.remove();b.addEventListener('animationend',e=>{if(e.target===b)k()});setTimeout(k,6500)}</script>"
-aud="/* 소리의 자리: tools/audio.py 로 계산해 만든 것. 파일은 audio/ 에 있다 */\nconst AUDIO = "+json.dumps({'meta':json.load(open(R+'audio/meta.json')),'vo':json.load(open(R+'voice/meta.json'))})+";"
+aud="/* 소리의 자리: tools/audio.py 로 계산해 만든 것. 파일은 audio/ 에 있다 */\nconst AUDIO = "+json.dumps({'meta':json.load(open(R+'audio/meta.json')),'vo':json.load(open(R+'voice/meta.json')),'vs':json.load(open(R+'voice/scene.json')) if os.path.exists(R+'voice/scene.json') else {}})+";"
 js='\n'.join(f'<script>\n{rd(S+f)}</script>' for f in JS[:I])+f'\n<script>\n{aud}\n</script>\n'+'\n'.join(f'<script>\n{rd(S+f)}</script>' for f in JS[I:])
 for a,b in (('/*FONT*/',font),('/*CSS*/',css),('<!--LOGO-->',logo),('<!--JS-->',js)): assert h.count(a)==1,a; h=h.replace(a,b)
 open(R+'index.html','w',encoding='utf8').write(h); v=re.search(r"const VER = '([^']+)'",rd(S+'data.js')).group(1); os.makedirs(R+'versions',exist_ok=True); open(R+f'versions/temenos-v{v}.html','w',encoding='utf8').write(h); print('index.html',len(h.encode())//1024,'KB v'+v)

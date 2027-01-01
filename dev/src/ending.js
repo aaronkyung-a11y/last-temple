@@ -20,7 +20,7 @@ const ENDING = {
   T: 0,
   play(f) {
     const E = EPI[f]; G.st = 'menu'; AU.music('dawn'); clearTimeout(this.T); for (const k of [E.bg, E.end]) { const im = new Image(); im.src = ASSET(`story/${k}.webp`); }
-    const go = () => { clearTimeout(this.T); TALK.play(E.say, () => this.close(f), 'dawn'); };
+    const go = () => { clearTimeout(this.T); TALK.play(E.say, () => this.close(f), 'dawn', `t_fin_${f}`); };
     page(`<div class="pg" id="epi"><div class="eb" style="background-image:url(${ASSET(`story/${E.bg}.webp`)})"></div><button class="skip" data-a="skip">건너뛰기</button><div class="ec"><h2>그 뒤의 이야기</h2>${E.after.map(([k, t]) => `<div class="er"><span class="fa" style="${face_(k)}"></span><div><b>${whom(k)}</b><p>${t}</p></div></div>`).join('')}<button class="btn" data-a="n">신의 마지막 말 듣기</button></div></div>`, { skip: () => { clearTimeout(this.T); this.close(f); }, n: go });
     /* 한 사람씩 천천히 나타난다. 누르면 바로 다음 사람 */
     const el = $('#epi'), R = [...el.querySelectorAll('.er'), el.querySelector('.ec .btn')]; let i = 0; const nx = () => { clearTimeout(this.T); if (!el.isConnected || i >= R.length) return; R[i++].classList.add('on'); if (i < R.length) this.T = setTimeout(nx, i < E.after.length ? 1500 + E.after[i - 1][1].length * 62 : 1700); }; this.T = setTimeout(nx, 900); el.onclick = e => { if (!e.target.closest('button')) nx(); };
