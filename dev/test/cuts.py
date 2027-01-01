@@ -1,14 +1,18 @@
-# 열두 영웅 컷인을 한 번씩 튼다
+# 우두머리 등장 장면을 하나씩 튼다
 import sys; sys.path.insert(0,'/home/claude/temenos/test'); from shot import *
-from PIL import Image
-S=[]
+I=sys.argv[1].split(','); S=[]
 with sync_playwright() as p:
-    b,c,pg=open_page(p,390,844,1,url=''); pg.goto(f'http://127.0.0.1:{PORT}/index.html'); time.sleep(6.4); E=pg.evaluate
-    def s(n): f=f'/tmp/cc_{len(S)}.png'; pg.screenshot(path=f); S.append(f)
-    E("World.start('poseidon','easy'); World.W.tut=1; showHeroes()"); time.sleep(.6); E("()=>{const q=[...document.querySelectorAll('.card.hero')][1]; q.scrollIntoView()}"); time.sleep(.5); s('h')
-    pg.evaluate("CUT.load(Object.keys(HEROES))"); print(E("Object.entries(CUT.V).map(([k,o])=>k+':'+(o.v?o.v.readyState:'없음')).join(' ')"))
-    for h in E("Object.keys(HEROES)"):
-        E("h=>CUT.play(h)",h); time.sleep(1.25); s(h); r=E("(()=>{const v=document.querySelector('#cut video');return v?[+v.currentTime.toFixed(2),v.paused,document.querySelector('#cut .im').className]:null})()"); print(h,r); pg.tap('#cut'); time.sleep(.5); assert E("CUT.on")==0
-    # 영상을 못 받을 때
-    E("()=>{ CUT.V={}; CUT.play('orion',1); }"); time.sleep(.5); s('fallback'); time.sleep(1.6); print('남은 컷인',E("[CUT.on,document.querySelector('#cut').hidden]")); print([e for e in pg.errs if 'deprecated' not in e][:5]); b.close()
-L=[Image.open(f).convert('RGB').resize((250,541)) for f in S]; o=Image.new('RGB',(7*256,2*547)); [o.paste(a,(i%7*256,i//7*547)) for i,a in enumerate(L)]; o.save('/tmp/cc.png')
+    b,c,pg=open_page(p,360,740,1,url=''); er=[]; pg.on('pageerror',lambda e:er.append(str(e)[:300])); pg.goto(f'http://127.0.0.1:{PORT}/index.html'); time.sleep(5); E=pg.evaluate
+    E("()=>{ SET.snd=0; AU.on=0; SET.q='low'; World.start('athena','easy'); World.W.st.athena=1; World.save(); G.lastPick='a'; startCh(1,1); }"); pg.wait_for_function("G.st==='battle'",timeout=120000); time.sleep(3)
+    for n in I:
+        E("n=>{ CUT.pre&&CUT.pre([n]); }",n); time.sleep(2); E("n=>G.B.ev.push({k:'cut',id:n})",n); t=time.time(); k=0
+        while time.time()-t<9:
+            time.sleep(.5); q=E("()=>[!!CUT.on,(v=>v?[v.currentTime,v.readyState]:0)(document.querySelector('#cut video,.cut video')),(e=>e&&e.innerText)(document.querySelector('#cut,.cut'))]")
+            if q[0]: k+=1
+            if k==4: pg.screenshot(path=f'/tmp/ct_{n}.png',timeout=120000); S.append(f'/tmp/ct_{n}.png'); print(n,q); break
+        while E("()=>!!CUT.on") and time.time()-t<20: time.sleep(.5)
+    print(er[:4])
+from PIL import Image
+L=[Image.open(f).convert('RGB') for f in S]; w=200; L=[i.resize((w,int(i.height*w/i.width)),Image.LANCZOS) for i in L]; o=Image.new('RGB',(len(L)*(w+4),L[0].height))
+for i,a in enumerate(L): o.paste(a,(i*(w+4),0))
+o.save('/tmp/ct.png')

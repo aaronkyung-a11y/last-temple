@@ -3,6 +3,11 @@
 import subprocess,os,json,glob
 import numpy as np
 R='/home/claude/temenos/voice/'; SR=32000; L=json.load(open('/tmp/story_lines2.json')); M=json.load(open('/tmp/vs/map.json')); src={(m['f'],m['i']):f'/tmp/vs/raw/{n:03d}.wav' for n,m in enumerate(M)}
+M2=json.load(open('/tmp/vs/map2.json')); L+=[{'f':m['f'],'i':m['i'],'w':m['w'],'t':m['t']} for m in M2]; src.update({(m['f'],m['i']):f"/tmp/vs/raw/{m['n']:03d}.wav" for m in M2})   # 싸움 중의 대사
+def key(t):
+    h=5381
+    for c in t: h=((h*33)&0xffffffff)^ord(c)
+    return np.base_repr(h,36).lower()
 HAVE={'아킬레우스, 성문 앞에서 그대의 운명이 기다린다.':'/tmp/vo2/s_athena.wav','산 자가 내 궁전에 걸어 들어왔군. 이유를 말해라.':'/tmp/vo2/s_hades.wav'}
 LOW={'typhon':(.76,'aecho=.8:.5:55|110:.35|.2'),'alky':(.84,'aecho=.8:.5:70:.3'),'gaia':(.92,'aecho=.8:.45:60:.22')}
 def raw(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','44100','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
@@ -45,4 +50,5 @@ for name,fs in W.items():
             if not p or not os.path.exists(p): pos.append(None); miss.append((f,l['i'],l['t'][:16])); continue
             a=norm(trim(raw(p)),l['w']); o+=[pad,a,pad]; pos.append([round((n+len(pad)*.55)/SR,2),round((len(a)+len(pad)*.9)/SR,2)]); n+=len(a)+2*len(pad)
     x=np.concatenate(o); r=subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-sample_fmt','s16p','-b:a','48k',R+name+'.mp3'],input=x.tobytes(),capture_output=True); assert not r.returncode,r.stderr
-json.dump(S,open(R+'scene.json','w'),separators=(',',':')); print(len(S),'장면',sum(p is not None for v in S.values() for p in v),'마디',round(sum(p[1] for v in S.values() for p in v if p)/60,1),'분',sum(os.path.getsize(p) for p in glob.glob(R+'t_*.mp3'))//1024,'KB'); print('없음',miss)
+cnt=[p for v in S.values() for p in v]; S={f:({key(l['t']):p for l,p in zip(F[f],v) if p} if f.endswith('s') else v) for f,v in S.items()}
+json.dump(S,open(R+'scene.json','w'),separators=(',',':')); print(len(S),'장면',sum(p is not None for p in cnt),'마디',round(sum(p[1] for p in cnt if p)/60,1),'분',sum(os.path.getsize(p) for p in glob.glob(R+'t_*.mp3'))//1024,'KB'); print('없음',miss)

@@ -35,7 +35,7 @@ const VO = {
   len(k) { return AUDIO.vo[k] || 0; },
   get(k) {
     if (!AU.ctx || !AUDIO.vo[k] && !this.has(k)) return Promise.resolve(null);
-    k = this.file(k); return this.buf[k] = this.buf[k] || fetch(ASSET(`voice/${k}.mp3`)).then(r => { if (!r.ok) throw Error(k); return r.arrayBuffer(); }).then(b => new Promise((ok, no) => AU.ctx.decodeAudioData(b, ok, no))).catch(() => { delete this.buf[k]; return null; });
+    k = this.file(k); if (k.startsWith('t_')) for (const q in this.buf) if (q.startsWith('t_') && q !== k) delete this.buf[q]; /* 장의 목소리는 길어서 하나만 들고 있는다 */ return this.buf[k] = this.buf[k] || fetch(ASSET(`voice/${k}.mp3`)).then(r => { if (!r.ok) throw Error(k); return r.arrayBuffer(); }).then(b => new Promise((ok, no) => AU.ctx.decodeAudioData(b, ok, no))).catch(() => { delete this.buf[k]; return null; });
   },
   /* 늦게 받아지면 때를 놓친 것이니 틀지 않는다. 말하는 동안 음악을 낮춘다 */
   play(k, wait = 0, o = {}) {
@@ -56,11 +56,15 @@ const VO = {
   cast(u, ult, me) { const L = this.X[u.hero]; if (!L) return; if (ult) { if (this.shout('x_' + u.hero, u.x, u.z, 1600, 9000)) HUD.float(u.x, u.z, L[0], u.side === me ? '#ffe27a' : '#ff9d92'); } else if (u.side === me) this.shout('y_' + u.hero, u.x, u.z, 7000, 20000); },
   power(e, F) { const q = this.P[e.id]; if (q && F.powers.includes(e.id)) this.shout(q[0], e.x, e.z, 1200, 15000); },
   /* 싸움이 시작되면 나올 만한 외침을 미리 받아 둔다 */
-  ready(B, more = []) { if (!SET.vo || !AU.on) return; const K = new Set(more); for (const S of B.sides) { (S.order || []).forEach(h => K.add(h)); S.heroes.forEach(h => K.add(h.hero)); } for (const h of K) { this.get('x_' + h); this.get('y_' + h); } for (const p of B.sides[0].F.powers) if (this.P[p]) this.get(this.P[p][0]); this.sh = {}; },
+  ready(B, more = []) { if (!SET.vo || !AU.on) return; const K = new Set(more); for (const S of B.sides) { (S.order || []).forEach(h => K.add(h)); S.heroes.forEach(h => K.add(h.hero)); } for (const h of K) { this.get('x_' + h); this.get('y_' + h); } for (const p of B.sides[0].F.powers) if (this.P[p]) this.get(this.P[p][0]); this.sh = {}; const id = this.chap(B); if (id && this.has(`t_${id}s`)) this.get(`t_${id}s`); },
   /* 방금 이 영웅의 이야기 대사가 시작됐으면 그 대사. 등장 한마디 대신 쓴다 */
   said(h) { const w = this.want; return w && w[0] === 's_' + h && performance.now() - w[1] < 1500 ? Object.keys(this.S).find(t => this.S[t] === w[0]) : ''; },
+  /* 싸움 중의 대사: 그 장의 파일에 함께 들어 있다. AUDIO.vs.t_<장>s = {글의 지문: [시작, 길이]}. 말의 길이(초)를 돌려준다 */
+  key(t) { let h = 5381; for (let i = 0; i < t.length; i++) h = (Math.imul(h, 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); },
+  chap(B) { return G.cfg && G.cfg.trial ? 'trial' : B && B.st && B.st.o.id; },
+  battle(t) { const B = G.B, k = `t_${this.chap(B)}s`, m = this.has(k), c = m && m[this.key(t)]; if (c && SET.vo) { this.play(k, 0, { cut: c, late: 2200, duck: .55, vol: 1.05 }); return c[1]; } this.line(t); return 0; },
   /* 대사가 화면에 나올 때 */
-  line(t) { const k = this.S[t]; if (k) this.play(k); else if (this.cur && this.cur.k.startsWith('s_')) this.stop(); },
+  line(t) { const k = this.S[t]; if (k) this.play(k); else if (this.cur && /^s_|^t_.*s$/.test(this.cur.k)) this.stop(); },
   /* 이야기 장면의 i 번째 말. 처음 것은 파일이 다 오기를 조금 더 기다린다 */
   tale(k, i, t) { const L = this.has(k), c = L && L[i]; if (c && SET.vo) this.play(k, .12, { cut: c, late: i ? 2500 : 5000, duck: .5 }); else { this.stop(); this.line(t); } },
   /* 신의 이야기 고르기: 가운데 온 신이 한 번 말한다. 그림을 누르면 다시 말한다 */
